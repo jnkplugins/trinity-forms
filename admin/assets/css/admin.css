@@ -467,3 +467,76 @@ body.tf-ui-list #screen-meta { margin: 0 28px 0 8px; max-width: 1280px; }
 	.jnkui table.tf-stack td { padding: 3px 16px; border: 0; overflow-wrap: anywhere; }
 	.jnkui table.tf-stack td.tf-stack-inline { display: inline-block; padding-inline-end: 0; }
 }
+
+/* ---------- Settings: section menu + one section at a time (2.30.0) ---------- */
+.jnkui .tf-set-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; }
+.jnkui .tf-set-nav {
+	position: sticky; top: calc(var(--wp-admin--admin-bar--height, 32px) + 72px);
+	background: #fff; border: 1px solid var(--jnk-line); border-radius: var(--jnk-radius); box-shadow: var(--jnk-shadow);
+	padding: 8px; max-height: calc(100vh - 140px); overflow: auto;
+}
+.jnkui .tf-set-find {
+	display: block; width: 100%; box-sizing: border-box; margin: 2px 0 6px; padding: 7px 10px;
+	border: 1px solid var(--jnk-line); border-radius: 8px; font-size: 13px; background: var(--jnk-bg);
+}
+.jnkui .tf-set-group {
+	font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+	color: var(--jnk-mute); padding: 12px 10px 4px;
+}
+.jnkui .tf-set-group[hidden], .jnkui .tf-set-nav a[hidden] { display: none; }
+.jnkui .tf-set-nav a {
+	display: block; padding: 7px 10px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+	color: var(--jnk-ink-2); text-decoration: none; font-weight: 500; font-size: 13.5px;
+}
+.jnkui .tf-set-nav a:hover { background: var(--jnk-line-2); color: var(--jnk-ink); }
+.jnkui .tf-set-nav a.is-active { background: var(--jnk-brand-soft); color: var(--jnk-brand); font-weight: 650; }
+.jnkui .tf-set-nav a:focus-visible { outline: 2px solid var(--jnk-brand); outline-offset: 1px; }
+.jnkui .tf-set-empty { margin: 6px 10px; color: var(--jnk-mute); font-size: 12.5px; }
+.jnkui .tf-set-main { min-width: 0; }
+.jnkui .tf-set-main .tf-sec[hidden] { display: none !important; }
+.jnkui .tf-set-main .tf-sec > h2:first-child,
+.jnkui .tf-set-main h2.tf-sec { font-size: 18px; margin: 2px 0 4px; }
+.jnkui .tf-set-main .tf-sec h2 + .description,
+.jnkui .tf-set-main .tf-sec h3 + .description { margin: 0 0 14px; color: var(--jnk-mute); }
+.jnkui .tf-set-main .tf-sec > h3 { font-size: 15px; margin: 22px 0 8px; }
+.jnkui .tf-set-main .form-table th { width: 38%; }
+/* A lone on/off tick-box reads as a switch. Lists of boxes (languages) stay boxes. */
+.jnkui .tf-set-main .form-table td > label:only-of-type > input[type="checkbox"],
+.jnkui .tf-set-main .form-table td > label:first-child:has(+ .description) > input[type="checkbox"],
+.jnkui .tf-set-main .form-table td > label:first-child:last-child > input[type="checkbox"] {
+	appearance: none; -webkit-appearance: none; position: relative; flex: none;
+	width: 36px; height: 20px; margin: 0 8px 0 0; vertical-align: -5px;
+	border: 0; border-radius: 999px; background: #cbd5e1; box-shadow: none; cursor: pointer; transition: background .15s;
+}
+.jnkui .tf-set-main .form-table td > label:only-of-type > input[type="checkbox"]::before,
+.jnkui .tf-set-main .form-table td > label:first-child:has(+ .description) > input[type="checkbox"]::before,
+.jnkui .tf-set-main .form-table td > label:first-child:last-child > input[type="checkbox"]::before {
+	content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; margin: 0;
+	border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: left .15s;
+}
+.jnkui .tf-set-main .form-table td > label:only-of-type > input[type="checkbox"]:checked,
+.jnkui .tf-set-main .form-table td > label:first-child:has(+ .description) > input[type="checkbox"]:checked,
+.jnkui .tf-set-main .form-table td > label:first-child:last-child > input[type="checkbox"]:checked { background: var(--jnk-brand); }
+.jnkui .tf-set-main .form-table td > label:only-of-type > input[type="checkbox"]:checked::before,
+.jnkui .tf-set-main .form-table td > label:first-child:has(+ .description) > input[type="checkbox"]:checked::before,
+.jnkui .tf-set-main .form-table td > label:first-child:last-child > input[type="checkbox"]:checked::before { left: 18px; }
+.jnkui .tf-set-main .form-table td > label > input[type="checkbox"]:focus-visible { outline: 2px solid var(--jnk-brand); outline-offset: 2px; }
+/* Danger zone */
+.jnkui .tf-set-main .tf-danger-title { color: var(--jnk-bad); }
+.jnkui .tf-set-main .form-table.tf-danger { border-color: #fecaca; }
+/* Save bar: always in view, says when something is unsaved. */
+.jnkui .tf-settings-sections .tf-sticky-save, body.tf-settings-sections .jnkui .tf-sticky-save {
+	display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+	background: rgba(255, 255, 255, .94); backdrop-filter: blur(6px);
+	border: 1px solid var(--jnk-line); border-radius: var(--jnk-radius); padding: 10px 14px; margin: 16px 0 0;
+}
+.jnkui .tf-sticky-save[hidden] { display: none !important; }
+.jnkui .tf-set-dirty { margin-inline-end: auto; color: var(--jnk-warn); font-weight: 600; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
+.jnkui .tf-set-dirty::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.jnkui .tf-set-dirty[hidden] { display: none; }
+@media (max-width: 960px) {
+	.jnkui .tf-set-layout { grid-template-columns: 1fr; gap: 14px; }
+	.jnkui .tf-set-nav { position: static; max-height: none; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 6px; }
+	.jnkui .tf-set-find, .jnkui .tf-set-group, .jnkui .tf-set-empty { display: none; }
+	.jnkui .tf-set-main .form-table th { width: auto; }
+}

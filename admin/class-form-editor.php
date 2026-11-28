@@ -119,12 +119,17 @@ class Form_Editor {
         wp_nonce_field( self::NONCE, self::NONCE );
         ?>
         <div class="trinity-forms-tabs">
+            <span class="tf-tabs-group" aria-hidden="true"><?php esc_html_e( "Basics", "trinity-forms" ); ?></span>
             <button type="button" class="active" data-tab="general"><?php esc_html_e( "General", "trinity-forms" ); ?></button>
             <button type="button" data-tab="notifications"><?php esc_html_e( "Notifications", "trinity-forms" ); ?></button>
             <button type="button" data-tab="confirmations"><?php esc_html_e( "Confirmations", "trinity-forms" ); ?></button>
             <button type="button" data-tab="layout"><?php esc_html_e( "Layout", "trinity-forms" ); ?></button>
+            <span class="tf-tabs-group" aria-hidden="true"><?php esc_html_e( "Rules", "trinity-forms" ); ?></span>
             <button type="button" data-tab="restrictions"><?php esc_html_e( "Restrictions", "trinity-forms" ); ?></button>
             <button type="button" data-tab="quiz"><?php esc_html_e( "Quiz", "trinity-forms" ); ?></button>
+            <?php if ( has_action( "trinity_forms_form_editor_tabs" ) ) : ?>
+                <span class="tf-tabs-group" aria-hidden="true"><?php esc_html_e( "More", "trinity-forms" ); ?></span>
+            <?php endif; ?>
             <?php
             // Premium tab buttons (Payment, Integrations) are injected by pro/.
             do_action( "trinity_forms_form_editor_tabs", $form );
@@ -545,6 +550,20 @@ class Form_Editor {
                         </label>
                         <p class="description"><?php esc_html_e( "Put {quiz_answer_key} in the confirmation message or an email to list every question with the answer given. Unticked, it shows only right or wrong.", "trinity-forms" ); ?></p>
                     </td></tr>
+                <tr><th><?php esc_html_e( "Question numbers", "trinity-forms" ); ?></th>
+                    <td><label>
+                        <input type="hidden" name="trinity-forms[settings][quiz_number_questions]" value="0" />
+                        <input type="checkbox" name="trinity-forms[settings][quiz_number_questions]" value="1" <?php checked( $tf_quiz["quiz_number_questions"] ); ?> />
+                        <?php esc_html_e( "Number the questions (1., 2., 3. …)", "trinity-forms" ); ?>
+                    </label></td></tr>
+                <tr><th><?php esc_html_e( "Result", "trinity-forms" ); ?></th>
+                    <td><label>
+                        <input type="hidden" name="trinity-forms[settings][quiz_show_result]" value="0" />
+                        <input type="checkbox" name="trinity-forms[settings][quiz_show_result]" value="1" <?php checked( $tf_quiz["quiz_show_result"] ); ?> />
+                        <?php esc_html_e( "Show the score and the answer key after the quiz is sent", "trinity-forms" ); ?>
+                    </label>
+                        <p class="description"><?php esc_html_e( "Added under the confirmation message. To word it yourself, use these tags in the message instead (this is then skipped): {quiz_score}, {quiz_max}, {quiz_percent}, {quiz_correct}, {quiz_wrong}, {quiz_blank}, {quiz_time}, {quiz_answer_key}.", "trinity-forms" ); ?></p>
+                    </td></tr>
             </table>
             <?php if ( $tf_quiz_pro ) : ?>
             <h3><?php esc_html_e( "Time limit", "trinity-forms" ); ?></h3>
@@ -560,6 +579,12 @@ class Form_Editor {
                         <input type="checkbox" name="trinity-forms[settings][quiz_show_countdown]" value="1" <?php checked( $tf_quiz["quiz_show_countdown"] ); ?> />
                         <?php esc_html_e( "Show the time left (h:mm:ss) at the top of the quiz", "trinity-forms" ); ?>
                     </label></td></tr>
+                <tr><th><label for="tf-quiz-start"><?php esc_html_e( "Timer starts", "trinity-forms" ); ?></label></th>
+                    <td><select id="tf-quiz-start" name="trinity-forms[settings][quiz_timer_start]">
+                        <option value="button" <?php selected( $tf_quiz["quiz_timer_start"], "button" ); ?>><?php esc_html_e( "When the visitor presses Start quiz", "trinity-forms" ); ?></option>
+                        <option value="load" <?php selected( $tf_quiz["quiz_timer_start"], "load" ); ?>><?php esc_html_e( "As soon as the page opens", "trinity-forms" ); ?></option>
+                    </select>
+                    <p class="description"><?php esc_html_e( "With Start quiz, visitors first see the number of questions and the time limit, and the questions show when they press it.", "trinity-forms" ); ?></p></td></tr>
             </table>
             <h3><?php esc_html_e( "Order", "trinity-forms" ); ?></h3>
             <table class="form-table">
@@ -575,7 +600,7 @@ class Form_Editor {
                     </td></tr>
             </table>
             <?php else : ?>
-                <?php foreach ( [ "quiz_time_limit", "quiz_show_countdown", "quiz_shuffle_questions", "quiz_shuffle_options" ] as $tf_qk ) : ?>
+                <?php foreach ( [ "quiz_time_limit", "quiz_show_countdown", "quiz_timer_start", "quiz_shuffle_questions", "quiz_shuffle_options" ] as $tf_qk ) : ?>
                     <input type="hidden" name="trinity-forms[settings][<?php echo esc_attr( $tf_qk ); ?>]" value="<?php echo esc_attr( is_bool( $tf_quiz[ $tf_qk ] ) ? ( $tf_quiz[ $tf_qk ] ? "1" : "0" ) : (string) $tf_quiz[ $tf_qk ] ); ?>" />
                 <?php endforeach; ?>
                 <p class="description">

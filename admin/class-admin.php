@@ -335,6 +335,39 @@ class Admin {
         wp_localize_script( "trinity-forms-admin", "TrinityFormsAdmin", [
             "rest_url" => esc_url_raw( rest_url( "trinity-forms/v1/" ) ),
             "nonce"    => wp_create_nonce( "wp_rest" ),
+            // Settings screen (2.30.0): one section at a time, picked from a menu.
+            // Sections are tagged data-tf-section in the markup; this names and
+            // groups them, so the menu is translated and never guessed from text.
+            "settings" => [
+                "groups"   => [
+                    "general"    => __( "General", "trinity-forms" ),
+                    "protection" => __( "Protection", "trinity-forms" ),
+                    "payments"   => __( "Payments", "trinity-forms" ),
+                    "more"       => __( "More", "trinity-forms" ),
+                ],
+                "sections" => [
+                    "general"      => [ __( "General", "trinity-forms" ), "general" ],
+                    "email"        => [ __( "Email & alerts", "trinity-forms" ), "general" ],
+                    "captcha"      => [ __( "CAPTCHA", "trinity-forms" ), "protection" ],
+                    "spam"         => [ __( "Spam rules", "trinity-forms" ), "protection" ],
+                    "stripe"       => [ __( "Stripe", "trinity-forms" ), "payments" ],
+                    "paypal"       => [ __( "PayPal", "trinity-forms" ), "payments" ],
+                    "mollie"       => [ __( "Mollie", "trinity-forms" ), "payments" ],
+                    "square"       => [ __( "Square", "trinity-forms" ), "payments" ],
+                    "authorizenet" => [ __( "Authorize.Net", "trinity-forms" ), "payments" ],
+                    "abandoned"    => [ __( "Abandoned forms", "trinity-forms" ), "more" ],
+                    "ai"           => [ __( "AI", "trinity-forms" ), "more" ],
+                    "pdf"          => [ __( "PDF fonts", "trinity-forms" ), "more" ],
+                    "data"         => [ __( "Data & privacy", "trinity-forms" ), "more" ],
+                    "license"      => [ __( "License", "trinity-forms" ), "more" ],
+                ],
+                "i18n"     => [
+                    "find"    => __( "Find a setting…", "trinity-forms" ),
+                    "noMatch" => __( "No setting matches.", "trinity-forms" ),
+                    "unsaved" => __( "Unsaved changes", "trinity-forms" ),
+                    "leave"   => __( "You have unsaved changes. Leave anyway?", "trinity-forms" ),
+                ],
+            ],
         ] );
     }
 

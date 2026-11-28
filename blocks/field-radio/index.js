@@ -3,6 +3,7 @@ import { CommonControls, FieldPreview, useEnsureFieldId, OptionsTextarea } from 
 import { TextareaControl, TextControl, __experimentalNumberControl as NumberControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import metadata from "./block.json";
+import { CorrectAnswerControl } from "../correct-answer";
 
 registerBlockType( metadata.name, {
     edit( props ) {
@@ -19,9 +20,8 @@ registerBlockType( metadata.name, {
                                 options={ attributes.options }
                                 onChange={ ( options ) => setAttributes( { options } ) }
                             />
-                            <TextControl
-                                label={ __( "Correct answer value (quiz — optional)", "trinity-forms" ) }
-                                help={ __( "The option value that scores points. Leave blank for non-quiz forms.", "trinity-forms" ) }
+                            <CorrectAnswerControl
+                                options={ attributes.options }
                                 value={ attributes.correctAnswer || "" }
                                 onChange={ ( v ) => setAttributes( { correctAnswer: v } ) }
                             />

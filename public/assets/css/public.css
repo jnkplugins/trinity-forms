@@ -660,3 +660,31 @@ table.trinity-forms-list input { width: 100%; }
     table.trinity-forms-submissions td { display: grid; grid-template-columns: minmax(5.5rem, 35%) minmax(0, 1fr); gap: .75rem; padding: .3rem 0; border: 0; overflow-wrap: anywhere; }
     table.trinity-forms-submissions td::before { content: attr(data-label); font-weight: 600; }
 }
+
+/* ---------------------------------------------------------------- Quiz (2.30.0) */
+/* Question numbers come from public.js (page order, after any shuffle). */
+.trinity-forms-form[data-quiz] .trinity-forms-qnum { font-variant-numeric: tabular-nums; }
+/* Once answered, only the result stays: the cleared questions and an active Submit
+   read as "do it again" and a second, blank round could be sent. */
+.trinity-forms-form[data-quiz].is-submitted > :not(.trinity-forms-messages):not(input[type="hidden"]) { display: none !important; }
+/* The result is a card, not one long line of green text. */
+.trinity-forms-form[data-quiz] .trinity-forms-messages.trinity-forms-success:has(.trinity-forms-quiz-result),
+.trinity-forms-form[data-quiz] .trinity-forms-messages.trinity-forms-success:has(.trinity-forms-answer-key) {
+    color: inherit;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+.trinity-forms-form .trinity-forms-quiz-result { margin-top: .75rem; }
+.trinity-forms-form .trinity-forms-quiz-score { font-size: 1.25em; margin: 0 0 .25rem; }
+.trinity-forms-form .trinity-forms-quiz-score strong { font-size: 1.4em; color: var(--trinity-forms-accent, #2563eb); }
+.trinity-forms-form .trinity-forms-quiz-counts { margin: 0 0 .75rem; opacity: .8; }
+.trinity-forms-form .trinity-forms-answer-key li { padding-inline-start: .6em; border-inline-start: 3px solid transparent; }
+.trinity-forms-form .trinity-forms-answer-key li.tf-key-correct { border-inline-start-color: #16a34a; }
+.trinity-forms-form .trinity-forms-answer-key li.tf-key-wrong { border-inline-start-color: #dc2626; }
+.trinity-forms-form .trinity-forms-answer-key li.tf-key-blank { border-inline-start-color: #9ca3af; }
+/* Options big enough for a thumb on a phone (they were ~26px tall). */
+@media (pointer: coarse), (max-width: 600px) {
+    .trinity-forms-form[data-quiz] .trinity-forms-radio { min-height: 44px; align-items: center; padding: .25em 0; }
+    .trinity-forms-form[data-quiz] .trinity-forms-radio input { margin-top: 0; }
+}

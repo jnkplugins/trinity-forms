@@ -15,6 +15,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
 import { ConditionalRules } from '../../blocks/conditional-rules';
 import { choiceValue } from '../../blocks/choice-value';
+import { CorrectAnswerControl } from '../../blocks/correct-answer';
 import { attrValue, conditionTargets, declares, dependents, schemaFor, setAttr, unsetAttr } from './blocks';
 
 const TEXTS = [
@@ -123,7 +124,7 @@ const EXTRA = {
 	currency: { label: __( 'Currency', 'trinity-forms' ) },
 	addButton: { label: __( 'Add button text', 'trinity-forms' ) },
 	subFieldsJson: { label: __( 'Sub-field schema (JSON array)', 'trinity-forms' ), textarea: true, help: __( 'e.g. [{"id":"name","type":"text","label":"Name"}]. Left empty, one "Item" column is shown.', 'trinity-forms' ) },
-	correctAnswer: { label: __( 'Correct answer value (quiz)', 'trinity-forms' ) },
+	correctAnswer: { label: __( 'Correct answer (quiz)', 'trinity-forms' ), correctPicker: true },
 	points: { label: __( 'Points', 'trinity-forms' ) },
 	wrongPoints: { label: __( 'Points off for a wrong answer', 'trinity-forms' ), help: __( 'e.g. 0.25 for negative marking. Leave blank to use the form\'s Quiz setting. A question left unanswered always scores 0.', 'trinity-forms' ) },
 	intl: { label: __( 'Check it is a full phone number (7 to 15 digits, + allowed)', 'trinity-forms' ) },
@@ -269,6 +270,16 @@ function TypeSettings( { block, schema, set } ) {
 							label={ label }
 							help={ meta.help }
 							checked={ !! value }
+							onChange={ ( v ) => set( key, v ) }
+						/>
+					);
+				}
+				if ( meta.correctPicker ) {
+					return (
+						<CorrectAnswerControl
+							key={ key }
+							options={ attrValue( block, schema, 'options' ) }
+							value={ value }
 							onChange={ ( v ) => set( key, v ) }
 						/>
 					);

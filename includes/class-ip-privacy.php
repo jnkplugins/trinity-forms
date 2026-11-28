@@ -124,7 +124,7 @@ class Ip_Privacy {
         $total = self::count_stored();
         $forms = get_posts( [ "post_type" => "trinity_forms_form", "post_status" => [ "publish", "draft", "private" ], "numberposts" => 200, "orderby" => "title", "order" => "ASC" ] );
         ?>
-        <div class="jnkui-card" id="tf-clear-ips">
+        <div class="jnkui-card" id="tf-clear-ips" data-tf-section="data">
             <div class="jnkui-card-head"><div>
                 <h2><?php esc_html_e( "Stored IP addresses", "trinity-forms" ); ?></h2>
                 <p><?php

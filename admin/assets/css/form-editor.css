@@ -78,3 +78,66 @@
 .tf-style-preview .trinity-forms-field input[type="text"] { width: 100%; }
 /* wp-admin restyles checkboxes (appearance:none + its own blue), which hid the accent in the preview only. */
 .tf-style-preview input[type="checkbox"]:checked { background-color: var(--trinity-forms-accent, #3858e9); border-color: var(--trinity-forms-accent, #3858e9); }
+
+/* ---------- Form settings: menu on the left, one tab on the right (2.30.0) ---------- */
+#trinity-forms-form-settings .inside { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 20px; align-items: start; }
+#trinity-forms-form-settings .trinity-forms-tabs {
+	grid-column: 1; grid-row: 1 / span 60; position: sticky; top: 12px;
+	flex-direction: column; flex-wrap: nowrap; gap: 2px; margin: 0; padding: 8px;
+	border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+}
+#trinity-forms-form-settings .tf-tabs-group {
+	display: block; padding: 10px 10px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .07em;
+	text-transform: uppercase; color: #64748b;
+}
+#trinity-forms-form-settings .tf-tabs-group:first-child { padding-top: 4px; }
+#trinity-forms-form-settings .trinity-forms-tabs button {
+	text-align: start; padding: 7px 10px; border: 0; border-radius: 8px; color: #334155; font-weight: 500; font-size: 13.5px;
+}
+#trinity-forms-form-settings .trinity-forms-tabs button:hover { background: #f1f5f9; color: #0f172a; }
+#trinity-forms-form-settings .trinity-forms-tabs button.active { background: #eef2ff; color: #4f46e5; font-weight: 650; border: 0; }
+#trinity-forms-form-settings .trinity-forms-tabs button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 1px; }
+#trinity-forms-form-settings .trinity-forms-tab-panel { grid-column: 2; min-width: 0; }
+#trinity-forms-form-settings .trinity-forms-tab-panel > .description:first-child { margin: 0 0 12px; color: #64748b; }
+#trinity-forms-form-settings .trinity-forms-tab-panel h3 { font-size: 15px; margin: 18px 0 8px; }
+#trinity-forms-form-settings .trinity-forms-tab-panel h3:first-child { margin-top: 0; }
+/* Rows as a card, like the Settings screen. */
+#trinity-forms-form-settings .form-table {
+	background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; border-collapse: separate; border-spacing: 0;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .05); margin: 0 0 16px;
+}
+#trinity-forms-form-settings .form-table th { width: 34%; padding: 14px 18px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a; }
+#trinity-forms-form-settings .form-table td { padding: 12px 18px; border-bottom: 1px solid #f1f5f9; }
+#trinity-forms-form-settings .form-table tr:last-child > th, #trinity-forms-form-settings .form-table tr:last-child > td { border-bottom: 0; }
+#trinity-forms-form-settings .form-table input[type="text"], #trinity-forms-form-settings .form-table input[type="email"],
+#trinity-forms-form-settings .form-table input[type="url"], #trinity-forms-form-settings .form-table select,
+#trinity-forms-form-settings .form-table input[type="number"] { border-radius: 8px; border-color: #cbd5e1; min-height: 36px; }
+#trinity-forms-form-settings .form-table textarea { border-radius: 8px; border-color: #cbd5e1; width: 100%; min-height: 88px; }
+/* A lone on/off tick-box reads as a switch. */
+#trinity-forms-form-settings .form-table td > label:first-child:last-child > input[type="checkbox"],
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ .description) > input[type="checkbox"],
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ p) > input[type="checkbox"] {
+	appearance: none; -webkit-appearance: none; position: relative; flex: none;
+	width: 36px; height: 20px; margin: 0 8px 0 0; vertical-align: -5px;
+	border: 0; border-radius: 999px; background: #cbd5e1; box-shadow: none; cursor: pointer; transition: background .15s;
+}
+#trinity-forms-form-settings .form-table td > label:first-child:last-child > input[type="checkbox"]::before,
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ .description) > input[type="checkbox"]::before,
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ p) > input[type="checkbox"]::before {
+	content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; margin: 0;
+	border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: left .15s;
+}
+#trinity-forms-form-settings .form-table td > label:first-child:last-child > input[type="checkbox"]:checked,
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ .description) > input[type="checkbox"]:checked,
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ p) > input[type="checkbox"]:checked { background: #4f46e5; }
+#trinity-forms-form-settings .form-table td > label:first-child:last-child > input[type="checkbox"]:checked::before,
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ .description) > input[type="checkbox"]:checked::before,
+#trinity-forms-form-settings .form-table td > label:first-child:has(+ p) > input[type="checkbox"]:checked::before { left: 18px; }
+#trinity-forms-form-settings .form-table input[type="checkbox"]:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 900px) {
+	#trinity-forms-form-settings .inside { display: block; }
+	#trinity-forms-form-settings .trinity-forms-tabs { position: static; flex-direction: row; overflow-x: auto; margin-bottom: 12px; }
+	#trinity-forms-form-settings .tf-tabs-group { display: none; }
+	#trinity-forms-form-settings .trinity-forms-tabs button { white-space: nowrap; }
+	#trinity-forms-form-settings .form-table th { width: auto; }
+}

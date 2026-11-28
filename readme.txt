@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 2.29.0
+Stable tag: 2.30.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,19 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.30.0 =
+* Changed: a new look for Settings. A menu on the left shows one section at a time (General, Email and alerts, CAPTCHA, Spam rules, each payment provider, Data and privacy, License) instead of one very long page, with a "Find a setting" box. On/off options are switches, deleting data on uninstall sits in its own Danger zone, and the Save bar says when you have unsaved changes. Every setting keeps its value.
+* Changed: a form's own settings (the Visual Builder's settings window and the block editor box) list their tabs down the left in groups, with the options in cards and switches.
+* Fixed: a quiz marked correct answers wrong when the answer had more than one word ("Dilwale Dulhania Le Jayenge"), so a visitor who got everything right scored 6 out of 10. Quizzes you already built score correctly now, with no need to edit them.
+* Changed: the correct answer of a quiz question is picked from the question's own choices, in the Visual Builder and the block editor. It was a box you typed into, and a typo made the question impossible to get right.
+* New: quiz questions are numbered (1., 2., 3. ...), in the order they appear on the page. The Quiz settings have a switch to turn it off.
+* New: after a quiz is sent, visitors see their score and the answer key under your message, even if you never added the quiz tags. If your message already uses a tag such as {quiz_score}, nothing is added. The Quiz settings have a switch to turn it off.
+* Changed: once a quiz is sent, only the result stays on the page. Before, the empty questions and the Submit button came back above it, which looked like a second round.
+* Changed: the quiz result is a card with the score in large type, and each answer in the key is marked green, red or grey. Before, all of it was one block of green text.
+* Changed: on a phone, quiz answers are bigger to tap.
+* Fixed: in the answer key, a question with "..." read differently from the question on the page ("Gham..." against "Gham…").
+* Fixed: in the Visual Builder's settings window, saving took you back to the first tab, so "Settings saved." was easy to miss. You now stay on your tab, and "Saved" shows next to the Save button. Other plugins' notices no longer show inside the window.
 
 = 2.29.0 =
 * New: negative marking for quizzes. In the new Quiz tab set the points a wrong answer costs (for example 0.25), or set it per question. A question left unanswered scores 0, and the total can go below zero, as exam boards mark it.

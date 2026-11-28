@@ -463,6 +463,15 @@
                     showMessages( form, ( body.data && ( body.data.confirmation || body.data.message ) ) || t( "thanks", "Thanks — your submission was received." ), "success" );
                 }
                 form.classList.add( "is-submitted" );
+                // A quiz is done once answered: public.css hides the emptied
+                // questions and the Submit button (a second, blank round looked
+                // like the next step) and only the result stays, so bring it in view.
+                if ( form.getAttribute( "data-quiz" ) === "1" ) {
+                    var result = form.querySelector( ".trinity-forms-messages" );
+                    if ( result && result.scrollIntoView ) {
+                        try { result.scrollIntoView( { block: "start", behavior: "smooth" } ); } catch ( e ) { result.scrollIntoView(); }
+                    }
+                }
             } else if ( isPollRepeat( form, res ) ) {
                 // Poll mode: a limit refused a repeat vote. Show the results, not an error.
                 try { form.dispatchEvent( new CustomEvent( "trinity-forms:poll-repeat" ) ); } catch ( e ) {}
@@ -1663,6 +1672,36 @@
         input.value = JSON.stringify( campaignData() );
     }
 
+    // Quiz question numbers ("1.", "2." …), in the order the questions sit on the
+    // page: across every step, and again after the Pro shuffle moved them
+    // (quiz.js fires trinity-forms:quiz-reordered). Idempotent.
+    function numberQuestions( form ) {
+        var ids = ( form.getAttribute( "data-quiz-number" ) || "" ).split( /\s+/ ).filter( Boolean );
+        if ( ! ids.length ) return;
+        var wanted = {};
+        ids.forEach( function ( id ) { wanted[ id ] = true; } );
+        var n = 0;
+        form.querySelectorAll( "[data-field-id]" ).forEach( function ( wrap ) {
+            if ( ! wanted[ wrap.getAttribute( "data-field-id" ) ] ) return;
+            var head = wrap.querySelector( ".trinity-forms-legend, label" );
+            if ( ! head ) return;
+            n++;
+            var num = head.querySelector( ".trinity-forms-qnum" );
+            if ( ! num ) {
+                num = document.createElement( "span" );
+                num.className = "trinity-forms-qnum";
+                head.insertBefore( num, head.firstChild );
+            }
+            num.textContent = n + ". ";
+        } );
+    }
+
+    function attachQuiz( form ) {
+        if ( form.getAttribute( "data-quiz" ) !== "1" ) return;
+        numberQuestions( form );
+        form.addEventListener( "trinity-forms:quiz-reordered", function () { numberQuestions( form ); } );
+    }
+
     function attachAll( root ) {
         var fresh = [];
         ( root || document ).querySelectorAll( ".trinity-forms-form" ).forEach( function ( form ) {
@@ -1683,6 +1722,7 @@
             attachChained( form );
             attachPartials( form );
             attachCampaign( form );
+            attachQuiz( form );
         } );
         refreshTimeTokens( fresh );
     }

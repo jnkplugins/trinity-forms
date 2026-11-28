@@ -831,7 +831,7 @@ export default function App( { config } ) {
 					/>
 					<h4 className="tf-builder__settings-subheading">{ __( 'Quiz', 'trinity-forms' ) }</h4>
 					<p className="tf-builder__palette-hint">
-						{ __( 'A form becomes a quiz when a Radio or Dropdown field has a correct answer. Put {quiz_answer_key} in the confirmation to list every question with the answer given.', 'trinity-forms' ) }
+						{ __( 'A form becomes a quiz when a Radio or Dropdown field has a correct answer (pick it in the field\'s settings). Visitors see their score after sending it.', 'trinity-forms' ) }
 					</p>
 					<TextControl
 						label={ __( 'Points off for a wrong answer', 'trinity-forms' ) }
@@ -844,6 +844,17 @@ export default function App( { config } ) {
 						label={ __( 'Show the correct answers in {quiz_answer_key}', 'trinity-forms' ) }
 						checked={ settings.quiz_reveal_answers !== false }
 						onChange={ ( v ) => changeSetting( 'quiz_reveal_answers', v ) }
+					/>
+					<CheckboxControl
+						label={ __( 'Number the questions (1., 2., 3. …)', 'trinity-forms' ) }
+						checked={ settings.quiz_number_questions !== false }
+						onChange={ ( v ) => changeSetting( 'quiz_number_questions', v ) }
+					/>
+					<CheckboxControl
+						label={ __( 'Show the score and the answer key after the quiz is sent', 'trinity-forms' ) }
+						help={ __( 'Added under the confirmation message. To word it yourself, put {quiz_score}, {quiz_max}, {quiz_percent} or {quiz_answer_key} in the message instead.', 'trinity-forms' ) }
+						checked={ settings.quiz_show_result !== false }
+						onChange={ ( v ) => changeSetting( 'quiz_show_result', v ) }
 					/>
 					{ config.quizPro ? (
 						<>
@@ -859,6 +870,18 @@ export default function App( { config } ) {
 								label={ __( 'Show the time left (h:mm:ss) at the top of the quiz', 'trinity-forms' ) }
 								checked={ settings.quiz_show_countdown !== false }
 								onChange={ ( v ) => changeSetting( 'quiz_show_countdown', v ) }
+							/>
+							<SelectControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								label={ __( 'Timer starts', 'trinity-forms' ) }
+								help={ __( 'With Start quiz, visitors first see the number of questions and the time limit.', 'trinity-forms' ) }
+								value={ settings.quiz_timer_start === 'load' ? 'load' : 'button' }
+								options={ [
+									{ value: 'button', label: __( 'When the visitor presses Start quiz', 'trinity-forms' ) },
+									{ value: 'load', label: __( 'As soon as the page opens', 'trinity-forms' ) },
+								] }
+								onChange={ ( v ) => changeSetting( 'quiz_timer_start', v ) }
 							/>
 							<CheckboxControl
 								label={ __( 'Shuffle the order of the questions (within each page)', 'trinity-forms' ) }

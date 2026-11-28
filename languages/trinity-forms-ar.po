@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.17.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-11-24T14:41:26+00:00\n"
+"POT-Creation-Date: 2026-11-28T19:14:41+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Arabic\n"
@@ -39,7 +39,7 @@ msgstr "<strong>%s Pro مُفعّل.</strong> شكرًا لك! كل أدوات P
 msgid "<strong>%s Pro is installed, but no Pro license is active on this site.</strong> Enter your license key to switch on the Pro tools."
 msgstr "<strong>%s Pro مثبّت، لكن لا يوجد ترخيص Pro نشط على هذا الموقع.</strong> أدخل مفتاح الترخيص لتشغيل أدوات Pro."
 
-#: pro/licensorpro-client/licensorpro-client.php:857 builder/src/app.jsx:969
+#: pro/licensorpro-client/licensorpro-client.php:857 builder/src/app.jsx:992
 msgid "Enter license key"
 msgstr "أدخل مفتاح الترخيص"
 
@@ -637,7 +637,8 @@ msgstr "Pro"
 msgid "Trinity Forms sections"
 msgstr "أقسام Trinity Forms"
 
-#: admin/class-admin-ui.php:148
+#: admin/class-admin-ui.php:148 admin/class-admin.php:346
+#: admin/class-form-editor.php:131
 msgid "More"
 msgstr "المزيد"
 
@@ -660,7 +661,7 @@ msgid "Show entries on your site as a table, a list or cards. Put a View on any 
 msgstr "اعرض الإدخالات على موقعك كجدول أو قائمة أو بطاقات. ضع العرض في أي صفحة باستخدام رمزه القصير."
 
 #: admin/class-admin-ui.php:252 admin/class-forms-list.php:61
-#: builder/src/app.jsx:915
+#: builder/src/app.jsx:938
 msgid "Start from a template"
 msgstr "البدء من قالب"
 
@@ -742,24 +743,106 @@ msgstr "الملاحظات والدعم"
 msgid "Feedback"
 msgstr "الملاحظات"
 
+#: admin/class-admin.php:343 admin/class-admin.php:349
+#: admin/class-form-editor.php:123
+msgid "General"
+msgstr "عام"
+
+#: admin/class-admin.php:344
+msgid "Protection"
+msgstr ""
+
+#: admin/class-admin.php:345 admin/views/upgrade.php:28
+#: includes/class-pro-absent.php:113
+msgid "Payments"
+msgstr "المدفوعات"
+
+#: admin/class-admin.php:350
+msgid "Email & alerts"
+msgstr ""
+
+#: admin/class-admin.php:351
+msgid "CAPTCHA"
+msgstr ""
+
+#: admin/class-admin.php:352
+msgid "Spam rules"
+msgstr "قواعد الرسائل المزعجة"
+
+#: admin/class-admin.php:353
+msgid "Stripe"
+msgstr "Stripe"
+
+#: admin/class-admin.php:354
+msgid "PayPal"
+msgstr "PayPal"
+
+#: admin/class-admin.php:355
+msgid "Mollie"
+msgstr "Mollie"
+
+#: admin/class-admin.php:356
+msgid "Square"
+msgstr "Square"
+
+#: admin/class-admin.php:357
+msgid "Authorize.Net"
+msgstr "Authorize.Net"
+
+#: admin/class-admin.php:358
+msgid "Abandoned forms"
+msgstr "النماذج المتروكة"
+
+#: admin/class-admin.php:359
+msgid "AI"
+msgstr ""
+
+#: admin/class-admin.php:360
+msgid "PDF fonts"
+msgstr "خطوط PDF"
+
+#: admin/class-admin.php:361
+msgid "Data & privacy"
+msgstr ""
+
+#: admin/class-admin.php:362 admin/views/settings.php:250
+msgid "License"
+msgstr "الترخيص"
+
+#: admin/class-admin.php:365
+msgid "Find a setting…"
+msgstr ""
+
+#: admin/class-admin.php:366
+msgid "No setting matches."
+msgstr ""
+
+#: admin/class-admin.php:367
+msgid "Unsaved changes"
+msgstr ""
+
+#: admin/class-admin.php:368
+msgid "You have unsaved changes. Leave anyway?"
+msgstr ""
+
 #. translators: %s: feedback type (bug report, feature request, …).
-#: admin/class-admin.php:495
+#: admin/class-admin.php:528
 #, php-format
 msgid "Trinity Forms feedback: %s"
 msgstr "ملاحظات Trinity Forms: %s"
 
-#: admin/class-admin.php:532
+#: admin/class-admin.php:565
 msgid "You are not allowed to view this entry."
 msgstr "غير مسموح لك بعرض هذا الإدخال."
 
 #. translators: %s: display name of the user who resent the notification.
-#: admin/class-admin.php:649
+#: admin/class-admin.php:682
 #, php-format
 msgid "Notifications resent by %s."
 msgstr "أعاد %s إرسال الإشعارات."
 
 #. translators: 1: user display name, 2: comma-separated list of field labels.
-#: admin/class-admin.php:846
+#: admin/class-admin.php:879
 #, php-format
 msgid "Edited by %1$s — changed: %2$s."
 msgstr "حرّره %1$s، وتغيّر: %2$s."
@@ -797,7 +880,7 @@ msgstr "إدراج وسم دمج"
 msgid "Sending…"
 msgstr "جارٍ الإرسال…"
 
-#: admin/class-form-editor.php:82 admin/class-form-editor.php:910
+#: admin/class-form-editor.php:82 admin/class-form-editor.php:935
 #: includes/fields/class-field-product.php:65
 msgid "— select —"
 msgstr "— اختر —"
@@ -815,569 +898,609 @@ msgid "Trinity Forms — Settings"
 msgstr "Trinity Forms — الإعدادات"
 
 #: admin/class-form-editor.php:122
-msgid "General"
-msgstr "عام"
+msgid "Basics"
+msgstr ""
 
-#: admin/class-form-editor.php:123 builder/src/app.jsx:618
+#: admin/class-form-editor.php:124 builder/src/app.jsx:618
 #: builder/src/app.jsx:631
 msgid "Notifications"
 msgstr "الإشعارات"
 
-#: admin/class-form-editor.php:124
+#: admin/class-form-editor.php:125
 msgid "Confirmations"
 msgstr "رسائل التأكيد"
 
-#: admin/class-form-editor.php:125
+#: admin/class-form-editor.php:126
 msgid "Layout"
 msgstr "التخطيط"
 
-#: admin/class-form-editor.php:126 builder/src/app.jsx:767
+#: admin/class-form-editor.php:127
+msgid "Rules"
+msgstr ""
+
+#: admin/class-form-editor.php:128 builder/src/app.jsx:767
 msgid "Restrictions"
 msgstr "القيود"
 
-#: admin/class-form-editor.php:127 builder/src/app.jsx:832
+#: admin/class-form-editor.php:129 builder/src/app.jsx:832
 msgid "Quiz"
 msgstr ""
 
-#: admin/class-form-editor.php:136 builder/src/app.jsx:722
+#: admin/class-form-editor.php:141 builder/src/app.jsx:722
 msgid "Submit button text"
 msgstr "نص زر الإرسال"
 
-#: admin/class-form-editor.php:137 admin/class-form-editor.php:353
+#: admin/class-form-editor.php:142 admin/class-form-editor.php:358
 #: includes/class-form-basics.php:48 includes/class-form-manager.php:325
 #: includes/class-gf-importer.php:231 public/class-form-renderer.php:166
 #: builder/src/app.jsx:724
 msgid "Submit"
 msgstr "إرسال"
 
-#: admin/class-form-editor.php:139 builder/src/app.jsx:728
+#: admin/class-form-editor.php:144 builder/src/app.jsx:728
 msgid "After submit"
 msgstr "بعد الإرسال"
 
-#: admin/class-form-editor.php:141 builder/src/app.jsx:731
+#: admin/class-form-editor.php:146 builder/src/app.jsx:731
 msgid "Show a message"
 msgstr "إظهار رسالة"
 
-#: admin/class-form-editor.php:142 builder/src/app.jsx:732
+#: admin/class-form-editor.php:147 builder/src/app.jsx:732
 msgid "Go to a page"
 msgstr "الانتقال إلى صفحة"
 
-#: admin/class-form-editor.php:143 builder/src/app.jsx:733
+#: admin/class-form-editor.php:148 builder/src/app.jsx:733
 msgid "Go to a URL"
 msgstr "الانتقال إلى URL"
 
-#: admin/class-form-editor.php:145 includes/importers/class-formidable.php:238
+#: admin/class-form-editor.php:150 includes/importers/class-formidable.php:238
 #: includes/importers/class-forminator.php:231
 #: includes/importers/class-wpforms.php:517 builder/src/app.jsx:739
 msgid "Confirmation message"
 msgstr "رسالة التأكيد"
 
-#: admin/class-form-editor.php:146 includes/class-confirmations.php:46
+#: admin/class-form-editor.php:151 includes/class-confirmations.php:46
 #: includes/class-form-manager.php:327 builder/src/app.jsx:741
 msgid "Thank you!"
 msgstr "شكرًا لك!"
 
-#: admin/class-form-editor.php:147 admin/class-form-editor.php:905
+#: admin/class-form-editor.php:152 admin/class-form-editor.php:930
 #: builder/src/app.jsx:747
 msgid "Page"
 msgstr "الصفحة"
 
-#: admin/class-form-editor.php:149 admin/class-form-qr.php:173
+#: admin/class-form-editor.php:154 admin/class-form-qr.php:173
 #: builder/src/app.jsx:750
 msgid "Choose a page"
 msgstr "اختر صفحة"
 
-#: admin/class-form-editor.php:154 builder/src/app.jsx:758
+#: admin/class-form-editor.php:159 builder/src/app.jsx:758
 msgid "Redirect URL"
 msgstr "رابط إعادة التوجيه (URL)"
 
-#: admin/class-form-editor.php:163
+#: admin/class-form-editor.php:168
 msgid "Allow save & continue later"
 msgstr "السماح بالحفظ والمتابعة لاحقًا"
 
-#: admin/class-form-editor.php:164
+#: admin/class-form-editor.php:169
 msgid "Show a save button so users can resume later via emailed link"
 msgstr "إظهار زر حفظ ليتمكن الزوّار من المتابعة لاحقًا عبر رابط يصلهم بالبريد"
 
-#: admin/class-form-editor.php:172
+#: admin/class-form-editor.php:177
 msgid "Bot challenge (CAPTCHA)"
 msgstr "تحدي الروبوتات (CAPTCHA)"
 
 #. translators: %s: CAPTCHA provider name, e.g. "Google reCAPTCHA v2".
-#: admin/class-form-editor.php:178
+#: admin/class-form-editor.php:183
 #, php-format
 msgid "Enable the bot challenge for this form (provider: %s)"
 msgstr "تفعيل تحدي الروبوتات لهذا النموذج (المزوّد: %s)"
 
 #. translators: %s = link to settings page
-#: admin/class-form-editor.php:185
+#: admin/class-form-editor.php:190
 #, php-format
 msgid "Add the CAPTCHA provider's site + secret keys in %s first."
 msgstr "أضف مفتاحَي الموقع والسر لمزوّد CAPTCHA في %s أولًا."
 
-#: admin/class-form-editor.php:186
+#: admin/class-form-editor.php:191
 msgid "Trinity Forms Settings"
 msgstr "إعدادات Trinity Forms"
 
-#: admin/class-form-editor.php:191
+#: admin/class-form-editor.php:196
 msgid "Retention (days)"
 msgstr "مدة الاحتفاظ (بالأيام)"
 
-#: admin/class-form-editor.php:193
+#: admin/class-form-editor.php:198
 msgid "0 = inherit global setting. Entries older than this are deleted by the daily cron."
 msgstr "0 = استخدام الإعداد العام. تحذف مهمة cron اليومية الإدخالات الأقدم من ذلك."
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: admin/class-form-editor.php:205
+#: admin/class-form-editor.php:210
 #, php-format
 msgid "Your Trinity Forms Pro license is not active, so new Pro features can't be added to this form. Everything it already uses keeps working for your visitors, and you can still change it. %1$sRenew or enter your license key in Settings%2$s."
 msgstr "ترخيص Trinity Forms Pro غير نشط، لذا لا يمكن إضافة ميزات Pro جديدة إلى هذا النموذج. كل ما يستخدمه حاليًا يستمر بالعمل لزوّارك، وما زال بإمكانك تعديله. %1$sجدّد الترخيص أو أدخل مفتاح الترخيص في الإعدادات%2$s."
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: admin/class-form-editor.php:218
+#: admin/class-form-editor.php:223
 #, php-format
 msgid "Pro is installed but not activated. %1$sEnter your license key in Settings%2$s to turn on file uploads, payments, integrations and the other Pro features."
 msgstr "Pro مثبّت لكنه غير مُفعّل. %1$sأدخل مفتاح الترخيص في الإعدادات%2$s لتشغيل رفع الملفات والمدفوعات والتكاملات وبقية ميزات Pro."
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: admin/class-form-editor.php:237
+#: admin/class-form-editor.php:242
 #, php-format
 msgid "Need signatures, payments or save and continue? %1$sSee what Pro adds%2$s."
 msgstr "تحتاج إلى التوقيعات أو المدفوعات أو الحفظ والمتابعة؟ %1$sاطّلع على ما يضيفه Pro%2$s."
 
 #. translators: %s: the embed shortcode, wrapped in a <code> tag.
-#: admin/class-form-editor.php:249
+#: admin/class-form-editor.php:254
 #, php-format
 msgid "Embed shortcode: %s"
 msgstr "رمز التضمين القصير: %s"
 
-#: admin/class-form-editor.php:254 includes/class-onboarding.php:118
+#: admin/class-form-editor.php:259 includes/class-onboarding.php:118
 msgid "Create a page with this form"
 msgstr "إنشاء صفحة بهذا النموذج"
 
-#: admin/class-form-editor.php:255
+#: admin/class-form-editor.php:260
 msgid "Makes a draft page holding this form and opens it. Nothing goes live until you publish it."
 msgstr "ينشئ صفحة مسودة تحتوي هذا النموذج ويفتحها. لا يُنشر شيء حتى تنشره أنت."
 
-#: admin/class-form-editor.php:260
+#: admin/class-form-editor.php:265
 msgid "Send an email each time the form is submitted."
 msgstr "أرسل رسالة بريد في كل مرة يُرسل فيها النموذج."
 
-#: admin/class-form-editor.php:268
+#: admin/class-form-editor.php:273
 msgid "Merge tags for this form — click to copy:"
 msgstr "وسوم الدمج لهذا النموذج، انقر للنسخ:"
 
-#: admin/class-form-editor.php:283
+#: admin/class-form-editor.php:288
 msgid "Add fields to the form and save it to see their tags here."
 msgstr "أضف حقولًا إلى النموذج واحفظه لترى وسومها هنا."
 
-#: admin/class-form-editor.php:289
+#: admin/class-form-editor.php:294
 msgid "+ Add notification"
 msgstr "+ إضافة إشعار"
 
-#: admin/class-form-editor.php:294
+#: admin/class-form-editor.php:299
 msgid "What the visitor sees after submitting. The first confirmation whose conditions match wins; if none do, the default on the General tab is used."
 msgstr "ما يراه الزائر بعد الإرسال. أول رسالة تأكيد تتطابق شروطها هي التي تُعرض، وإن لم تتطابق أي منها تُستخدم الرسالة الافتراضية في تبويب عام."
 
-#: admin/class-form-editor.php:304
+#: admin/class-form-editor.php:309
 msgid "+ Add confirmation"
 msgstr "+ إضافة رسالة تأكيد"
 
-#: admin/class-form-editor.php:306
+#: admin/class-form-editor.php:311
 msgid "Suspected spam"
 msgstr "يُشتبه أنه مزعج"
 
-#: admin/class-form-editor.php:308 admin/class-form-editor.php:902
+#: admin/class-form-editor.php:313 admin/class-form-editor.php:927
 #: admin/views/feedback.php:62 includes/class-block-defaults.php:62
 #: includes/class-plugin.php:210 includes/class-templates.php:72
 msgid "Message"
 msgstr "الرسالة"
 
-#: admin/class-form-editor.php:310
+#: admin/class-form-editor.php:315
 msgid "Leave blank to show the normal confirmation"
 msgstr "اتركه فارغًا لإظهار رسالة التأكيد العادية"
 
-#: admin/class-form-editor.php:312
+#: admin/class-form-editor.php:317
 msgid "Blank is the safer default: telling a bot it was caught helps it tune around the filter, and telling a wrongly-flagged person the same thing helps nobody. The submission is kept either way — look under Entries → Spam."
 msgstr "الفراغ هو الخيار الأكثر أمانًا: إخبار الروبوت أنه انكشف يساعده على التحايل على المرشّح، وإخبار شخص صُنّف خطأً بالأمر نفسه لا يفيد أحدًا. يُحفظ الإرسال في الحالتين، راجعه في الإدخالات ← مزعج."
 
-#: admin/class-form-editor.php:319
+#: admin/class-form-editor.php:324
 msgid "How the form looks. Every setting here is a default — a field that makes its own choice keeps it."
 msgstr "شكل النموذج. كل إعداد هنا افتراضي، والحقل الذي له اختياره الخاص يحتفظ به."
 
-#: admin/class-form-editor.php:326
+#: admin/class-form-editor.php:331
 msgid "Style"
 msgstr "النمط"
 
-#: admin/class-form-editor.php:334
+#: admin/class-form-editor.php:339
 msgid "Accent colour"
 msgstr "اللون المميّز"
 
-#: admin/class-form-editor.php:337
+#: admin/class-form-editor.php:342
 msgid "Reset"
 msgstr "إعادة ضبط"
 
-#: admin/class-form-editor.php:338
+#: admin/class-form-editor.php:343
 msgid "Used for the button, the focus ring and ticked boxes."
 msgstr "يُستخدم للزر وإطار التركيز والمربعات المحدّدة."
 
-#: admin/class-form-editor.php:344
+#: admin/class-form-editor.php:349
 msgid "Preview"
 msgstr "معاينة"
 
-#: admin/class-form-editor.php:351
+#: admin/class-form-editor.php:356
 msgid "Your name"
 msgstr "اسمك"
 
-#: admin/class-form-editor.php:352
+#: admin/class-form-editor.php:357
 msgid "Send me a copy"
 msgstr "أرسل لي نسخة"
 
-#: admin/class-form-editor.php:355
+#: admin/class-form-editor.php:360
 msgid "A rough preview. Your theme's fonts and colours also apply on the real page."
 msgstr "معاينة تقريبية. خطوط قالبك وألوانه تنطبق أيضًا على الصفحة الحقيقية."
 
-#: admin/class-form-editor.php:358
+#: admin/class-form-editor.php:363
 msgid "Labels"
 msgstr "التسميات"
 
-#: admin/class-form-editor.php:362 admin/class-form-editor.php:375
-#: admin/class-form-editor.php:407 blocks/field-shared.js:155
-#: builder/src/field-panel.jsx:458
+#: admin/class-form-editor.php:367 admin/class-form-editor.php:380
+#: admin/class-form-editor.php:412 blocks/field-shared.js:155
+#: builder/src/field-panel.jsx:469
 msgid "Above the field"
 msgstr "أعلى الحقل"
 
-#: admin/class-form-editor.php:363
+#: admin/class-form-editor.php:368
 msgid "To the left"
 msgstr "إلى اليسار"
 
-#: admin/class-form-editor.php:364
+#: admin/class-form-editor.php:369
 msgid "To the right"
 msgstr "إلى اليمين"
 
-#: admin/class-form-editor.php:365
+#: admin/class-form-editor.php:370
 msgid "Hidden (use placeholders)"
 msgstr "مخفية (استخدام النص التوضيحي)"
 
-#: admin/class-form-editor.php:367
+#: admin/class-form-editor.php:372
 msgid "Hidden keeps the label for screen readers — it is only removed visually."
 msgstr "الإخفاء يُبقي التسمية لقارئات الشاشة، فهي تُزال بصريًا فقط."
 
-#: admin/class-form-editor.php:370 blocks/field-shared.js:108
-#: builder/src/field-panel.jsx:23
+#: admin/class-form-editor.php:375 blocks/field-shared.js:108
+#: builder/src/field-panel.jsx:24
 msgid "Help text"
 msgstr "نص المساعدة"
 
-#: admin/class-form-editor.php:374 admin/class-form-editor.php:406
-#: blocks/field-shared.js:154 builder/src/field-panel.jsx:457
+#: admin/class-form-editor.php:379 admin/class-form-editor.php:411
+#: blocks/field-shared.js:154 builder/src/field-panel.jsx:468
 msgid "Below the field"
 msgstr "أسفل الحقل"
 
-#: admin/class-form-editor.php:379
+#: admin/class-form-editor.php:384
 msgid "Sub-labels"
 msgstr "التسميات الفرعية"
 
-#: admin/class-form-editor.php:383
+#: admin/class-form-editor.php:388
 msgid "Below the input"
 msgstr "أسفل حقل الإدخال"
 
-#: admin/class-form-editor.php:384
+#: admin/class-form-editor.php:389
 msgid "Above the input"
 msgstr "أعلى حقل الإدخال"
 
-#: admin/class-form-editor.php:385 includes/class-block-defaults.php:42
+#: admin/class-form-editor.php:390 includes/class-block-defaults.php:42
 #: blocks/field-hidden/index.js:34
 msgid "Hidden"
 msgstr "مخفي"
 
-#: admin/class-form-editor.php:387
+#: admin/class-form-editor.php:392
 msgid "The \"First\" and \"Last\" under a name field, or the parts of an address."
 msgstr "\"الاسم الأول\" و\"اسم العائلة\" تحت حقل الاسم، أو أجزاء العنوان."
 
-#: admin/class-form-editor.php:390
+#: admin/class-form-editor.php:395
 msgid "Required fields"
 msgstr "الحقول المطلوبة"
 
-#: admin/class-form-editor.php:394
+#: admin/class-form-editor.php:399
 msgid "Mark required with *"
 msgstr "تمييز المطلوب بـ *"
 
-#: admin/class-form-editor.php:395
+#: admin/class-form-editor.php:400
 msgid "Mark required with \"(required)\""
 msgstr "تمييز المطلوب بـ \"(مطلوب)\""
 
-#: admin/class-form-editor.php:396
+#: admin/class-form-editor.php:401
 msgid "Mark the optional ones instead"
 msgstr "تمييز الاختيارية بدلًا من ذلك"
 
-#: admin/class-form-editor.php:397
+#: admin/class-form-editor.php:402
 msgid "Do not mark either"
 msgstr "عدم تمييز أي منهما"
 
-#: admin/class-form-editor.php:399
+#: admin/class-form-editor.php:404
 msgid "On a form where nearly everything is required, marking the optional ones reads better."
 msgstr "في نموذج معظم حقوله مطلوبة، يكون تمييز الحقول الاختيارية أوضح."
 
-#: admin/class-form-editor.php:402
+#: admin/class-form-editor.php:407
 msgid "Errors"
 msgstr "الأخطاء"
 
-#: admin/class-form-editor.php:413
+#: admin/class-form-editor.php:418
 msgid "Also list every problem at the top of the form"
 msgstr "عرض كل المشكلات أيضًا أعلى النموذج"
 
-#: admin/class-form-editor.php:415
+#: admin/class-form-editor.php:420
 msgid "Worth turning on for a long form, where the inline errors can all be below the fold and a failed submit looks like nothing happened."
 msgstr "يستحق التفعيل في النموذج الطويل، حيث قد تكون كل الأخطاء الظاهرة بجانب الحقول خارج الشاشة فيبدو الإرسال الفاشل وكأن شيئًا لم يحدث."
 
-#: admin/class-form-editor.php:418
+#: admin/class-form-editor.php:423
 msgid "Form CSS class"
 msgstr "فئة CSS للنموذج"
 
-#: admin/class-form-editor.php:422
+#: admin/class-form-editor.php:427
 msgid "Submit button"
 msgstr "زر الإرسال"
 
-#: admin/class-form-editor.php:424
+#: admin/class-form-editor.php:429
 msgid "Image"
 msgstr "صورة"
 
-#: admin/class-form-editor.php:427
+#: admin/class-form-editor.php:432
 msgid "Leave blank for a normal button. The button text above is used as the image's alt text."
 msgstr "اتركه فارغًا لزر عادي. يُستخدم نص الزر أعلاه نصًا بديلًا (alt) للصورة."
 
-#: admin/class-form-editor.php:430
+#: admin/class-form-editor.php:435
 msgid "Only show when"
 msgstr "الإظهار فقط عندما"
 
-#: admin/class-form-editor.php:439
+#: admin/class-form-editor.php:444
 msgid "— always show it —"
 msgstr "— الإظهار دائمًا —"
 
-#: admin/class-form-editor.php:455
+#: admin/class-form-editor.php:460
 msgid "Useful for a consent checkbox that has to be ticked before the form can be sent."
 msgstr "مفيد لمربع موافقة يجب تحديده قبل إرسال النموذج."
 
-#: admin/class-form-editor.php:461 builder/src/app.jsx:769
+#: admin/class-form-editor.php:466 builder/src/app.jsx:769
 msgid "Control when the form accepts submissions, and how many it takes. Leave a field blank or at 0 to leave that rule off."
 msgstr "تحكّم في متى يقبل النموذج الإرسالات، وكم إرسالًا يقبل. اترك الحقل فارغًا أو 0 لتعطيل تلك القاعدة."
 
-#: admin/class-form-editor.php:463 builder/src/app.jsx:771
+#: admin/class-form-editor.php:468 builder/src/app.jsx:771
 msgid "Schedule"
 msgstr "الجدولة"
 
-#: admin/class-form-editor.php:465 builder/src/app.jsx:773
+#: admin/class-form-editor.php:470 builder/src/app.jsx:773
 msgid "Opens"
 msgstr "يُفتح في"
 
-#: admin/class-form-editor.php:468 builder/src/app.jsx:776
+#: admin/class-form-editor.php:473 builder/src/app.jsx:776
 msgid "Before this, visitors see the message below instead of the form. Uses your site's timezone."
 msgstr "قبل ذلك يرى الزوّار الرسالة أدناه بدل النموذج. يستخدم المنطقة الزمنية لموقعك."
 
-#: admin/class-form-editor.php:470 builder/src/app.jsx:780
+#: admin/class-form-editor.php:475 builder/src/app.jsx:780
 msgid "Message before it opens"
 msgstr "الرسالة قبل الفتح"
 
-#: admin/class-form-editor.php:471 includes/class-restrictions.php:73
+#: admin/class-form-editor.php:476 includes/class-restrictions.php:73
 #: builder/src/app.jsx:782
 msgid "This form is not open yet."
 msgstr "هذا النموذج لم يُفتح بعد."
 
-#: admin/class-form-editor.php:472 builder/src/app.jsx:786
+#: admin/class-form-editor.php:477 builder/src/app.jsx:786
 msgid "Closes"
 msgstr "يُغلق في"
 
-#: admin/class-form-editor.php:474 builder/src/app.jsx:792
+#: admin/class-form-editor.php:479 builder/src/app.jsx:792
 msgid "Message after it closes"
 msgstr "الرسالة بعد الإغلاق"
 
-#: admin/class-form-editor.php:475 includes/class-restrictions.php:81
+#: admin/class-form-editor.php:480 includes/class-restrictions.php:81
 #: builder/src/app.jsx:794
 msgid "This form is now closed."
 msgstr "هذا النموذج مغلق الآن."
 
-#: admin/class-form-editor.php:478 builder/src/app.jsx:797
+#: admin/class-form-editor.php:483 builder/src/app.jsx:797
 msgid "Entry limits"
 msgstr "حدود الإدخالات"
 
-#: admin/class-form-editor.php:480 builder/src/app.jsx:799
+#: admin/class-form-editor.php:485 builder/src/app.jsx:799
 msgid "Total entries"
 msgstr "إجمالي الإدخالات"
 
-#: admin/class-form-editor.php:483 builder/src/app.jsx:799
+#: admin/class-form-editor.php:488 builder/src/app.jsx:799
 msgid "0 = unlimited. Spam and trashed entries do not count towards the limit."
 msgstr "0 = بلا حد. الإدخالات المزعجة والمحذوفة لا تُحسب ضمن الحد."
 
-#: admin/class-form-editor.php:485 builder/src/app.jsx:800
+#: admin/class-form-editor.php:490 builder/src/app.jsx:800
 msgid "Per logged-in user"
 msgstr "لكل عضو مسجّل"
 
-#: admin/class-form-editor.php:487 builder/src/app.jsx:801
+#: admin/class-form-editor.php:492 builder/src/app.jsx:801
 msgid "Per IP address"
 msgstr "لكل عنوان IP"
 
-#: admin/class-form-editor.php:490 builder/src/app.jsx:801
+#: admin/class-form-editor.php:495 builder/src/app.jsx:801
 msgid "Blunt: everyone behind one office router or mobile network shares an address."
 msgstr "تقييد حاد: كل من يتصل عبر موجّه مكتب واحد أو شبكة جوال واحدة يتشاركون العنوان نفسه."
 
-#: admin/class-form-editor.php:492 builder/src/app.jsx:814
+#: admin/class-form-editor.php:497 builder/src/app.jsx:814
 msgid "Message when full"
 msgstr "الرسالة عند امتلاء الحد"
 
-#: admin/class-form-editor.php:493 includes/class-restrictions.php:99
+#: admin/class-form-editor.php:498 includes/class-restrictions.php:99
 #: builder/src/app.jsx:816
 msgid "This form is no longer accepting submissions."
 msgstr "هذا النموذج لم يعد يقبل الإرسالات."
 
-#: admin/class-form-editor.php:494 builder/src/app.jsx:820
+#: admin/class-form-editor.php:499 builder/src/app.jsx:820
 msgid "Message when you've already submitted"
 msgstr "الرسالة عند الإرسال السابق"
 
-#: admin/class-form-editor.php:495 includes/class-restrictions.php:110
+#: admin/class-form-editor.php:500 includes/class-restrictions.php:110
 #: includes/class-restrictions.php:122 builder/src/app.jsx:822
 msgid "You have already submitted this form."
 msgstr "لقد أرسلت هذا النموذج من قبل."
 
-#: admin/class-form-editor.php:498 builder/src/app.jsx:825
+#: admin/class-form-editor.php:503 builder/src/app.jsx:825
 msgid "Poll"
 msgstr "استطلاع"
 
-#: admin/class-form-editor.php:500
+#: admin/class-form-editor.php:505
 msgid "Poll mode"
 msgstr "وضع الاستطلاع"
 
-#: admin/class-form-editor.php:505 builder/src/app.jsx:827
+#: admin/class-form-editor.php:510 builder/src/app.jsx:827
 msgid "Poll: after a vote, show the results instead of the form"
 msgstr "استطلاع: بعد التصويت، اعرض النتائج بدلًا من النموذج"
 
-#: admin/class-form-editor.php:507 builder/src/app.jsx:828
+#: admin/class-form-editor.php:512 builder/src/app.jsx:828
 msgid "The browser remembers the vote, so there is no IP check. The results show right after voting and on later visits from the same browser. The limits above, if you set one, also show the results instead of an error."
 msgstr "يتذكّر المتصفح التصويت، لذلك لا يوجد فحص لعنوان IP. تظهر النتائج بعد التصويت مباشرة وفي الزيارات اللاحقة من المتصفح نفسه. والحدود أعلاه، إن وضعت أحدها، تعرض النتائج أيضًا بدلًا من رسالة خطأ."
 
-#: admin/class-form-editor.php:511 builder/src/app.jsx:875
+#: admin/class-form-editor.php:516 builder/src/app.jsx:898
 msgid "Who can submit"
 msgstr "من يمكنه الإرسال"
 
-#: admin/class-form-editor.php:513
+#: admin/class-form-editor.php:518
 msgid "Require login"
 msgstr "اشتراط تسجيل الدخول"
 
-#: admin/class-form-editor.php:518 builder/src/app.jsx:877
+#: admin/class-form-editor.php:523 builder/src/app.jsx:900
 msgid "Only logged-in users may see and submit this form"
 msgstr "فقط الأعضاء المسجّلون يمكنهم رؤية هذا النموذج وإرساله"
 
-#: admin/class-form-editor.php:521 builder/src/app.jsx:882
+#: admin/class-form-editor.php:526 builder/src/app.jsx:905
 msgid "Message for logged-out visitors"
 msgstr "رسالة للزوّار غير المسجّلين"
 
-#: admin/class-form-editor.php:522 includes/class-restrictions.php:52
-#: builder/src/app.jsx:884
+#: admin/class-form-editor.php:527 includes/class-restrictions.php:52
+#: builder/src/app.jsx:907
 msgid "Please log in to fill in this form."
 msgstr "الرجاء تسجيل الدخول لتعبئة هذا النموذج."
 
-#: admin/class-form-editor.php:531
+#: admin/class-form-editor.php:536
 msgid "A form becomes a quiz when a Radio or Dropdown field has a correct answer (in the field's settings). These settings apply to the whole quiz."
 msgstr ""
 
-#: admin/class-form-editor.php:532
+#: admin/class-form-editor.php:537
 msgid "Marking"
 msgstr ""
 
-#: admin/class-form-editor.php:534 blocks/field-radio/index.js:37
+#: admin/class-form-editor.php:539 blocks/field-radio/index.js:37
 #: blocks/field-select/index.js:37 builder/src/app.jsx:837
-#: builder/src/field-panel.jsx:128
+#: builder/src/field-panel.jsx:129
 msgid "Points off for a wrong answer"
 msgstr ""
 
-#: admin/class-form-editor.php:537
+#: admin/class-form-editor.php:542
 msgid "Negative marking, e.g. 0.25. 0 = none. A question left unanswered scores 0, and the total can go below zero. A field's own value overrides this."
 msgstr ""
 
-#: admin/class-form-editor.php:539 admin/views/entry-detail.php:307
+#: admin/class-form-editor.php:544 admin/views/entry-detail.php:307
 msgid "Answer key"
 msgstr ""
 
-#: admin/class-form-editor.php:544 builder/src/app.jsx:844
+#: admin/class-form-editor.php:549 builder/src/app.jsx:844
 msgid "Show the correct answers in {quiz_answer_key}"
 msgstr ""
 
-#: admin/class-form-editor.php:546
+#: admin/class-form-editor.php:551
 msgid "Put {quiz_answer_key} in the confirmation message or an email to list every question with the answer given. Unticked, it shows only right or wrong."
 msgstr ""
 
-#: admin/class-form-editor.php:550
+#: admin/class-form-editor.php:553
+msgid "Question numbers"
+msgstr ""
+
+#: admin/class-form-editor.php:557 builder/src/app.jsx:849
+msgid "Number the questions (1., 2., 3. …)"
+msgstr ""
+
+#: admin/class-form-editor.php:559 admin/views/assistants.php:240
+msgid "Result"
+msgstr "النتيجة"
+
+#: admin/class-form-editor.php:563 builder/src/app.jsx:854
+msgid "Show the score and the answer key after the quiz is sent"
+msgstr ""
+
+#: admin/class-form-editor.php:565
+msgid "Added under the confirmation message. To word it yourself, use these tags in the message instead (this is then skipped): {quiz_score}, {quiz_max}, {quiz_percent}, {quiz_correct}, {quiz_wrong}, {quiz_blank}, {quiz_time}, {quiz_answer_key}."
+msgstr ""
+
+#: admin/class-form-editor.php:569
 msgid "Time limit"
 msgstr ""
 
-#: admin/class-form-editor.php:552 builder/src/app.jsx:851
+#: admin/class-form-editor.php:571 builder/src/app.jsx:862
 msgid "Time limit (minutes)"
 msgstr ""
 
-#: admin/class-form-editor.php:555 builder/src/app.jsx:852
+#: admin/class-form-editor.php:574 builder/src/app.jsx:863
 msgid "0 = no limit. 180 is a 3-hour test. When time runs out, the answers given so far are sent and scored."
 msgstr ""
 
-#: admin/class-form-editor.php:557
+#: admin/class-form-editor.php:576
 msgid "Countdown"
 msgstr ""
 
-#: admin/class-form-editor.php:561 builder/src/app.jsx:859
+#: admin/class-form-editor.php:580 builder/src/app.jsx:870
 msgid "Show the time left (h:mm:ss) at the top of the quiz"
 msgstr ""
 
-#: admin/class-form-editor.php:564
+#: admin/class-form-editor.php:582 builder/src/app.jsx:877
+msgid "Timer starts"
+msgstr ""
+
+#: admin/class-form-editor.php:584 builder/src/app.jsx:881
+msgid "When the visitor presses Start quiz"
+msgstr ""
+
+#: admin/class-form-editor.php:585 builder/src/app.jsx:882
+msgid "As soon as the page opens"
+msgstr ""
+
+#: admin/class-form-editor.php:587
+msgid "With Start quiz, visitors first see the number of questions and the time limit, and the questions show when they press it."
+msgstr ""
+
+#: admin/class-form-editor.php:589
 msgid "Order"
 msgstr ""
 
-#: admin/class-form-editor.php:566
+#: admin/class-form-editor.php:591
 msgid "Shuffle"
 msgstr ""
 
-#: admin/class-form-editor.php:570 builder/src/app.jsx:864
+#: admin/class-form-editor.php:595 builder/src/app.jsx:887
 msgid "Shuffle the order of the questions (within each page)"
 msgstr ""
 
-#: admin/class-form-editor.php:573 builder/src/app.jsx:869
+#: admin/class-form-editor.php:598 builder/src/app.jsx:892
 msgid "Shuffle the answer options of each question"
 msgstr ""
 
-#: admin/class-form-editor.php:574
+#: admin/class-form-editor.php:599
 msgid "Each visitor gets their own order, even on a cached page. Marks are not affected."
 msgstr ""
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: admin/class-form-editor.php:585
+#: admin/class-form-editor.php:610
 #, php-format
 msgid "Need a time limit with a countdown, or shuffled questions? %1$sSee what Pro adds%2$s."
 msgstr ""
 
-#: admin/class-form-editor.php:713
+#: admin/class-form-editor.php:738
 msgid "Rule"
 msgstr "القاعدة"
 
-#: admin/class-form-editor.php:715
+#: admin/class-form-editor.php:740
 msgid "Always send"
 msgstr "أرسل دائمًا"
 
-#: admin/class-form-editor.php:716
+#: admin/class-form-editor.php:741
 msgid "Send only when"
 msgstr "أرسل فقط عندما"
 
-#: admin/class-form-editor.php:717
+#: admin/class-form-editor.php:742
 msgid "Don't send when"
 msgstr "لا ترسل عندما"
 
-#: admin/class-form-editor.php:722 admin/class-form-editor.php:831
+#: admin/class-form-editor.php:747 admin/class-form-editor.php:856
 msgid "— choose a field —"
 msgstr "— اختر حقلًا —"
 
 #. translators: %s: the rules in words, e.g. "Room type is group, Email is not empty".
-#: admin/class-form-editor.php:744
+#: admin/class-form-editor.php:769
 #, php-format
 msgid "%s. These rules came with an import and are kept as they are when you save. Pick \"Always send\" to remove them."
 msgstr "%s. جاءت هذه القواعد مع الاستيراد وتبقى كما هي عند الحفظ. اختر \"أرسل دائمًا\" لإزالتها."
 
-#: admin/class-form-editor.php:784 admin/class-form-editor.php:892
+#: admin/class-form-editor.php:809 admin/class-form-editor.php:917
 #: includes/class-block-defaults.php:48 includes/class-plugin.php:208
 #: includes/class-templates.php:70 includes/class-templates.php:75
 #: includes/class-templates.php:83 includes/class-templates.php:90
@@ -1388,132 +1511,132 @@ msgstr "%s. جاءت هذه القواعد مع الاستيراد وتبقى ك
 msgid "Name"
 msgstr "الاسم"
 
-#: admin/class-form-editor.php:790
+#: admin/class-form-editor.php:815
 msgid "Enabled"
 msgstr "مُفعّل"
 
-#: admin/class-form-editor.php:795
+#: admin/class-form-editor.php:820
 msgid "Send when"
 msgstr "الإرسال عندما"
 
-#: admin/class-form-editor.php:799
+#: admin/class-form-editor.php:824
 msgid "The form is submitted"
 msgstr "يُرسل النموذج"
 
-#: admin/class-form-editor.php:800
+#: admin/class-form-editor.php:825
 msgid "A payment completes"
 msgstr "تكتمل عملية دفع"
 
-#: admin/class-form-editor.php:801
+#: admin/class-form-editor.php:826
 msgid "An entry is approved"
 msgstr "تتم الموافقة على إدخال"
 
-#: admin/class-form-editor.php:802
+#: admin/class-form-editor.php:827
 msgid "An entry is edited"
 msgstr "يُحرّر إدخال"
 
-#: admin/class-form-editor.php:820
+#: admin/class-form-editor.php:845
 msgid "Send to"
 msgstr "إرسال إلى"
 
-#: admin/class-form-editor.php:822
+#: admin/class-form-editor.php:847
 msgid "These addresses"
 msgstr "هذه العناوين"
 
-#: admin/class-form-editor.php:823
+#: admin/class-form-editor.php:848
 msgid "An email field on the form"
 msgstr "حقل بريد إلكتروني في النموذج"
 
-#: admin/class-form-editor.php:839
+#: admin/class-form-editor.php:864
 msgid "Cc"
 msgstr "نسخة (Cc)"
 
-#: admin/class-form-editor.php:842
+#: admin/class-form-editor.php:867
 msgid "Bcc"
 msgstr "نسخة مخفية (Bcc)"
 
-#: admin/class-form-editor.php:845
+#: admin/class-form-editor.php:870
 msgid "Reply-To"
 msgstr "الرد إلى (Reply-To)"
 
-#: admin/class-form-editor.php:847
+#: admin/class-form-editor.php:872
 msgid "Where your reply goes when you hit Reply. Put the tag of the form's email field here to answer the sender directly."
 msgstr "إلى أين يذهب ردك عند الضغط على رد. ضع هنا وسم حقل البريد الإلكتروني في النموذج للرد على المرسل مباشرة."
 
-#: admin/class-form-editor.php:849
+#: admin/class-form-editor.php:874
 msgid "From name"
 msgstr "اسم المرسل"
 
-#: admin/class-form-editor.php:852
+#: admin/class-form-editor.php:877
 msgid "From email"
 msgstr "بريد المرسل"
 
-#: admin/class-form-editor.php:854
+#: admin/class-form-editor.php:879
 msgid "Leave blank. Sending as the visitor's address makes your notification fail SPF checks and land in spam — use Reply-To above instead."
 msgstr "اتركه فارغًا. الإرسال من عنوان الزائر يُفشل فحوص SPF لإشعارك فيصل إلى البريد المزعج، استخدم Reply-To أعلاه بدلًا من ذلك."
 
-#: admin/class-form-editor.php:856 includes/class-templates.php:111
+#: admin/class-form-editor.php:881 includes/class-templates.php:111
 msgid "Subject"
 msgstr "الموضوع"
 
-#: admin/class-form-editor.php:859
+#: admin/class-form-editor.php:884
 msgid "Body"
 msgstr "النص"
 
-#: admin/class-form-editor.php:865
+#: admin/class-form-editor.php:890
 msgid "Attach any files uploaded with the submission"
 msgstr "إرفاق أي ملفات رُفعت مع الإرسال"
 
-#: admin/class-form-editor.php:870
+#: admin/class-form-editor.php:895
 msgid "Send a test"
 msgstr "إرسال رسالة تجريبية"
 
-#: admin/class-form-editor.php:871 admin/class-forms-list.php:145
+#: admin/class-form-editor.php:896 admin/class-forms-list.php:145
 msgid "Duplicate"
 msgstr "تكرار"
 
-#: admin/class-form-editor.php:872 admin/class-form-editor.php:951
+#: admin/class-form-editor.php:897 admin/class-form-editor.php:976
 #: public/class-public-front.php:172
 msgid "Remove"
 msgstr "إزالة"
 
-#: admin/class-form-editor.php:893
+#: admin/class-form-editor.php:918
 msgid "Enterprise enquiries"
 msgstr "استفسارات الشركات"
 
-#: admin/class-form-editor.php:895
+#: admin/class-form-editor.php:920
 msgid "Then show"
 msgstr "ثم إظهار"
 
-#: admin/class-form-editor.php:897
+#: admin/class-form-editor.php:922
 msgid "A message"
 msgstr "رسالة"
 
-#: admin/class-form-editor.php:898
+#: admin/class-form-editor.php:923
 msgid "A page on this site"
 msgstr "صفحة في هذا الموقع"
 
-#: admin/class-form-editor.php:899
+#: admin/class-form-editor.php:924
 msgid "Another URL"
 msgstr "عنوان URL آخر"
 
-#: admin/class-form-editor.php:915
+#: admin/class-form-editor.php:940
 msgid "URL"
 msgstr "URL"
 
-#: admin/class-form-editor.php:918
+#: admin/class-form-editor.php:943
 msgid "Query string"
 msgstr "سلسلة الاستعلام"
 
-#: admin/class-form-editor.php:920
+#: admin/class-form-editor.php:945
 msgid "Appended to the page or URL above. Merge tags are resolved first."
 msgstr "تُضاف إلى الصفحة أو URL أعلاه. تُستبدل وسوم الدمج أولًا."
 
-#: admin/class-form-editor.php:925
+#: admin/class-form-editor.php:950
 msgid "Only when"
 msgstr "فقط عندما"
 
-#: admin/class-form-editor.php:928
+#: admin/class-form-editor.php:953
 msgid "— always (use the default instead) —"
 msgstr "— دائمًا (استخدم الافتراضي بدلًا من ذلك) —"
 
@@ -1961,11 +2084,7 @@ msgstr "العضو"
 msgid "Asked"
 msgstr "الطلب"
 
-#: admin/views/assistants.php:240
-msgid "Result"
-msgstr "النتيجة"
-
-#: admin/views/assistants.php:250 builder/src/app.jsx:891
+#: admin/views/assistants.php:250 builder/src/app.jsx:914
 msgid "Done"
 msgstr "تم"
 
@@ -2508,8 +2627,8 @@ msgstr "إرسال رسالة تجريبية"
 msgid "Answers"
 msgstr "الإجابات"
 
-#: admin/views/entry-detail.php:288 includes/class-scoring.php:228
-#: includes/class-scoring.php:234
+#: admin/views/entry-detail.php:288 includes/class-scoring.php:296
+#: includes/class-scoring.php:302
 msgid "Not answered"
 msgstr "لم تتم الإجابة"
 
@@ -2564,7 +2683,7 @@ msgid "Transaction ID"
 msgstr "معرّف المعاملة (ID)"
 
 #: admin/views/entry-detail.php:421 includes/class-entries.php:725
-#: includes/class-scoring.php:158
+#: includes/class-scoring.php:226
 msgid "Quiz score"
 msgstr "نتيجة الاختبار"
 
@@ -2832,7 +2951,7 @@ msgstr "إعدادات افتراضية على مستوى الموقع لكل ا
 msgid "Settings sections"
 msgstr "أقسام الإعدادات"
 
-#: admin/views/settings.php:40 includes/class-form-builder.php:353
+#: admin/views/settings.php:40 includes/class-form-builder.php:357
 msgid "Settings saved."
 msgstr "تمّ حفظ الإعدادات."
 
@@ -2878,8 +2997,8 @@ msgstr "عرض الإدخال"
 msgid "Most of the time this means the site has no working mail setup. An SMTP plugin that sends through your email provider usually fixes it."
 msgstr "في أغلب الأحيان يعني هذا أن الموقع ليس لديه إعداد بريد يعمل. عادةً تحل المشكلة إضافة SMTP ترسل عبر مزوّد بريدك الإلكتروني."
 
-#: admin/views/settings.php:117 admin/views/settings.php:234
-#: includes/class-form-builder.php:368
+#: admin/views/settings.php:117 admin/views/settings.php:238
+#: includes/class-form-builder.php:372
 msgid "Save settings"
 msgstr "حفظ الإعدادات"
 
@@ -2967,29 +3086,29 @@ msgstr "لا تحفظ عناوين IP للزوار مع الإدخالات (كل
 msgid "Off by default. A single form can also turn this on in its General settings. Spam lists and rate limits still check the address while a form is being sent; the per IP address entry limit stops working. Addresses already stored stay until you remove them with the Stored IP addresses card above."
 msgstr "معطّل افتراضيًا. يمكن لنموذج واحد أيضًا تفعيله من إعداداته العامة. تظل قوائم الرسائل المزعجة وحدود المعدل تفحص العنوان أثناء إرسال النموذج؛ ويتوقف حد الإدخالات لكل عنوان IP عن العمل. تبقى العناوين المحفوظة سابقًا حتى تزيلها من بطاقة عناوين IP المحفوظة أعلاه."
 
-#: admin/views/settings.php:208
+#: admin/views/settings.php:210
+msgid "Danger zone"
+msgstr ""
+
+#: admin/views/settings.php:212
 msgid "Delete data on uninstall"
 msgstr "حذف البيانات عند إلغاء التثبيت"
 
-#: admin/views/settings.php:213
+#: admin/views/settings.php:217
 msgid "Delete all Trinity Forms data when the plugin is deleted"
 msgstr "حذف كل بيانات Trinity Forms عند حذف الإضافة"
 
-#: admin/views/settings.php:215
+#: admin/views/settings.php:219
 msgid "Off by default. Your forms and entries are kept if you deactivate, delete, or let a Pro license lapse. Tick this only to also remove data on delete."
 msgstr "معطّل افتراضيًا. تبقى نماذجك وإدخالاتك محفوظة إذا عطّلت الإضافة أو حذفتها أو انتهى ترخيص Pro. حدّد هذا فقط إن أردت أيضًا إزالة البيانات عند الحذف."
 
-#: admin/views/settings.php:216
+#: admin/views/settings.php:220
 msgid "Deleting Trinity Forms will then permanently remove all your forms, their entries and every setting. This cannot be undone, so export anything you want to keep first."
 msgstr "عند حذف Trinity Forms بعد ذلك ستُحذف نهائيًا كل نماذجك وإدخالاتها وكل الإعدادات. لا يمكن التراجع عن ذلك، فصدّر أولًا ما تريد الاحتفاظ به."
 
-#: admin/views/settings.php:217
+#: admin/views/settings.php:221
 msgid "Tick this anyway?"
 msgstr "هل تريد تحديده رغم ذلك؟"
-
-#: admin/views/settings.php:246
-msgid "License"
-msgstr "الترخيص"
 
 #: admin/views/transfer.php:30
 msgid "Move a form between sites as a small .json file. Handy for going from a test site to the live one."
@@ -3060,10 +3179,6 @@ msgstr "فتح"
 #: admin/views/transfer.php:92
 msgid "Same files as the WP-CLI commands: wp trinity form export <id> and wp trinity form import <file>."
 msgstr "الملفات نفسها التي تستخدمها أوامر WP-CLI: wp trinity form export <id> و wp trinity form import <file>."
-
-#: admin/views/upgrade.php:28 includes/class-pro-absent.php:113
-msgid "Payments"
-msgstr "المدفوعات"
 
 #: admin/views/upgrade.php:28
 msgid "Collect payments with Stripe, PayPal, Mollie, Square and Authorize.Net, including recurring billing and coupons."
@@ -3560,7 +3675,7 @@ msgstr "الموقع الإلكتروني"
 msgid "Location"
 msgstr "الموقع الجغرافي"
 
-#: includes/class-block-defaults.php:68 builder/src/field-panel.jsx:104
+#: includes/class-block-defaults.php:68 builder/src/field-panel.jsx:105
 msgid "Post title"
 msgstr "عنوان المقالة"
 
@@ -3624,7 +3739,7 @@ msgstr "مرجّح جدًا"
 msgid "Put these in order of importance"
 msgstr "رتّب هذه حسب الأهمية"
 
-#: includes/class-block-defaults.php:84 builder/src/field-panel.jsx:170
+#: includes/class-block-defaults.php:84 builder/src/field-panel.jsx:171
 msgid "Price"
 msgstr "السعر"
 
@@ -3819,15 +3934,15 @@ msgstr "تاريخ الإرسال"
 msgid "Entry ID"
 msgstr "رقم الإدخال"
 
-#: includes/class-entries.php:726 includes/class-scoring.php:159
+#: includes/class-entries.php:726 includes/class-scoring.php:227
 msgid "Highest possible quiz score"
 msgstr "أعلى نتيجة ممكنة في الاختبار"
 
-#: includes/class-entries.php:727 includes/class-scoring.php:161
+#: includes/class-entries.php:727 includes/class-scoring.php:229
 msgid "Correct answers"
 msgstr ""
 
-#: includes/class-entries.php:728 includes/class-scoring.php:162
+#: includes/class-entries.php:728 includes/class-scoring.php:230
 msgid "Wrong answers"
 msgstr ""
 
@@ -3852,7 +3967,7 @@ msgid "Export"
 msgstr "تصدير"
 
 #: includes/class-export-columns.php:107 blocks/conditional-panel.js:75
-#: builder/src/field-panel.jsx:416
+#: builder/src/field-panel.jsx:427
 msgid "Format"
 msgstr "التنسيق"
 
@@ -3920,7 +4035,7 @@ msgid "Open in the visual builder"
 msgstr "فتح في المنشئ المرئي"
 
 #: includes/class-form-builder.php:261 includes/class-form-builder.php:262
-#: includes/class-form-builder.php:378 includes/class-form-builder.php:379
+#: includes/class-form-builder.php:382 includes/class-form-builder.php:383
 msgid "Visual Builder"
 msgstr "المنشئ المرئي"
 
@@ -3938,12 +4053,16 @@ msgid "This page was open too long. Reload it and save again."
 msgstr "ظلت هذه الصفحة مفتوحة مدة طويلة. أعد تحميلها واحفظ مرة أخرى."
 
 #. translators: %s: form title
-#: includes/class-form-builder.php:351
+#: includes/class-form-builder.php:355
 #, php-format
 msgid "Settings for %s"
 msgstr "إعدادات %s"
 
-#: includes/class-form-builder.php:392
+#: includes/class-form-builder.php:372 includes/class-form-revisions.php:420
+msgid "Saved"
+msgstr "وقت الحفظ"
+
+#: includes/class-form-builder.php:396
 msgid "Trinity Forms Visual Builder: run `npm run build:builder` to compile the builder assets."
 msgstr "المنشئ المرئي في Trinity Forms: شغّل `npm run build:builder` لتجميع ملفات المنشئ."
 
@@ -4078,10 +4197,6 @@ msgstr "سيحتفظ الحفظ التالي لهذا النموذج بأول ن
 #: includes/class-form-revisions.php:418
 msgid "Restore this version? The form's fields and settings will be replaced. You can undo this from the list."
 msgstr "استعادة هذا الإصدار؟ ستُستبدل حقول النموذج وإعداداته. يمكنك التراجع عن ذلك من القائمة."
-
-#: includes/class-form-revisions.php:420
-msgid "Saved"
-msgstr "وقت الحفظ"
 
 #: includes/class-form-revisions.php:420
 msgid "By"
@@ -5026,47 +5141,53 @@ msgstr[3] "كل الجداول التي يحتاجها Trinity Forms وعدده�
 msgstr[4] "كل الجداول التي يحتاجها Trinity Forms وعددها %d موجودة في قاعدة البيانات."
 msgstr[5] "كل الجداول التي يحتاجها Trinity Forms وعددها %d موجودة في قاعدة البيانات."
 
-#: includes/class-scoring.php:160
+#. translators: 1: score, 2: highest possible score, 3: percentage.
+#: includes/class-scoring.php:95
+#, php-format
+msgid "You scored %1$s out of %2$s (%3$s)"
+msgstr ""
+
+#: includes/class-scoring.php:228
 msgid "Quiz score as a percentage"
 msgstr ""
 
-#: includes/class-scoring.php:163
+#: includes/class-scoring.php:231
 msgid "Questions left unanswered"
 msgstr ""
 
-#: includes/class-scoring.php:164
+#: includes/class-scoring.php:232
 msgid "Time taken (timed quizzes)"
 msgstr ""
 
-#: includes/class-scoring.php:165
+#: includes/class-scoring.php:233
 msgid "Answer key (each question, the answer given and the correct one)"
 msgstr ""
 
 #. translators: 1: points scored, 2: highest possible score.
-#: includes/class-scoring.php:183
+#: includes/class-scoring.php:251
 #, php-format
 msgid "%1$s / %2$s"
 msgstr "%1$s / %2$s"
 
 #. translators: 1: correct answers, 2: wrong answers, 3: unanswered questions.
-#: includes/class-scoring.php:193
+#: includes/class-scoring.php:261
 #, php-format
 msgid "%1$d correct · %2$d wrong · %3$d unanswered"
 msgstr ""
 
-#: includes/class-scoring.php:226
+#: includes/class-scoring.php:294
 msgid "Correct"
 msgstr ""
 
-#: includes/class-scoring.php:227
+#: includes/class-scoring.php:295
 msgid "Wrong"
 msgstr ""
 
-#: includes/class-scoring.php:239
+#: includes/class-scoring.php:307
 msgid "Your answer:"
 msgstr ""
 
-#: includes/class-scoring.php:241
+#: includes/class-scoring.php:309
 msgid "Correct answer:"
 msgstr ""
 
@@ -5633,7 +5754,7 @@ msgstr "يجب ألا يقل عن %s."
 msgid "Must be no more than %s."
 msgstr "يجب ألا يزيد عن %s."
 
-#: includes/fields/class-field-password.php:35 builder/src/field-panel.jsx:185
+#: includes/fields/class-field-password.php:35 builder/src/field-panel.jsx:186
 msgid "Confirm password"
 msgstr "تأكيد كلمة المرور"
 
@@ -5954,7 +6075,7 @@ msgstr "تم الحفظ. احفظ هذا الرابط في المفضلة للم
 msgid "Could not save progress."
 msgstr "تعذّر حفظ التقدّم."
 
-#: blocks/conditional-panel.js:78 builder/src/field-panel.jsx:419
+#: blocks/conditional-panel.js:78 builder/src/field-panel.jsx:430
 msgid "Pattern"
 msgstr "النمط"
 
@@ -5962,7 +6083,7 @@ msgstr "النمط"
 msgid "A regular expression the value must match, e.g. ^[0-9]{5}$ for a 5-digit ZIP. Leave empty for no check."
 msgstr "تعبير نمطي (regular expression) يجب أن تطابقه القيمة، مثل ^[0-9]{5}$ لرمز بريدي من 5 أرقام. اتركه فارغًا لعدم التحقق."
 
-#: blocks/conditional-panel.js:86 builder/src/field-panel.jsx:427
+#: blocks/conditional-panel.js:86 builder/src/field-panel.jsx:438
 msgid "Error message"
 msgstr "رسالة الخطأ"
 
@@ -5970,7 +6091,7 @@ msgstr "رسالة الخطأ"
 msgid "Shown when the value doesn't match."
 msgstr "تظهر عندما لا تطابق القيمة."
 
-#: blocks/conditional-panel.js:94 builder/src/field-panel.jsx:546
+#: blocks/conditional-panel.js:94 builder/src/field-panel.jsx:557
 msgid "Conditional logic"
 msgstr "المنطق الشرطي"
 
@@ -5983,7 +6104,7 @@ msgid "Any rule matches"
 msgstr "تطابق أي قاعدة"
 
 #: blocks/conditional-rules.js:136 blocks/field-shared.js:88
-#: blocks/field-shared.js:229 builder/src/field-panel.jsx:371
+#: blocks/field-shared.js:229 builder/src/field-panel.jsx:382
 msgid "Field"
 msgstr "الحقل"
 
@@ -6035,8 +6156,29 @@ msgstr "إظهار هذا الحقل"
 msgid "Hide this field"
 msgstr "إخفاء هذا الحقل"
 
-#: blocks/field-checkbox/index.js:17 blocks/field-radio/index.js:18
-#: blocks/field-select/index.js:18
+#: blocks/correct-answer.js:23
+msgid "None (not a quiz question)"
+msgstr ""
+
+#. translators: %s: the stored correct answer.
+#: blocks/correct-answer.js:29
+msgid "%s (not one of the choices)"
+msgstr ""
+
+#: blocks/correct-answer.js:35 builder/src/field-panel.jsx:127
+msgid "Correct answer (quiz)"
+msgstr ""
+
+#: blocks/correct-answer.js:37
+msgid "This answer is not one of the choices, so nobody can get it right. Pick the right choice."
+msgstr ""
+
+#: blocks/correct-answer.js:38
+msgid "Pick the choice that scores points. Leave it on None for a normal form."
+msgstr ""
+
+#: blocks/field-checkbox/index.js:17 blocks/field-radio/index.js:19
+#: blocks/field-select/index.js:19
 msgid "Options (one per line, label | value)"
 msgstr "الخيارات (خيار في كل سطر، التسمية | القيمة)"
 
@@ -6044,17 +6186,17 @@ msgstr "الخيارات (خيار في كل سطر، التسمية | القي�
 msgid "Internal label"
 msgstr "التسمية الداخلية"
 
-#: blocks/field-consent/index.js:17 builder/src/field-panel.jsx:172
+#: blocks/field-consent/index.js:17 builder/src/field-panel.jsx:173
 #: builder/src/field-preview.jsx:85
 msgid "Consent text"
 msgstr "نص الموافقة"
 
 #: blocks/field-consent/index.js:18 blocks/field-shared.js:113
-#: builder/src/field-panel.jsx:393
+#: builder/src/field-panel.jsx:404
 msgid "Required"
 msgstr "مطلوب"
 
-#: blocks/field-file/index.js:17 builder/src/field-panel.jsx:94
+#: blocks/field-file/index.js:17 builder/src/field-panel.jsx:95
 msgid "Accepted extensions (.pdf, .png …)"
 msgstr "الامتدادات المقبولة (.pdf, .png …)"
 
@@ -6062,7 +6204,7 @@ msgstr "الامتدادات المقبولة (.pdf, .png …)"
 msgid "Allow multiple"
 msgstr "السماح بعدة ملفات"
 
-#: blocks/field-file/index.js:19 builder/src/field-panel.jsx:96
+#: blocks/field-file/index.js:19 builder/src/field-panel.jsx:97
 msgid "Max size (MB)"
 msgstr "الحجم الأقصى (MB)"
 
@@ -6071,13 +6213,13 @@ msgid "Hidden field"
 msgstr "حقل مخفي"
 
 #: blocks/field-hidden/index.js:17 blocks/field-shared.js:90
-#: builder/src/field-panel.jsx:374
+#: builder/src/field-panel.jsx:385
 msgid "Field ID"
 msgstr "معرّف الحقل (ID)"
 
 #: blocks/field-hidden/index.js:27 blocks/field-range/index.js:22
-#: blocks/field-shared.js:169 builder/src/field-panel.jsx:177
-#: builder/src/field-panel.jsx:476
+#: blocks/field-shared.js:169 builder/src/field-panel.jsx:178
+#: builder/src/field-panel.jsx:487
 msgid "Default value"
 msgstr "القيمة الافتراضية"
 
@@ -6085,7 +6227,7 @@ msgstr "القيمة الافتراضية"
 msgid "HTML"
 msgstr "HTML"
 
-#: blocks/field-html/index.js:17 builder/src/field-panel.jsx:176
+#: blocks/field-html/index.js:17 builder/src/field-panel.jsx:177
 msgid "HTML markup"
 msgstr "شيفرة HTML"
 
@@ -6093,35 +6235,35 @@ msgstr "شيفرة HTML"
 msgid "Custom HTML: write the markup in the block settings. Visitors see nothing until you do."
 msgstr "HTML مخصص: اكتب الشيفرة في إعدادات المكوّن. لن يرى الزوار شيئًا حتى تفعل ذلك."
 
-#: blocks/field-multiple-choice/index.js:10 builder/src/field-panel.jsx:156
-#: builder/src/field-panel.jsx:166
+#: blocks/field-multiple-choice/index.js:10 builder/src/field-panel.jsx:157
+#: builder/src/field-panel.jsx:167
 msgid "Radio buttons (pick one)"
 msgstr "أزرار اختيار (اختيار واحد)"
 
-#: blocks/field-multiple-choice/index.js:11 builder/src/field-panel.jsx:157
+#: blocks/field-multiple-choice/index.js:11 builder/src/field-panel.jsx:158
 msgid "Checkboxes (pick several)"
 msgstr "مربعات اختيار (عدة اختيارات)"
 
-#: blocks/field-multiple-choice/index.js:12 builder/src/field-panel.jsx:158
-#: builder/src/field-panel.jsx:167
+#: blocks/field-multiple-choice/index.js:12 builder/src/field-panel.jsx:159
+#: builder/src/field-panel.jsx:168
 msgid "Dropdown (pick one)"
 msgstr "قائمة منسدلة (اختيار واحد)"
 
-#: blocks/field-multiple-choice/index.js:13 builder/src/field-panel.jsx:159
+#: blocks/field-multiple-choice/index.js:13 builder/src/field-panel.jsx:160
 msgid "Dropdown (pick several)"
 msgstr "قائمة منسدلة (عدة اختيارات)"
 
-#: blocks/field-multiple-choice/index.js:45 builder/src/field-panel.jsx:65
-#: builder/src/field-panel.jsx:404
+#: blocks/field-multiple-choice/index.js:45 builder/src/field-panel.jsx:66
+#: builder/src/field-panel.jsx:415
 msgid "Choices"
 msgstr "الخيارات"
 
-#: blocks/field-multiple-choice/index.js:47 builder/src/field-panel.jsx:146
-#: builder/src/field-panel.jsx:153
+#: blocks/field-multiple-choice/index.js:47 builder/src/field-panel.jsx:147
+#: builder/src/field-panel.jsx:154
 msgid "Show as"
 msgstr "العرض كـ"
 
-#: blocks/field-multiple-choice/index.js:48 builder/src/field-panel.jsx:154
+#: blocks/field-multiple-choice/index.js:48 builder/src/field-panel.jsx:155
 msgid "Switching style keeps your options — no need to delete the field and start again."
 msgstr "تغيير النمط يحتفظ بخياراتك، فلا داعي لحذف الحقل والبدء من جديد."
 
@@ -6129,22 +6271,22 @@ msgstr "تغيير النمط يحتفظ بخياراتك، فلا داعي لح
 msgid "Options"
 msgstr "الخيارات"
 
-#: blocks/field-multiple-choice/index.js:55 builder/src/field-panel.jsx:66
+#: blocks/field-multiple-choice/index.js:55 builder/src/field-panel.jsx:67
 msgid "One per line. Use \"Label | value\" to store a different value."
 msgstr "خيار في كل سطر. استخدم \"التسمية | القيمة\" لحفظ قيمة مختلفة."
 
 #: blocks/field-number/index.js:19 blocks/field-range/index.js:19
-#: builder/src/field-panel.jsx:178
+#: builder/src/field-panel.jsx:179
 msgid "Min"
 msgstr "الأدنى"
 
 #: blocks/field-number/index.js:20 blocks/field-range/index.js:20
-#: builder/src/field-panel.jsx:179
+#: builder/src/field-panel.jsx:180
 msgid "Max"
 msgstr "الأقصى"
 
 #: blocks/field-number/index.js:21 blocks/field-range/index.js:21
-#: builder/src/field-panel.jsx:180
+#: builder/src/field-panel.jsx:181
 msgid "Step"
 msgstr "الخطوة"
 
@@ -6153,11 +6295,11 @@ msgstr "الخطوة"
 msgid "Page break"
 msgstr "فاصل صفحة"
 
-#: blocks/field-page-break/index.js:16 builder/src/field-panel.jsx:173
+#: blocks/field-page-break/index.js:16 builder/src/field-panel.jsx:174
 msgid "Next button text"
 msgstr "نص زر التالي"
 
-#: blocks/field-page-break/index.js:17 builder/src/field-panel.jsx:174
+#: blocks/field-page-break/index.js:17 builder/src/field-panel.jsx:175
 msgid "Back button text"
 msgstr "نص زر الرجوع"
 
@@ -6165,25 +6307,17 @@ msgstr "نص زر الرجوع"
 msgid "Require international format"
 msgstr "اشتراط الصيغة الدولية"
 
-#: blocks/field-radio/index.js:23 blocks/field-select/index.js:23
-msgid "Correct answer value (quiz — optional)"
-msgstr "قيمة الإجابة الصحيحة (اختبار، اختياري)"
-
-#: blocks/field-radio/index.js:24 blocks/field-select/index.js:24
-msgid "The option value that scores points. Leave blank for non-quiz forms."
-msgstr "قيمة الخيار التي تحصد النقاط. اتركها فارغة في النماذج التي ليست اختبارات."
-
 #: blocks/field-radio/index.js:30 blocks/field-select/index.js:30
-#: builder/src/field-panel.jsx:127
+#: builder/src/field-panel.jsx:128
 msgid "Points"
 msgstr "النقاط"
 
 #: blocks/field-radio/index.js:38 blocks/field-select/index.js:38
-#: builder/src/field-panel.jsx:128
+#: builder/src/field-panel.jsx:129
 msgid "e.g. 0.25 for negative marking. Leave blank to use the form's Quiz setting. A question left unanswered always scores 0."
 msgstr ""
 
-#: blocks/field-rating/index.js:18 builder/src/field-panel.jsx:261
+#: blocks/field-rating/index.js:18 builder/src/field-panel.jsx:262
 msgid "Stars"
 msgstr "النجوم"
 
@@ -6191,67 +6325,67 @@ msgstr "النجوم"
 msgid "Heading"
 msgstr "عنوان"
 
-#: blocks/field-section/index.js:17 builder/src/field-panel.jsx:175
+#: blocks/field-section/index.js:17 builder/src/field-panel.jsx:176
 msgid "Description"
 msgstr "الوصف"
 
-#: blocks/field-shared.js:91 builder/src/field-panel.jsx:375
+#: blocks/field-shared.js:91 builder/src/field-panel.jsx:386
 msgid "Used in merge tags and entry export."
 msgstr "يُستخدم في وسوم الدمج وفي تصدير الإدخالات."
 
-#: blocks/field-shared.js:96 builder/src/field-panel.jsx:21
+#: blocks/field-shared.js:96 builder/src/field-panel.jsx:22
 msgid "Label"
 msgstr "التسمية"
 
-#: blocks/field-shared.js:102 builder/src/field-panel.jsx:22
+#: blocks/field-shared.js:102 builder/src/field-panel.jsx:23
 msgid "Placeholder"
 msgstr "النص التوضيحي"
 
-#: blocks/field-shared.js:137 builder/src/field-panel.jsx:436
+#: blocks/field-shared.js:137 builder/src/field-panel.jsx:447
 msgid "Appearance"
 msgstr "المظهر"
 
-#: blocks/field-shared.js:139 builder/src/field-panel.jsx:440
+#: blocks/field-shared.js:139 builder/src/field-panel.jsx:451
 msgid "Field width"
 msgstr "عرض الحقل"
 
-#: blocks/field-shared.js:142 builder/src/field-panel.jsx:443
+#: blocks/field-shared.js:142 builder/src/field-panel.jsx:454
 msgid "Full width"
 msgstr "العرض الكامل"
 
-#: blocks/field-shared.js:143 builder/src/field-panel.jsx:444
+#: blocks/field-shared.js:143 builder/src/field-panel.jsx:455
 msgid "One half"
 msgstr "النصف"
 
-#: blocks/field-shared.js:144 builder/src/field-panel.jsx:445
+#: blocks/field-shared.js:144 builder/src/field-panel.jsx:456
 msgid "One third"
 msgstr "الثلث"
 
-#: blocks/field-shared.js:145 builder/src/field-panel.jsx:446
+#: blocks/field-shared.js:145 builder/src/field-panel.jsx:457
 msgid "One quarter"
 msgstr "الربع"
 
-#: blocks/field-shared.js:150 builder/src/field-panel.jsx:453
+#: blocks/field-shared.js:150 builder/src/field-panel.jsx:464
 msgid "Help text position"
 msgstr "موضع نص المساعدة"
 
-#: blocks/field-shared.js:153 builder/src/field-panel.jsx:456
+#: blocks/field-shared.js:153 builder/src/field-panel.jsx:467
 msgid "Use the form's setting"
 msgstr "استخدام إعداد النموذج"
 
-#: blocks/field-shared.js:160 builder/src/field-panel.jsx:464
+#: blocks/field-shared.js:160 builder/src/field-panel.jsx:475
 msgid "CSS class"
 msgstr "فئة CSS"
 
-#: blocks/field-shared.js:161 builder/src/field-panel.jsx:465
+#: blocks/field-shared.js:161 builder/src/field-panel.jsx:476
 msgid "Added to the field wrapper, for your own styling."
 msgstr "تُضاف إلى غلاف الحقل لتنسيقك الخاص."
 
-#: blocks/field-shared.js:167 builder/src/field-panel.jsx:473
+#: blocks/field-shared.js:167 builder/src/field-panel.jsx:484
 msgid "Advanced"
 msgstr "متقدّم"
 
-#: blocks/field-shared.js:174 builder/src/field-panel.jsx:482
+#: blocks/field-shared.js:174 builder/src/field-panel.jsx:493
 msgid "Admin label"
 msgstr "تسمية الإدارة"
 
@@ -6259,59 +6393,59 @@ msgstr "تسمية الإدارة"
 msgid "Shown instead of the label in entries and exports."
 msgstr "تظهر بدل التسمية في الإدخالات وملفات التصدير."
 
-#: blocks/field-shared.js:180 builder/src/field-panel.jsx:490
+#: blocks/field-shared.js:180 builder/src/field-panel.jsx:501
 msgid "Visible to"
 msgstr "مرئي لـ"
 
-#: blocks/field-shared.js:183 builder/src/field-panel.jsx:493
+#: blocks/field-shared.js:183 builder/src/field-panel.jsx:504
 msgid "Everyone"
 msgstr "الجميع"
 
-#: blocks/field-shared.js:184 builder/src/field-panel.jsx:494
+#: blocks/field-shared.js:184 builder/src/field-panel.jsx:505
 msgid "Logged-in users"
 msgstr "الأعضاء المسجّلون"
 
-#: blocks/field-shared.js:185 builder/src/field-panel.jsx:495
+#: blocks/field-shared.js:185 builder/src/field-panel.jsx:506
 msgid "Administrators only"
 msgstr "المديرون فقط"
 
-#: blocks/field-shared.js:190 builder/src/field-panel.jsx:502
+#: blocks/field-shared.js:190 builder/src/field-panel.jsx:513
 msgid "Allow this field to be pre-filled from the URL"
 msgstr "السماح بتعبئة هذا الحقل مسبقًا من الرابط"
 
-#: blocks/field-shared.js:191 builder/src/field-panel.jsx:503
+#: blocks/field-shared.js:191 builder/src/field-panel.jsx:514
 msgid "Off by default: a form whose every field can be set from a link is a form whose data you cannot trust."
 msgstr "معطّل افتراضيًا: النموذج الذي يمكن ضبط كل حقوله من رابط هو نموذج لا يمكنك الوثوق ببياناته."
 
-#: blocks/field-shared.js:197 builder/src/field-panel.jsx:510
+#: blocks/field-shared.js:197 builder/src/field-panel.jsx:521
 msgid "Parameter name"
 msgstr "اسم المُعامل"
 
-#: blocks/field-shared.js:198 builder/src/field-panel.jsx:511
+#: blocks/field-shared.js:198 builder/src/field-panel.jsx:522
 msgid "Defaults to the field ID. Also reads user_email, first_name, post_id and user_meta_<key>."
 msgstr "يكون افتراضيًا ID الحقل. ويقرأ أيضًا user_email و first_name و post_id و user_meta_<key>."
 
-#: blocks/field-shared.js:204 builder/src/field-panel.jsx:519
+#: blocks/field-shared.js:204 builder/src/field-panel.jsx:530
 msgid "No duplicates"
 msgstr "بلا تكرار"
 
-#: blocks/field-shared.js:205 builder/src/field-panel.jsx:520
+#: blocks/field-shared.js:205 builder/src/field-panel.jsx:531
 msgid "Refuse a submission if another entry on this form already has the same value."
 msgstr "رفض الإرسال إذا كان إدخال آخر في هذا النموذج يحمل القيمة نفسها."
 
-#: blocks/field-shared.js:210 builder/src/field-panel.jsx:526
+#: blocks/field-shared.js:210 builder/src/field-panel.jsx:537
 msgid "Custom error message"
 msgstr "رسالة خطأ مخصّصة"
 
-#: blocks/field-shared.js:215 builder/src/field-panel.jsx:533
+#: blocks/field-shared.js:215 builder/src/field-panel.jsx:544
 msgid "Autocomplete"
 msgstr "الإكمال التلقائي"
 
-#: blocks/field-shared.js:216 builder/src/field-panel.jsx:534
+#: blocks/field-shared.js:216 builder/src/field-panel.jsx:545
 msgid "The HTML autocomplete hint, e.g. email, given-name, organization."
 msgstr "تلميح autocomplete في HTML، مثل email و given-name و organization."
 
-#: blocks/field-textarea/index.js:16 builder/src/field-panel.jsx:112
+#: blocks/field-textarea/index.js:16 builder/src/field-panel.jsx:113
 msgid "Rows"
 msgstr "الصفوف"
 
@@ -6454,7 +6588,7 @@ msgstr "نص زر الإرسال، وما يراه الزوّار بعد الإ�
 msgid "Every setting of this form: emails, layout, save and continue, popup, payments, integrations and more"
 msgstr "كل إعدادات هذا النموذج: الرسائل، التخطيط، الحفظ والمتابعة، النافذة المنبثقة، المدفوعات، التكاملات والمزيد"
 
-#: builder/src/app.jsx:570 builder/src/app.jsx:898 builder/src/app.jsx:906
+#: builder/src/app.jsx:570 builder/src/app.jsx:921 builder/src/app.jsx:929
 msgid "All settings"
 msgstr "كل الإعدادات"
 
@@ -6531,42 +6665,50 @@ msgid "Open All settings"
 msgstr "افتح كل الإعدادات"
 
 #: builder/src/app.jsx:834
-msgid "A form becomes a quiz when a Radio or Dropdown field has a correct answer. Put {quiz_answer_key} in the confirmation to list every question with the answer given."
+msgid "A form becomes a quiz when a Radio or Dropdown field has a correct answer (pick it in the field's settings). Visitors see their score after sending it."
 msgstr ""
 
 #: builder/src/app.jsx:838
 msgid "Negative marking, e.g. 0.25. 0 = none. Unanswered questions score 0; the total can go below zero."
 msgstr ""
 
-#: builder/src/app.jsx:888
+#: builder/src/app.jsx:855
+msgid "Added under the confirmation message. To word it yourself, put {quiz_score}, {quiz_max}, {quiz_percent} or {quiz_answer_key} in the message instead."
+msgstr ""
+
+#: builder/src/app.jsx:878
+msgid "With Start quiz, visitors first see the number of questions and the time limit."
+msgstr ""
+
+#: builder/src/app.jsx:911
 msgid "These are saved with the form when you press Save form."
 msgstr "تُحفظ هذه مع النموذج عند الضغط على حفظ النموذج."
 
-#: builder/src/app.jsx:903
+#: builder/src/app.jsx:926
 msgid "Press Save settings at the bottom before you close this window."
 msgstr "اضغط «حفظ الإعدادات» في الأسفل قبل إغلاق هذه النافذة."
 
-#: builder/src/app.jsx:935
+#: builder/src/app.jsx:958
 msgid "fields"
 msgstr "حقول"
 
-#: builder/src/app.jsx:956
+#: builder/src/app.jsx:979
 msgid "Add a field"
 msgstr "إضافة حقل"
 
-#: builder/src/app.jsx:958
+#: builder/src/app.jsx:981
 msgid "Click to append, or drag onto the canvas to place."
 msgstr "انقر للإضافة في النهاية، أو اسحب إلى اللوحة لوضعه."
 
-#: builder/src/app.jsx:965
+#: builder/src/app.jsx:988
 msgid "Pro fields"
 msgstr "حقول Pro"
 
-#: builder/src/app.jsx:967
+#: builder/src/app.jsx:990
 msgid "Activate your Pro license to add these."
 msgstr "فعّل ترخيص Pro لإضافة هذه الحقول."
 
-#: builder/src/app.jsx:979
+#: builder/src/app.jsx:1002
 msgid "Requires an active Pro license"
 msgstr "يتطلب ترخيص Pro نشطًا"
 
@@ -6602,265 +6744,261 @@ msgstr "نقل %s للأسفل"
 msgid "Remove %s"
 msgstr "إزالة %s"
 
-#: builder/src/field-panel.jsx:95
+#: builder/src/field-panel.jsx:96
 msgid "Allow multiple files"
 msgstr "السماح بعدة ملفات"
 
-#: builder/src/field-panel.jsx:97
+#: builder/src/field-panel.jsx:98
 msgid "Formula"
 msgstr "المعادلة"
 
-#: builder/src/field-panel.jsx:97
+#: builder/src/field-panel.jsx:98
 msgid "Use field ids in braces, e.g. {quantity} * 12.50. For a repeater column: sum({items.price}), avg({items.price}), min, max, and count({items}) for the number of rows."
 msgstr "استخدم معرّفات الحقول بين أقواس معقوفة، مثل {quantity} * 12.50. لعمود في حقل مكرر: sum({items.price}) و avg({items.price}) و min و max، و count({items}) لعدد الصفوف."
 
-#: builder/src/field-panel.jsx:98
+#: builder/src/field-panel.jsx:99
 msgid "Prefix"
 msgstr "البادئة"
 
-#: builder/src/field-panel.jsx:99
+#: builder/src/field-panel.jsx:100
 msgid "Suffix"
 msgstr "اللاحقة"
 
-#: builder/src/field-panel.jsx:100
+#: builder/src/field-panel.jsx:101
 msgid "Decimal places"
 msgstr "المنازل العشرية"
 
-#: builder/src/field-panel.jsx:102
+#: builder/src/field-panel.jsx:103
 msgid "Fills in"
 msgstr "يملأ"
 
-#: builder/src/field-panel.jsx:105
+#: builder/src/field-panel.jsx:106
 msgid "Post body"
 msgstr "نص المقالة"
 
-#: builder/src/field-panel.jsx:106
+#: builder/src/field-panel.jsx:107
 msgid "Post excerpt"
 msgstr "مقتطف المقالة"
 
-#: builder/src/field-panel.jsx:107
+#: builder/src/field-panel.jsx:108
 msgid "Post tags"
 msgstr "وسوم المقالة"
 
-#: builder/src/field-panel.jsx:108
+#: builder/src/field-panel.jsx:109
 msgid "Post category"
 msgstr "تصنيف المقالة"
 
-#: builder/src/field-panel.jsx:109
+#: builder/src/field-panel.jsx:110
 msgid "Custom field"
 msgstr "حقل مخصّص"
 
-#: builder/src/field-panel.jsx:113
+#: builder/src/field-panel.jsx:114
 msgid "Data (CSV)"
 msgstr "البيانات (CSV)"
 
-#: builder/src/field-panel.jsx:113
+#: builder/src/field-panel.jsx:114
 msgid "First line names the levels (e.g. Country,State); each further line is one path."
 msgstr "السطر الأول يسمّي المستويات (مثل Country,State)، وكل سطر بعده مسار واحد."
 
-#: builder/src/field-panel.jsx:115
+#: builder/src/field-panel.jsx:116
 msgid "Amount mode"
 msgstr "طريقة المبلغ"
 
-#: builder/src/field-panel.jsx:117
+#: builder/src/field-panel.jsx:118
 msgid "Fixed"
 msgstr "ثابت"
 
-#: builder/src/field-panel.jsx:118
+#: builder/src/field-panel.jsx:119
 msgid "From a field"
 msgstr "من حقل"
 
-#: builder/src/field-panel.jsx:121
+#: builder/src/field-panel.jsx:122
 msgid "Amount"
 msgstr "المبلغ"
 
-#: builder/src/field-panel.jsx:122
+#: builder/src/field-panel.jsx:123
 msgid "Amount from field (id)"
 msgstr "المبلغ من حقل (ID)"
 
-#: builder/src/field-panel.jsx:123
+#: builder/src/field-panel.jsx:124
 msgid "Currency"
 msgstr "العملة"
 
-#: builder/src/field-panel.jsx:124
+#: builder/src/field-panel.jsx:125
 msgid "Add button text"
 msgstr "نص زر الإضافة"
 
-#: builder/src/field-panel.jsx:125
+#: builder/src/field-panel.jsx:126
 msgid "Sub-field schema (JSON array)"
 msgstr "مخطط الحقول الفرعية (مصفوفة JSON)"
 
-#: builder/src/field-panel.jsx:125
+#: builder/src/field-panel.jsx:126
 msgid "e.g. [{\"id\":\"name\",\"type\":\"text\",\"label\":\"Name\"}]. Left empty, one \"Item\" column is shown."
 msgstr "مثال: [{\"id\":\"name\",\"type\":\"text\",\"label\":\"Name\"}]. إذا تُرك فارغًا يظهر عمود واحد باسم \"عنصر\"."
 
-#: builder/src/field-panel.jsx:126
-msgid "Correct answer value (quiz)"
-msgstr "قيمة الإجابة الصحيحة (اختبار)"
-
-#: builder/src/field-panel.jsx:129
+#: builder/src/field-panel.jsx:130
 msgid "Check it is a full phone number (7 to 15 digits, + allowed)"
 msgstr "التحقق من أنه رقم هاتف كامل (من 7 إلى 15 رقمًا، ويُسمح بـ +)"
 
-#: builder/src/field-panel.jsx:130
+#: builder/src/field-panel.jsx:131
 msgid "Statements (one per line)"
 msgstr "العبارات (واحدة في كل سطر)"
 
-#: builder/src/field-panel.jsx:131
+#: builder/src/field-panel.jsx:132
 msgid "Label under 0"
 msgstr "التسمية تحت 0"
 
-#: builder/src/field-panel.jsx:132
+#: builder/src/field-panel.jsx:133
 msgid "Label under 10"
 msgstr "التسمية تحت 10"
 
-#: builder/src/field-panel.jsx:133
+#: builder/src/field-panel.jsx:134
 msgid "Open days (1 = Monday ... 7 = Sunday)"
 msgstr "أيام العمل (1 = الاثنين ... 7 = الأحد)"
 
-#: builder/src/field-panel.jsx:134
+#: builder/src/field-panel.jsx:135
 msgid "Opens at (HH:MM)"
 msgstr "يفتح الساعة (HH:MM)"
 
-#: builder/src/field-panel.jsx:135
+#: builder/src/field-panel.jsx:136
 msgid "Closes at (HH:MM)"
 msgstr "يغلق الساعة (HH:MM)"
 
-#: builder/src/field-panel.jsx:136
+#: builder/src/field-panel.jsx:137
 msgid "Slot length (minutes)"
 msgstr "مدة الموعد (بالدقائق)"
 
-#: builder/src/field-panel.jsx:137
+#: builder/src/field-panel.jsx:138
 msgid "Break between slots (minutes)"
 msgstr "استراحة بين المواعيد (بالدقائق)"
 
-#: builder/src/field-panel.jsx:138
+#: builder/src/field-panel.jsx:139
 msgid "People per slot"
 msgstr "عدد الأشخاص في كل موعد"
 
-#: builder/src/field-panel.jsx:139
+#: builder/src/field-panel.jsx:140
 msgid "Days ahead people can book"
 msgstr "عدد الأيام المتاحة للحجز مسبقًا"
 
-#: builder/src/field-panel.jsx:140
+#: builder/src/field-panel.jsx:141
 msgid "Minimum notice (hours)"
 msgstr "أقل مدة إشعار مسبق (بالساعات)"
 
-#: builder/src/field-panel.jsx:141
+#: builder/src/field-panel.jsx:142
 msgid "Closed dates (one per line, YYYY-MM-DD or YYYY-MM-DD..YYYY-MM-DD)"
 msgstr "تواريخ الإغلاق (واحد في كل سطر، YYYY-MM-DD أو YYYY-MM-DD..YYYY-MM-DD)"
 
-#: builder/src/field-panel.jsx:142
+#: builder/src/field-panel.jsx:143
 msgid "Attach a calendar file (.ics) to emails"
 msgstr "إرفاق ملف تقويم (.ics) بالرسائل"
 
-#: builder/src/field-panel.jsx:143
+#: builder/src/field-panel.jsx:144
 msgid "Take answers from form (form ID)"
 msgstr "خذ الإجابات من النموذج (معرّف النموذج)"
 
-#: builder/src/field-panel.jsx:143
+#: builder/src/field-panel.jsx:144
 msgid "The number in the form's shortcode, e.g. 12 in [trinity-forms id=\"12\"]."
 msgstr "الرقم في الرمز المختصر للنموذج، مثل 12 في [trinity-forms id=\"12\"]."
 
-#: builder/src/field-panel.jsx:144
+#: builder/src/field-panel.jsx:145
 msgid "Field in that form"
 msgstr "الحقل في ذلك النموذج"
 
-#: builder/src/field-panel.jsx:148
+#: builder/src/field-panel.jsx:149
 msgid "Dropdown of the answers"
 msgstr "قائمة منسدلة بالإجابات"
 
-#: builder/src/field-panel.jsx:149
+#: builder/src/field-panel.jsx:150
 msgid "Text box filled with the person's latest answer"
 msgstr "مربع نص بآخر إجابة للشخص"
 
-#: builder/src/field-panel.jsx:163
+#: builder/src/field-panel.jsx:164
 msgid "Product type"
 msgstr "نوع المنتج"
 
-#: builder/src/field-panel.jsx:165
+#: builder/src/field-panel.jsx:166
 msgid "Single item at a fixed price"
 msgstr "عنصر واحد بسعر ثابت"
 
-#: builder/src/field-panel.jsx:171
+#: builder/src/field-panel.jsx:172
 msgid "Product (field ID)"
 msgstr "المنتج (ID الحقل)"
 
-#: builder/src/field-panel.jsx:181
+#: builder/src/field-panel.jsx:182
 msgid "Minimum length"
 msgstr "الحد الأدنى للطول"
 
-#: builder/src/field-panel.jsx:182
+#: builder/src/field-panel.jsx:183
 msgid "Maximum length"
 msgstr "الحد الأقصى للطول"
 
-#: builder/src/field-panel.jsx:183
+#: builder/src/field-panel.jsx:184
 msgid "Maximum rows"
 msgstr "الحد الأقصى للصفوف"
 
-#: builder/src/field-panel.jsx:184
+#: builder/src/field-panel.jsx:185
 msgid "Maximum choices"
 msgstr "الحد الأقصى للاختيارات"
 
-#: builder/src/field-panel.jsx:186
+#: builder/src/field-panel.jsx:187
 msgid "Only the logged-in person's own entries"
 msgstr "إدخالات الشخص المسجّل دخوله فقط"
 
-#: builder/src/field-panel.jsx:186
+#: builder/src/field-panel.jsx:187
 msgid "Off: every visitor sees the answers from all entries in the dropdown, so email, phone and name fields can't be used."
 msgstr "عند الإيقاف: يرى كل زائر في القائمة المنسدلة إجابات كل الإدخالات، لذلك لا يمكن استخدام حقول البريد الإلكتروني والهاتف والاسم."
 
-#: builder/src/field-panel.jsx:209
+#: builder/src/field-panel.jsx:210
 msgid "Email, phone and name fields are listed only when \"Only the logged-in person's own entries\" is on."
 msgstr "لا تظهر حقول البريد الإلكتروني والهاتف والاسم إلا عند تشغيل \"إدخالات الشخص المسجّل دخوله فقط\"."
 
-#: builder/src/field-panel.jsx:220
+#: builder/src/field-panel.jsx:221
 msgid "The saved field can't be used here, so the dropdown stays empty. Pick another field or turn on \"Only the logged-in person's own entries\"."
 msgstr "لا يمكن استخدام الحقل المحفوظ هنا، لذلك تبقى القائمة المنسدلة فارغة. اختر حقلًا آخر أو شغّل \"إدخالات الشخص المسجّل دخوله فقط\"."
 
-#: builder/src/field-panel.jsx:250
+#: builder/src/field-panel.jsx:251
 msgid "Field settings"
 msgstr "إعدادات الحقل"
 
-#: builder/src/field-panel.jsx:259
+#: builder/src/field-panel.jsx:260
 msgid "Allow multiple selections"
 msgstr "السماح بعدة اختيارات"
 
-#: builder/src/field-panel.jsx:336
+#: builder/src/field-panel.jsx:347
 msgid "Used by"
 msgstr "مستخدم في"
 
 #. translators: %s: field label
-#: builder/src/field-panel.jsx:342
+#: builder/src/field-panel.jsx:353
 msgid "%s (calculation)"
 msgstr "%s (حساب)"
 
 #. translators: %s: field label
-#: builder/src/field-panel.jsx:343
+#: builder/src/field-panel.jsx:354
 msgid "%s (show / hide rule)"
 msgstr "%s (قاعدة إظهار / إخفاء)"
 
-#: builder/src/field-panel.jsx:348
+#: builder/src/field-panel.jsx:359
 msgid "No other field uses this one in a rule or a calculation."
 msgstr "لا يستخدم أي حقل آخر هذا الحقل في قاعدة أو حساب."
 
-#: builder/src/field-panel.jsx:350
+#: builder/src/field-panel.jsx:361
 msgid "Changing this field's ID or choices can break these."
 msgstr "تغيير معرّف هذا الحقل أو خياراته قد يعطّلها."
 
-#: builder/src/field-panel.jsx:359
+#: builder/src/field-panel.jsx:370
 msgid "Select a field to edit its settings."
 msgstr "اختر حقلًا لتحرير إعداداته."
 
-#: builder/src/field-panel.jsx:420
+#: builder/src/field-panel.jsx:431
 msgid "A regular expression the value must match. Leave empty for no check."
 msgstr "تعبير نمطي (regular expression) يجب أن تطابقه القيمة. اتركه فارغًا لعدم التحقق."
 
-#: builder/src/field-panel.jsx:483
+#: builder/src/field-panel.jsx:494
 msgid "Shown instead of the label in entries and exports. Useful when the public label is a long question."
 msgstr "تظهر بدل التسمية في الإدخالات وملفات التصدير. مفيدة عندما تكون التسمية العامة سؤالًا طويلًا."
 
-#: builder/src/field-panel.jsx:527
+#: builder/src/field-panel.jsx:538
 msgid "Replaces the built-in \"this field is required\" wording."
 msgstr "تحل محل العبارة المدمجة \"هذا الحقل مطلوب\"."
 

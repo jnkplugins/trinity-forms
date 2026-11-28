@@ -34,6 +34,74 @@ class Scoring {
     public static function bootstrap(): void {
         add_action( "trinity_forms_entry_created", [ self::class, "score_entry" ], 10, 2 );
         add_filter( "trinity_forms_merge_tags", [ self::class, "merge_tags" ], 10, 2 );
+        add_filter( "trinity_forms_form_data_attributes", [ self::class, "form_attributes" ], 5, 2 );
+        add_filter( "trinity_forms_confirmation", [ self::class, "append_result" ], 5, 3 );
+    }
+
+    /**
+     * Mark a quiz's <form> for public.js: data-quiz (result layout, hide the
+     * answered quiz) and, when numbering is on, the question ids in form order.
+     * public.js numbers them in page order, so shuffled questions stay 1, 2, 3.
+     *
+     * @param string $attr Pre-escaped attribute fragment.
+     * @param mixed  $form
+     */
+    public static function form_attributes( $attr, $form ) {
+        if ( ! $form instanceof Form || ! self::is_quiz( $form ) ) {
+            return $attr;
+        }
+        $attr = (string) $attr . ' data-quiz="1"';
+        if ( Quiz_Settings::number_questions( $form->settings() ) ) {
+            $attr .= ' data-quiz-number="' . esc_attr( implode( " ", array_keys( self::questions( $form ) ) ) ) . '"';
+        }
+        return $attr;
+    }
+
+    /**
+     * Add the score and the answer key under the confirmation message, unless
+     * the form's own messages already show a quiz tag (then the owner chose
+     * what to show) or the Quiz setting is off.
+     *
+     * @param array<string,mixed> $confirmation
+     * @param mixed               $form
+     * @return array<string,mixed>
+     */
+    public static function append_result( $confirmation, $form, $entry_id ) {
+        $confirmation = (array) $confirmation;
+        if ( ! $form instanceof Form || Confirmations::TYPE_TEXT !== ( $confirmation["type"] ?? "" )
+            || ! self::is_quiz( $form ) || ! Quiz_Settings::show_result( $form->settings() ) ) {
+            return $confirmation;
+        }
+        $messages = [ Confirmations::default_message( $form ) ];
+        foreach ( Confirmations::all( $form ) as $c ) {
+            $messages[] = (string) ( $c["message"] ?? "" );
+        }
+        foreach ( $messages as $m ) {
+            if ( false !== strpos( $m, "{quiz_" ) ) {
+                return $confirmation;
+            }
+        }
+        $values = Entries::values( (int) $entry_id );
+        if ( ! isset( $values[ self::SCORE_META ] ) ) {
+            return $confirmation;
+        }
+        $score  = (float) $values[ self::SCORE_META ];
+        $max    = (float) ( $values[ self::MAX_META ] ?? 0 );
+        $detail = $values[ self::DETAIL_META ] ?? [];
+        $detail = is_array( $detail ) ? $detail : (array) json_decode( (string) $detail, true );
+        $block  = '<div class="trinity-forms-quiz-result">'
+            . '<p class="trinity-forms-quiz-score">' . sprintf(
+                /* translators: 1: score, 2: highest possible score, 3: percentage. */
+                esc_html__( "You scored %1\$s out of %2\$s (%3\$s)", "trinity-forms" ),
+                "<strong>" . esc_html( self::num( $score ) ) . "</strong>",
+                esc_html( self::num( $max ) ),
+                esc_html( self::percent( $score, $max ) )
+            ) . "</p>";
+        $counts = self::counts_line( $values );
+        $block .= "" !== $counts ? '<p class="trinity-forms-quiz-counts">' . esc_html( $counts ) . "</p>" : "";
+        $block .= self::answer_key_html( $detail, Quiz_Settings::reveal_answers( $form->settings() ) );
+        $confirmation["message"] = rtrim( (string) ( $confirmation["message"] ?? "" ) ) . $block . "</div>";
+        return $confirmation;
     }
 
     /**
@@ -52,7 +120,7 @@ class Scoring {
             $wrong = $field->config["wrong_points"] ?? null;
             $out[ $field->id ] = [
                 "field"   => $field,
-                "correct" => $correct,
+                "correct" => self::correct_value( $field, $correct ),
                 "points"  => (float) ( $field->config["points"] ?? 1 ),
                 // Stored as a positive number of points to take away; a field value
                 // ("" or missing = use the form's default) wins over the form's.
@@ -232,13 +300,13 @@ class Scoring {
             $status = in_array( $row["status"] ?? "", [ "correct", "wrong", "blank" ], true ) ? $row["status"] : "blank";
             $given  = "blank" === $status
                 ? '<em>' . esc_html__( "Not answered", "trinity-forms" ) . '</em>'
-                : esc_html( (string) ( $row["given_label"] ?? $row["given"] ?? "" ) );
+                : esc_html( wptexturize( (string) ( $row["given_label"] ?? $row["given"] ?? "" ) ) );
             $earned = (float) ( $row["earned"] ?? 0 );
             $html  .= '<li class="tf-key-' . esc_attr( $status ) . '" style="margin:0 0 .8em">'
-                . '<strong>' . esc_html( (string) ( $row["question"] ?? "" ) ) . '</strong><br>'
+                . '<strong>' . esc_html( wptexturize( (string) ( $row["question"] ?? "" ) ) ) . '</strong><br>'
                 . $marks[ $status ] . ' ' . esc_html__( "Your answer:", "trinity-forms" ) . ' ' . $given;
             if ( $reveal && "correct" !== $status ) {
-                $html .= '<br><span style="color:#15803d">' . esc_html__( "Correct answer:", "trinity-forms" ) . ' ' . esc_html( (string) ( $row["correct_label"] ?? $row["correct"] ?? "" ) ) . '</span>';
+                $html .= '<br><span style="color:#15803d">' . esc_html__( "Correct answer:", "trinity-forms" ) . ' ' . esc_html( wptexturize( (string) ( $row["correct_label"] ?? $row["correct"] ?? "" ) ) ) . '</span>';
             }
             $html .= ' <span style="color:#6b7280">(' . esc_html( ( $earned > 0 ? "+" : "" ) . self::num( $earned ) ) . ')</span></li>';
         }
@@ -248,6 +316,31 @@ class Scoring {
     /** Case-insensitive answer match (trimmed). */
     private static function matches( string $val, string $correct ): bool {
         return 0 === strcasecmp( trim( $val ), trim( $correct ) );
+    }
+
+    /**
+     * The stored value of the choice the correct answer names. Up to 2.29.0 the
+     * correct answer was a free-text box, and people typed the choice's label
+     * ("Dilwale Dulhania Le Jayenge") while the visitor sends its value
+     * ("dilwale_dulhania_le_jayenge"), so every multi-word answer scored wrong.
+     * A value match wins; otherwise a label match; otherwise the text as given.
+     */
+    private static function correct_value( Field $field, string $correct ): string {
+        $by_label = null;
+        foreach ( (array) ( $field->config["options"] ?? [] ) as $opt ) {
+            if ( ! is_array( $opt ) ) {
+                continue;
+            }
+            $label = (string) ( $opt["label"] ?? "" );
+            $value = (string) ( $opt["value"] ?? $label );
+            if ( self::matches( $value, $correct ) ) {
+                return $value;
+            }
+            if ( null === $by_label && "" !== $label && self::matches( $label, $correct ) ) {
+                $by_label = $value;
+            }
+        }
+        return $by_label ?? $correct;
     }
 
     /** The label a choice value is shown with (the value itself when none). */

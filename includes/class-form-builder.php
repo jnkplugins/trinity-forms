@@ -329,7 +329,11 @@ class Form_Builder {
             ?>
             <base target="_top" />
             <style>
-            .tf-settings-embed #adminmenumain, .tf-settings-embed #wpadminbar, .tf-settings-embed #wpfooter, .tf-settings-embed #wpbody-content > .notice, .tf-settings-embed .tf-settings-wrap > .notice:not(.tf-settings-notice), .tf-settings-embed #screen-meta-links { display: none !important; }
+            .tf-settings-embed #adminmenumain, .tf-settings-embed #wpadminbar, .tf-settings-embed #wpfooter, .tf-settings-embed #wpbody-content > .notice, .tf-settings-embed #wpbody-content > .updated, .tf-settings-embed #wpbody-content > .error, .tf-settings-embed .tf-settings-wrap > .notice:not(.tf-settings-notice), .tf-settings-embed .tf-settings-wrap > .updated, .tf-settings-embed .tf-settings-wrap > .error, .tf-settings-embed #screen-meta-links { display: none !important; }
+            .tf-settings-embed .tf-settings-saved-flag { margin-left: 10px; color: #00a32a; font-weight: 600; }
+            .tf-settings-embed .tf-settings-save { display: flex; align-items: center; justify-content: flex-end; }
+            .tf-settings-embed .tf-settings-save .button-primary { background: #4f46e5; border-color: #4f46e5; border-radius: 8px; min-height: 36px; padding: 0 18px; font-weight: 600; }
+            .tf-settings-embed .tf-settings-save .button-primary:hover, .tf-settings-embed .tf-settings-save .button-primary:focus { background: #4338ca; border-color: #4338ca; }
             html.wp-toolbar { padding-top: 0 !important; }
             .tf-settings-embed #wpcontent, .tf-settings-embed #wpbody-content { margin-left: 0 !important; padding: 0 0 72px !important; }
             .tf-settings-embed .tf-settings-wrap { margin: 0; padding: 12px 16px; }
@@ -365,7 +369,7 @@ class Form_Builder {
                 <div id="trinity-forms-form-settings" class="postbox"><div class="inside">
                     <?php Form_Editor::render_meta_box( $post ); ?>
                 </div></div>
-                <p class="tf-settings-save"><button type="submit" class="button button-primary"><?php esc_html_e( "Save settings", "trinity-forms" ); ?></button></p>
+                <p class="tf-settings-save"><button type="submit" class="button button-primary"><?php esc_html_e( "Save settings", "trinity-forms" ); ?></button><?php if ( isset( $_GET["saved"] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only. ?> <span class="tf-settings-saved-flag" role="status"><?php esc_html_e( "Saved", "trinity-forms" ); ?> &#10003;</span><?php endif; ?></p>
             </form>
         </div>
         <?php

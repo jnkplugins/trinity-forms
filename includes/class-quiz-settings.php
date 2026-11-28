@@ -19,6 +19,7 @@ final class Quiz_Settings {
         "quiz_wrong_points", "quiz_reveal_answers",
         "quiz_time_limit", "quiz_show_countdown",
         "quiz_shuffle_questions", "quiz_shuffle_options",
+        "quiz_number_questions", "quiz_show_result", "quiz_timer_start",
     ];
 
     /** Longest time limit accepted, in minutes (24 hours). */
@@ -36,6 +37,9 @@ final class Quiz_Settings {
             "quiz_show_countdown"    => self::show_countdown( $settings ),
             "quiz_shuffle_questions" => ! empty( $settings["quiz_shuffle_questions"] ),
             "quiz_shuffle_options"   => ! empty( $settings["quiz_shuffle_options"] ),
+            "quiz_number_questions"  => self::number_questions( $settings ),
+            "quiz_show_result"       => self::show_result( $settings ),
+            "quiz_timer_start"       => self::timer_start( $settings ),
         ];
     }
 
@@ -58,6 +62,9 @@ final class Quiz_Settings {
             "quiz_show_countdown"    => self::flag( $raw["quiz_show_countdown"] ?? true ),
             "quiz_shuffle_questions" => self::flag( $raw["quiz_shuffle_questions"] ?? false ),
             "quiz_shuffle_options"   => self::flag( $raw["quiz_shuffle_options"] ?? false ),
+            "quiz_number_questions"  => self::flag( $raw["quiz_number_questions"] ?? true ),
+            "quiz_show_result"       => self::flag( $raw["quiz_show_result"] ?? true ),
+            "quiz_timer_start"       => "load" === ( $raw["quiz_timer_start"] ?? "button" ) ? "load" : "button",
         ];
     }
 
@@ -92,6 +99,30 @@ final class Quiz_Settings {
     /** Time limit in minutes, 0 = none. 180 is a 3-hour test. */
     public static function time_limit( array $settings ): int {
         return min( self::MAX_MINUTES, max( 0, (int) ( $settings["quiz_time_limit"] ?? 0 ) ) );
+    }
+
+    /** Number the questions ("1.", "2." …) on the page. Default yes (2.30.0). */
+    public static function number_questions( array $settings ): bool {
+        return ! array_key_exists( "quiz_number_questions", $settings ) || self::flag( $settings["quiz_number_questions"] );
+    }
+
+    /**
+     * Show the score (and the answer key) after submit when no confirmation
+     * message uses a quiz tag. Default yes (2.30.0): before it, a quiz kept
+     * "Thank you!" and the visitor never saw a score.
+     */
+    public static function show_result( array $settings ): bool {
+        return ! array_key_exists( "quiz_show_result", $settings ) || self::flag( $settings["quiz_show_result"] );
+    }
+
+    /**
+     * When a timed quiz's clock starts (2.30.0): "button" (default) shows an
+     * intro with a Start quiz button, so the time does not run while the
+     * visitor reads the page or types their name; "load" starts it at once,
+     * as 2.29.0 did.
+     */
+    public static function timer_start( array $settings ): string {
+        return "load" === ( $settings["quiz_timer_start"] ?? "button" ) ? "load" : "button";
     }
 
     public static function show_countdown( array $settings ): bool {

@@ -33,11 +33,20 @@
 		return true;
 	}
 
+	// In the builder's settings window, Save reloads the page: remember the tab
+	// so you land back where you were (saving on Quiz used to show General, and
+	// "Settings saved." sat out of sight above it).
+	var embed = document.body.classList.contains( "tf-settings-embed" );
+	var tabKey = "tfSettingsTab:" + ( new URLSearchParams( window.location.search ).get( "form" ) || "" );
 	root.querySelectorAll( ".trinity-forms-tabs button" ).forEach( function ( btn ) {
 		btn.addEventListener( "click", function () {
 			activateTab( btn.dataset.tab );
+			if ( embed ) { try { window.sessionStorage.setItem( tabKey, btn.dataset.tab ); } catch ( e ) {} }
 		} );
 	} );
+	if ( embed ) {
+		try { var lastTab = window.sessionStorage.getItem( tabKey ); if ( lastTab ) { activateTab( lastTab ); } } catch ( e ) {}
+	}
 
 	// The visual builder links here with #trinity-forms-notifications, since it has
 	// no notifications UI of its own. This panel is a metabox below the block canvas,

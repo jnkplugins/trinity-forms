@@ -48,7 +48,7 @@ $secret_attr = static function ( string $stored ): string {
     $tf_mail_last     = get_option( \TrinityForms\Mail_Check::TEST_OPTION, [] );
     $tf_mail_last     = is_array( $tf_mail_last ) ? $tf_mail_last : [];
     ?>
-    <div class="jnkui-card" id="tf-mail-check">
+    <div class="jnkui-card" id="tf-mail-check" data-tf-section="email">
         <div class="jnkui-card-head"><div>
             <h2><?php esc_html_e( "Email check", "trinity-forms" ); ?></h2>
             <p><?php esc_html_e( "Send yourself a test to see whether form emails can leave this site.", "trinity-forms" ); ?></p>
@@ -127,7 +127,7 @@ $secret_attr = static function ( string $stored ): string {
         // site switches editors, so hiding it when the canvas is off would strand
         // anyone who turned it off with no way back.
         ?>
-        <h2><?php esc_html_e( "Form editor", "trinity-forms" ); ?></h2>
+        <h2 data-tf-section="general"><?php esc_html_e( "Form editor", "trinity-forms" ); ?></h2>
         <?php $default_editor = $settings["default_editor"] ?? "canvas"; ?>
         <table class="form-table">
             <tr><th><label for="trinity_forms_default_editor"><?php esc_html_e( "Open forms in", "trinity-forms" ); ?></label></th>
@@ -141,7 +141,7 @@ $secret_attr = static function ( string $stored ): string {
                 </td></tr>
         </table>
 
-        <h2><?php esc_html_e( "Spam protection (CAPTCHA)", "trinity-forms" ); ?></h2>
+        <h2 data-tf-section="captcha"><?php esc_html_e( "Spam protection (CAPTCHA)", "trinity-forms" ); ?></h2>
         <?php $captcha_provider = $settings["captcha_provider"] ?? "turnstile"; ?>
         <table class="form-table">
             <tr><th><label for="trinity_forms_captcha_provider"><?php esc_html_e( "Provider", "trinity-forms" ); ?></label></th>
@@ -180,7 +180,7 @@ $secret_attr = static function ( string $stored ): string {
             </details>
         <?php endforeach; ?>
 
-        <h2><?php esc_html_e( "Keeping entries", "trinity-forms" ); ?></h2>
+        <h2 data-tf-section="data"><?php esc_html_e( "Keeping entries", "trinity-forms" ); ?></h2>
         <table class="form-table">
             <tr><th><label><?php esc_html_e( "Keep entries for (days)", "trinity-forms" ); ?></label></th>
                 <td>
@@ -194,7 +194,7 @@ $secret_attr = static function ( string $stored ): string {
                 </td></tr>
         </table>
 
-        <h2><?php esc_html_e( "Data", "trinity-forms" ); ?></h2>
+        <h2 data-tf-section="data"><?php esc_html_e( "Data", "trinity-forms" ); ?></h2>
         <table class="form-table">
             <tr><th scope="row"><?php esc_html_e( "Visitor IP addresses", "trinity-forms" ); ?></th>
                 <td>
@@ -205,6 +205,10 @@ $secret_attr = static function ( string $stored ): string {
                     </label>
                     <p class="description"><?php esc_html_e( "Off by default. A single form can also turn this on in its General settings. Spam lists and rate limits still check the address while a form is being sent; the per IP address entry limit stops working. Addresses already stored stay until you remove them with the Stored IP addresses card above.", "trinity-forms" ); ?></p>
                 </td></tr>
+        </table>
+
+        <h3 class="tf-danger-title"><?php esc_html_e( "Danger zone", "trinity-forms" ); ?></h3>
+        <table class="form-table tf-danger">
             <tr><th scope="row"><?php esc_html_e( "Delete data on uninstall", "trinity-forms" ); ?></th>
                 <td>
                     <label>
@@ -243,8 +247,8 @@ $secret_attr = static function ( string $stored ): string {
     $tf_after = (string) ob_get_clean();
     if ( "" !== trim( $tf_after ) ) :
         ?>
-        <h2 id="tf-licence" class="tf-section-title"><?php esc_html_e( "License", "trinity-forms" ); ?></h2>
-        <div class="jnkui-card tf-licence-card"><div class="jnkui-card-body">
+        <h2 id="tf-licence" class="tf-section-title" data-tf-section="license"><?php esc_html_e( "License", "trinity-forms" ); ?></h2>
+        <div class="jnkui-card tf-licence-card" data-tf-section="license"><div class="jnkui-card-body">
             <?php echo $tf_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup from the licensing panel, escaped where it is built. ?>
         </div></div>
     <?php endif; ?>
