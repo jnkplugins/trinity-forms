@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.17.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-11-28T19:14:41+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:35:12+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Arabic\n"
@@ -1772,7 +1772,7 @@ msgid "You do not have permission to export this form."
 msgstr "ليست لديك صلاحية تصدير هذا النموذج."
 
 #: admin/class-forms-list.php:178 admin/class-forms-list.php:240
-#: includes/class-abilities.php:210 includes/class-abilities.php:357
+#: includes/class-abilities.php:222 includes/class-abilities.php:369
 #: includes/class-rest-api.php:151 includes/class-rest-resources.php:228
 #: includes/class-rest-resources.php:236
 #: includes/class-submission-pipeline.php:55
@@ -2764,7 +2764,7 @@ msgstr "غير قابل للتحرير. هذه القيمة سجل لما حدث
 msgid "Save entry"
 msgstr "حفظ الإدخال"
 
-#: admin/views/entry-print.php:40 includes/class-abilities.php:353
+#: admin/views/entry-print.php:40 includes/class-abilities.php:365
 #: includes/class-rest-resources.php:77 includes/class-rest-resources.php:208
 msgid "Entry not found."
 msgstr "لم يتم العثور على الإدخال."
@@ -3128,7 +3128,7 @@ msgstr "تحرير النموذج"
 msgid "Integration and payment keys are never included in an export, so set them up again on this site."
 msgstr "مفاتيح التكاملات والدفع لا تُضمَّن أبدًا في التصدير، لذا اضبطها من جديد على هذا الموقع."
 
-#: admin/views/transfer.php:52 includes/class-abilities.php:181
+#: admin/views/transfer.php:52 includes/class-abilities.php:193
 msgid "Export a form"
 msgstr "تصدير نموذج"
 
@@ -3306,52 +3306,52 @@ msgstr "اعرض نموذجًا من Trinity Forms."
 msgid "Forms built with Trinity Forms, their numbers and their entries."
 msgstr "النماذج المُنشأة بواسطة Trinity Forms، وأرقامها، وإدخالاتها."
 
-#: includes/class-abilities.php:120
+#: includes/class-abilities.php:132
 msgid "List forms"
 msgstr "عرض النماذج"
 
-#: includes/class-abilities.php:121
+#: includes/class-abilities.php:133
 msgid "Every form with its status, number of fields, entries, unread entries, views and conversion rate, and the shortcode to place it."
 msgstr "كل نموذج مع حالته، وعدد حقوله، وإدخالاته، والإدخالات غير المقروءة، والعروض، ومعدل التحويل، والرمز القصير لوضعه في الموقع."
 
-#: includes/class-abilities.php:129
+#: includes/class-abilities.php:141
 msgid "Read how a form is built"
 msgstr "قراءة بنية النموذج"
 
-#: includes/class-abilities.php:130
+#: includes/class-abilities.php:142
 msgid "One form's steps and fields (type, label, required, choices, conditional logic), its submit button and confirmation, notifications and payment settings. Field ids are what update-form and the conditional rules use."
 msgstr "خطوات نموذج واحد وحقوله (النوع، والتسمية، والإلزام، والخيارات، والمنطق الشرطي)، وزر الإرسال ورسالة التأكيد، والإشعارات وإعدادات الدفع. معرّفات الحقول هي ما تستخدمه update-form والقواعد الشرطية."
 
-#: includes/class-abilities.php:138
+#: includes/class-abilities.php:150
 msgid "Get a form's numbers"
 msgstr "جلب أرقام النموذج"
 
-#: includes/class-abilities.php:139
+#: includes/class-abilities.php:151
 msgid "Views, submissions, conversion rate, and entries by status (unread, starred, spam, trash) for one form."
 msgstr "العروض، وعمليات الإرسال، ومعدل التحويل، والإدخالات حسب الحالة (غير مقروءة، مميّزة بنجمة، مزعج، سلة المهملات) لنموذج واحد."
 
-#: includes/class-abilities.php:147
+#: includes/class-abilities.php:159
 msgid "List entries"
 msgstr "عرض الإدخالات"
 
-#: includes/class-abilities.php:148
+#: includes/class-abilities.php:160
 msgid "Entries, newest first, for one form or all of them: unread, starred, spam or all, optionally searched. Contact details are masked unless the site owner allows them."
 msgstr "الإدخالات، الأحدث أولًا، لنموذج واحد أو لكل النماذج: غير المقروءة، أو المميّزة بنجمة، أو المزعجة، أو الكل، مع إمكانية البحث. تُخفى بيانات الاتصال جزئيًا ما لم يسمح بها مالك الموقع."
 
-#: includes/class-abilities.php:167
+#: includes/class-abilities.php:179
 msgid "Open an entry"
 msgstr "فتح إدخال"
 
-#: includes/class-abilities.php:168
+#: includes/class-abilities.php:180
 msgid "One entry's answers, labelled from the form, with its status and notes. Contact details are masked unless the site owner allows them; files, passwords, card numbers, signatures and payment fields are never included. Opening an entry is noted on it."
 msgstr "إجابات إدخال واحد، مع تسميات الحقول من النموذج، وحالته وملاحظاته. تُخفى بيانات الاتصال جزئيًا ما لم يسمح بها مالك الموقع؛ ولا تُضمَّن أبدًا الملفات وكلمات المرور وأرقام البطاقات والتوقيعات وحقول الدفع. يُسجَّل فتح الإدخال كملاحظة عليه."
 
-#: includes/class-abilities.php:182
+#: includes/class-abilities.php:194
 msgid "A form as the same JSON file Import / Export makes, without API keys or other credentials, so it can be copied to another site."
 msgstr "النموذج بملف JSON نفسه الذي تُنشئه شاشة استيراد / تصدير، دون API Key أو بيانات اعتماد أخرى، ليمكن نسخه إلى موقع آخر."
 
 #. translators: %s: user display name the assistant signed in as.
-#: includes/class-abilities.php:401
+#: includes/class-abilities.php:413
 #, php-format
 msgid "Opened by an AI assistant signed in as %s"
 msgstr "فتحه مساعد ذكاء اصطناعي مسجّل الدخول باسم %s"

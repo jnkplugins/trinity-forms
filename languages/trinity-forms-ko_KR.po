@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.8.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-11-28T19:14:41+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:35:12+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:35+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Korean\n"
@@ -1767,7 +1767,7 @@ msgid "You do not have permission to export this form."
 msgstr "이 양식을 내보낼 권한이 없습니다."
 
 #: admin/class-forms-list.php:178 admin/class-forms-list.php:240
-#: includes/class-abilities.php:210 includes/class-abilities.php:357
+#: includes/class-abilities.php:222 includes/class-abilities.php:369
 #: includes/class-rest-api.php:151 includes/class-rest-resources.php:228
 #: includes/class-rest-resources.php:236
 #: includes/class-submission-pipeline.php:55
@@ -2749,7 +2749,7 @@ msgstr "편집할 수 없습니다. 이 값은 설정이 아니라 발생한 일
 msgid "Save entry"
 msgstr "항목 저장"
 
-#: admin/views/entry-print.php:40 includes/class-abilities.php:353
+#: admin/views/entry-print.php:40 includes/class-abilities.php:365
 #: includes/class-rest-resources.php:77 includes/class-rest-resources.php:208
 msgid "Entry not found."
 msgstr "항목을 찾을 수 없습니다."
@@ -3113,7 +3113,7 @@ msgstr "양식 편집"
 msgid "Integration and payment keys are never included in an export, so set them up again on this site."
 msgstr "연동 및 결제 키는 내보내기에 포함되지 않으므로 이 사이트에서 다시 설정하세요."
 
-#: admin/views/transfer.php:52 includes/class-abilities.php:181
+#: admin/views/transfer.php:52 includes/class-abilities.php:193
 msgid "Export a form"
 msgstr "양식 내보내기"
 
@@ -3291,52 +3291,52 @@ msgstr "Trinity Forms 폼을 표시합니다."
 msgid "Forms built with Trinity Forms, their numbers and their entries."
 msgstr "Trinity Forms로 만든 양식, 그 수치와 항목입니다."
 
-#: includes/class-abilities.php:120
+#: includes/class-abilities.php:132
 msgid "List forms"
 msgstr "양식 목록"
 
-#: includes/class-abilities.php:121
+#: includes/class-abilities.php:133
 msgid "Every form with its status, number of fields, entries, unread entries, views and conversion rate, and the shortcode to place it."
 msgstr "모든 양식과 각 양식의 상태, 필드 수, 항목, 읽지 않은 항목, 뷰, 전환율, 양식을 넣는 숏코드입니다."
 
-#: includes/class-abilities.php:129
+#: includes/class-abilities.php:141
 msgid "Read how a form is built"
 msgstr "양식 구성 읽기"
 
-#: includes/class-abilities.php:130
+#: includes/class-abilities.php:142
 msgid "One form's steps and fields (type, label, required, choices, conditional logic), its submit button and confirmation, notifications and payment settings. Field ids are what update-form and the conditional rules use."
 msgstr "한 양식의 단계와 필드(type, label, required, choices, 조건부 로직), 제출 버튼과 확인 메시지, 알림, 결제 설정입니다. 필드 ID는 update-form과 조건부 규칙에서 사용합니다."
 
-#: includes/class-abilities.php:138
+#: includes/class-abilities.php:150
 msgid "Get a form's numbers"
 msgstr "양식 수치 가져오기"
 
-#: includes/class-abilities.php:139
+#: includes/class-abilities.php:151
 msgid "Views, submissions, conversion rate, and entries by status (unread, starred, spam, trash) for one form."
 msgstr "한 양식의 뷰, 제출 수, 전환율, 상태별 항목 수(읽지 않음, 별표, 스팸, 휴지통)입니다."
 
-#: includes/class-abilities.php:147
+#: includes/class-abilities.php:159
 msgid "List entries"
 msgstr "항목 목록"
 
-#: includes/class-abilities.php:148
+#: includes/class-abilities.php:160
 msgid "Entries, newest first, for one form or all of them: unread, starred, spam or all, optionally searched. Contact details are masked unless the site owner allows them."
 msgstr "한 양식 또는 모든 양식의 항목을 최신순으로 보여 줍니다. 읽지 않음, 별표, 스팸 또는 전체 중에서 고르고 검색할 수도 있습니다. 사이트 소유자가 허용하지 않는 한 연락처 정보는 가려집니다."
 
-#: includes/class-abilities.php:167
+#: includes/class-abilities.php:179
 msgid "Open an entry"
 msgstr "항목 열기"
 
-#: includes/class-abilities.php:168
+#: includes/class-abilities.php:180
 msgid "One entry's answers, labelled from the form, with its status and notes. Contact details are masked unless the site owner allows them; files, passwords, card numbers, signatures and payment fields are never included. Opening an entry is noted on it."
 msgstr "양식의 레이블을 붙인 한 항목의 답변과 그 상태, 메모입니다. 사이트 소유자가 허용하지 않는 한 연락처 정보는 가려지며, 파일, 비밀번호, 카드 번호, 서명, 결제 필드는 절대 포함되지 않습니다. 항목을 열면 그 항목에 기록이 남습니다."
 
-#: includes/class-abilities.php:182
+#: includes/class-abilities.php:194
 msgid "A form as the same JSON file Import / Export makes, without API keys or other credentials, so it can be copied to another site."
 msgstr "가져오기 / 내보내기에서 만드는 것과 같은 JSON 파일로 된 양식입니다. API 키나 기타 자격 증명은 빠지므로 다른 사이트로 복사할 수 있습니다."
 
 #. translators: %s: user display name the assistant signed in as.
-#: includes/class-abilities.php:401
+#: includes/class-abilities.php:413
 #, php-format
 msgid "Opened by an AI assistant signed in as %s"
 msgstr "%s(으)로 로그인한 AI 어시스턴트가 열었습니다"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.16.2\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-11-28T19:14:41+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:35:12+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Hindi\n"
@@ -1768,7 +1768,7 @@ msgid "You do not have permission to export this form."
 msgstr "आपको यह फ़ॉर्म एक्सपोर्ट करने की अनुमति नहीं है।"
 
 #: admin/class-forms-list.php:178 admin/class-forms-list.php:240
-#: includes/class-abilities.php:210 includes/class-abilities.php:357
+#: includes/class-abilities.php:222 includes/class-abilities.php:369
 #: includes/class-rest-api.php:151 includes/class-rest-resources.php:228
 #: includes/class-rest-resources.php:236
 #: includes/class-submission-pipeline.php:55
@@ -2752,7 +2752,7 @@ msgstr "संपादित नहीं किया जा सकता। �
 msgid "Save entry"
 msgstr "एंट्री सहेजें"
 
-#: admin/views/entry-print.php:40 includes/class-abilities.php:353
+#: admin/views/entry-print.php:40 includes/class-abilities.php:365
 #: includes/class-rest-resources.php:77 includes/class-rest-resources.php:208
 msgid "Entry not found."
 msgstr "एंट्री नहीं मिली।"
@@ -3116,7 +3116,7 @@ msgstr "फ़ॉर्म संपादित करें"
 msgid "Integration and payment keys are never included in an export, so set them up again on this site."
 msgstr "इंटीग्रेशन और भुगतान की Keys एक्सपोर्ट में कभी शामिल नहीं होतीं, इसलिए इन्हें इस साइट पर दोबारा सेट करें।"
 
-#: admin/views/transfer.php:52 includes/class-abilities.php:181
+#: admin/views/transfer.php:52 includes/class-abilities.php:193
 msgid "Export a form"
 msgstr "फ़ॉर्म एक्सपोर्ट करें"
 
@@ -3294,52 +3294,52 @@ msgstr "एक Trinity Forms फ़ॉर्म दिखाएँ।"
 msgid "Forms built with Trinity Forms, their numbers and their entries."
 msgstr "Trinity Forms से बने फ़ॉर्म, उनके आँकड़े और उनकी एंट्रियाँ।"
 
-#: includes/class-abilities.php:120
+#: includes/class-abilities.php:132
 msgid "List forms"
 msgstr "फ़ॉर्म की सूची"
 
-#: includes/class-abilities.php:121
+#: includes/class-abilities.php:133
 msgid "Every form with its status, number of fields, entries, unread entries, views and conversion rate, and the shortcode to place it."
 msgstr "हर फ़ॉर्म, उसकी स्थिति, फ़ील्ड की संख्या, एंट्रियाँ, बिना पढ़ी एंट्रियाँ, व्यू और कन्वर्ज़न रेट के साथ, और उसे लगाने का शॉर्टकोड।"
 
-#: includes/class-abilities.php:129
+#: includes/class-abilities.php:141
 msgid "Read how a form is built"
 msgstr "पढ़ें कि फ़ॉर्म कैसे बना है"
 
-#: includes/class-abilities.php:130
+#: includes/class-abilities.php:142
 msgid "One form's steps and fields (type, label, required, choices, conditional logic), its submit button and confirmation, notifications and payment settings. Field ids are what update-form and the conditional rules use."
 msgstr "एक फ़ॉर्म के स्टेप और फ़ील्ड (type, label, required, choices, कंडीशनल लॉजिक), उसका सबमिट बटन और पुष्टि संदेश, सूचनाएँ और भुगतान सेटिंग्स। update-form और कंडीशनल नियम फ़ील्ड ID का ही इस्तेमाल करते हैं।"
 
-#: includes/class-abilities.php:138
+#: includes/class-abilities.php:150
 msgid "Get a form's numbers"
 msgstr "फ़ॉर्म के आँकड़े पाएँ"
 
-#: includes/class-abilities.php:139
+#: includes/class-abilities.php:151
 msgid "Views, submissions, conversion rate, and entries by status (unread, starred, spam, trash) for one form."
 msgstr "एक फ़ॉर्म के व्यू, सबमिशन, कन्वर्ज़न रेट, और स्थिति के हिसाब से एंट्रियाँ (बिना पढ़ी, स्टार वाली, स्पैम, ट्रैश)।"
 
-#: includes/class-abilities.php:147
+#: includes/class-abilities.php:159
 msgid "List entries"
 msgstr "एंट्रियों की सूची"
 
-#: includes/class-abilities.php:148
+#: includes/class-abilities.php:160
 msgid "Entries, newest first, for one form or all of them: unread, starred, spam or all, optionally searched. Contact details are masked unless the site owner allows them."
 msgstr "एक फ़ॉर्म या सभी फ़ॉर्म की एंट्रियाँ, सबसे नई पहले: बिना पढ़ी, स्टार वाली, स्पैम या सभी, चाहें तो खोज के साथ। जब तक साइट का मालिक अनुमति न दे, संपर्क जानकारी छिपी रहती है।"
 
-#: includes/class-abilities.php:167
+#: includes/class-abilities.php:179
 msgid "Open an entry"
 msgstr "एंट्री खोलें"
 
-#: includes/class-abilities.php:168
+#: includes/class-abilities.php:180
 msgid "One entry's answers, labelled from the form, with its status and notes. Contact details are masked unless the site owner allows them; files, passwords, card numbers, signatures and payment fields are never included. Opening an entry is noted on it."
 msgstr "एक एंट्री के जवाब, फ़ॉर्म के लेबल के साथ, उसकी स्थिति और नोट समेत। जब तक साइट का मालिक अनुमति न दे, संपर्क जानकारी छिपी रहती है; फ़ाइलें, पासवर्ड, कार्ड नंबर, हस्ताक्षर और भुगतान फ़ील्ड कभी शामिल नहीं होते। एंट्री खोलने पर उस पर इसका नोट जुड़ जाता है।"
 
-#: includes/class-abilities.php:182
+#: includes/class-abilities.php:194
 msgid "A form as the same JSON file Import / Export makes, without API keys or other credentials, so it can be copied to another site."
 msgstr "फ़ॉर्म उसी JSON फ़ाइल के रूप में जो इंपोर्ट / एक्सपोर्ट बनाता है, API Keys या दूसरे क्रेडेंशियल के बिना, ताकि उसे किसी दूसरी साइट पर कॉपी किया जा सके।"
 
 #. translators: %s: user display name the assistant signed in as.
-#: includes/class-abilities.php:401
+#: includes/class-abilities.php:413
 #, php-format
 msgid "Opened by an AI assistant signed in as %s"
 msgstr "%s के रूप में साइन इन किए AI असिस्टेंट ने खोला"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.8.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-11-28T19:14:41+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:35:12+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:35+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Spanish (Spain)\n"
@@ -1768,7 +1768,7 @@ msgid "You do not have permission to export this form."
 msgstr "No tienes permiso para exportar este formulario."
 
 #: admin/class-forms-list.php:178 admin/class-forms-list.php:240
-#: includes/class-abilities.php:210 includes/class-abilities.php:357
+#: includes/class-abilities.php:222 includes/class-abilities.php:369
 #: includes/class-rest-api.php:151 includes/class-rest-resources.php:228
 #: includes/class-rest-resources.php:236
 #: includes/class-submission-pipeline.php:55
@@ -2752,7 +2752,7 @@ msgstr "No se puede editar. Este valor es un registro de lo que pasó, no un aju
 msgid "Save entry"
 msgstr "Guardar envío"
 
-#: admin/views/entry-print.php:40 includes/class-abilities.php:353
+#: admin/views/entry-print.php:40 includes/class-abilities.php:365
 #: includes/class-rest-resources.php:77 includes/class-rest-resources.php:208
 msgid "Entry not found."
 msgstr "Envío no encontrado."
@@ -3116,7 +3116,7 @@ msgstr "Editar formulario"
 msgid "Integration and payment keys are never included in an export, so set them up again on this site."
 msgstr "Las claves de integraciones y pagos nunca se incluyen en una exportación, así que vuelve a configurarlas en este sitio."
 
-#: admin/views/transfer.php:52 includes/class-abilities.php:181
+#: admin/views/transfer.php:52 includes/class-abilities.php:193
 msgid "Export a form"
 msgstr "Exportar un formulario"
 
@@ -3294,52 +3294,52 @@ msgstr "Muestra un formulario de Trinity Forms."
 msgid "Forms built with Trinity Forms, their numbers and their entries."
 msgstr "Formularios creados con Trinity Forms, sus cifras y sus envíos."
 
-#: includes/class-abilities.php:120
+#: includes/class-abilities.php:132
 msgid "List forms"
 msgstr "Listar formularios"
 
-#: includes/class-abilities.php:121
+#: includes/class-abilities.php:133
 msgid "Every form with its status, number of fields, entries, unread entries, views and conversion rate, and the shortcode to place it."
 msgstr "Cada formulario con su estado, número de campos, envíos, envíos no leídos, vistas y tasa de conversión, y el shortcode para insertarlo."
 
-#: includes/class-abilities.php:129
+#: includes/class-abilities.php:141
 msgid "Read how a form is built"
 msgstr "Leer cómo está hecho un formulario"
 
-#: includes/class-abilities.php:130
+#: includes/class-abilities.php:142
 msgid "One form's steps and fields (type, label, required, choices, conditional logic), its submit button and confirmation, notifications and payment settings. Field ids are what update-form and the conditional rules use."
 msgstr "Los pasos y campos de un formulario (tipo, etiqueta, obligatorio, opciones, lógica condicional), su botón de envío y confirmación, notificaciones y ajustes de pago. Los ids de campo son lo que usan update-form y las reglas condicionales."
 
-#: includes/class-abilities.php:138
+#: includes/class-abilities.php:150
 msgid "Get a form's numbers"
 msgstr "Ver las cifras de un formulario"
 
-#: includes/class-abilities.php:139
+#: includes/class-abilities.php:151
 msgid "Views, submissions, conversion rate, and entries by status (unread, starred, spam, trash) for one form."
 msgstr "Vistas, envíos, tasa de conversión y envíos por estado (no leídos, destacados, spam, papelera) de un formulario."
 
-#: includes/class-abilities.php:147
+#: includes/class-abilities.php:159
 msgid "List entries"
 msgstr "Listar envíos"
 
-#: includes/class-abilities.php:148
+#: includes/class-abilities.php:160
 msgid "Entries, newest first, for one form or all of them: unread, starred, spam or all, optionally searched. Contact details are masked unless the site owner allows them."
 msgstr "Envíos, los más recientes primero, de un formulario o de todos: no leídos, destacados, spam o todos, con búsqueda opcional. Los datos de contacto se ocultan salvo que el propietario del sitio los permita."
 
-#: includes/class-abilities.php:167
+#: includes/class-abilities.php:179
 msgid "Open an entry"
 msgstr "Abrir un envío"
 
-#: includes/class-abilities.php:168
+#: includes/class-abilities.php:180
 msgid "One entry's answers, labelled from the form, with its status and notes. Contact details are masked unless the site owner allows them; files, passwords, card numbers, signatures and payment fields are never included. Opening an entry is noted on it."
 msgstr "Las respuestas de un envío, etiquetadas según el formulario, con su estado y notas. Los datos de contacto se ocultan salvo que el propietario del sitio los permita; los archivos, contraseñas, números de tarjeta, firmas y campos de pago nunca se incluyen. Al abrir un envío se deja una nota en él."
 
-#: includes/class-abilities.php:182
+#: includes/class-abilities.php:194
 msgid "A form as the same JSON file Import / Export makes, without API keys or other credentials, so it can be copied to another site."
 msgstr "Un formulario en el mismo archivo JSON que genera Importar / Exportar, sin claves de API ni otras credenciales, para poder copiarlo a otro sitio."
 
 #. translators: %s: user display name the assistant signed in as.
-#: includes/class-abilities.php:401
+#: includes/class-abilities.php:413
 #, php-format
 msgid "Opened by an AI assistant signed in as %s"
 msgstr "Abierto por un asistente de IA con sesión iniciada como %s"

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Trinity Forms 2.30.0\n"
+"Project-Id-Version: Trinity Forms 2.30.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T19:14:41+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:35:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: trinity-forms\n"
@@ -1894,8 +1894,8 @@ msgstr ""
 
 #: admin/class-forms-list.php:178
 #: admin/class-forms-list.php:240
-#: includes/class-abilities.php:210
-#: includes/class-abilities.php:357
+#: includes/class-abilities.php:222
+#: includes/class-abilities.php:369
 #: includes/class-rest-api.php:151
 #: includes/class-rest-resources.php:228
 #: includes/class-rest-resources.php:236
@@ -2943,7 +2943,7 @@ msgid "Save entry"
 msgstr ""
 
 #: admin/views/entry-print.php:40
-#: includes/class-abilities.php:353
+#: includes/class-abilities.php:365
 #: includes/class-rest-resources.php:77
 #: includes/class-rest-resources.php:208
 msgid "Entry not found."
@@ -3317,7 +3317,7 @@ msgid "Integration and payment keys are never included in an export, so set them
 msgstr ""
 
 #: admin/views/transfer.php:52
-#: includes/class-abilities.php:181
+#: includes/class-abilities.php:193
 msgid "Export a form"
 msgstr ""
 
@@ -3497,52 +3497,52 @@ msgstr ""
 msgid "Forms built with Trinity Forms, their numbers and their entries."
 msgstr ""
 
-#: includes/class-abilities.php:120
+#: includes/class-abilities.php:132
 msgid "List forms"
 msgstr ""
 
-#: includes/class-abilities.php:121
+#: includes/class-abilities.php:133
 msgid "Every form with its status, number of fields, entries, unread entries, views and conversion rate, and the shortcode to place it."
 msgstr ""
 
-#: includes/class-abilities.php:129
+#: includes/class-abilities.php:141
 msgid "Read how a form is built"
 msgstr ""
 
-#: includes/class-abilities.php:130
+#: includes/class-abilities.php:142
 msgid "One form's steps and fields (type, label, required, choices, conditional logic), its submit button and confirmation, notifications and payment settings. Field ids are what update-form and the conditional rules use."
 msgstr ""
 
-#: includes/class-abilities.php:138
+#: includes/class-abilities.php:150
 msgid "Get a form's numbers"
 msgstr ""
 
-#: includes/class-abilities.php:139
+#: includes/class-abilities.php:151
 msgid "Views, submissions, conversion rate, and entries by status (unread, starred, spam, trash) for one form."
 msgstr ""
 
-#: includes/class-abilities.php:147
+#: includes/class-abilities.php:159
 msgid "List entries"
 msgstr ""
 
-#: includes/class-abilities.php:148
+#: includes/class-abilities.php:160
 msgid "Entries, newest first, for one form or all of them: unread, starred, spam or all, optionally searched. Contact details are masked unless the site owner allows them."
 msgstr ""
 
-#: includes/class-abilities.php:167
+#: includes/class-abilities.php:179
 msgid "Open an entry"
 msgstr ""
 
-#: includes/class-abilities.php:168
+#: includes/class-abilities.php:180
 msgid "One entry's answers, labelled from the form, with its status and notes. Contact details are masked unless the site owner allows them; files, passwords, card numbers, signatures and payment fields are never included. Opening an entry is noted on it."
 msgstr ""
 
-#: includes/class-abilities.php:182
+#: includes/class-abilities.php:194
 msgid "A form as the same JSON file Import / Export makes, without API keys or other credentials, so it can be copied to another site."
 msgstr ""
 
 #. translators: %s: user display name the assistant signed in as.
-#: includes/class-abilities.php:401
+#: includes/class-abilities.php:413
 #, php-format
 msgid "Opened by an AI assistant signed in as %s"
 msgstr ""

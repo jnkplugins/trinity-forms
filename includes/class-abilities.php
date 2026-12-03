@@ -74,8 +74,20 @@ class Abilities {
         }
         $public = self::exposed( $level );
         $run    = $args["execute_callback"];
+        $can    = $args["permission_callback"] ?? null;
 
         $args["category"]         = self::CATEGORY;
+        // The switches must hold for every caller, not only REST and MCP: a
+        // plugin that runs abilities inside WordPress (wp_get_ability()->execute())
+        // never reads "public". Read live, so a switch turned off applies at once.
+        // Plain false: core turns a WP_Error here into _doing_it_wrong() and
+        // its own generic "does not have necessary permission" anyway.
+        $args["permission_callback"] = static function ( $input = null ) use ( $can, $level ) {
+            if ( ! self::exposed( $level ) ) {
+                return false;
+            }
+            return is_callable( $can ) ? call_user_func( $can, $input ) : false;
+        };
         $args["execute_callback"] = static function ( $input = null ) use ( $run, $slug ) {
             // A form saved by an assistant is kept as a revision labelled as such.
             Form_Revisions::$source = "assistant";

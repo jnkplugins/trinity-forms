@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 2.30.0
+Stable tag: 2.30.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,9 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.30.1 =
+* Fixed: the switches under Trinity Forms > AI assistants (Read forms and entries, Build and edit forms, Delete) were only obeyed by assistants that connect through the MCP Adapter or the REST API. A plugin that runs AI tools inside WordPress itself, such as Novamira, could still use every Trinity Forms ability with all three switched off. Now a switch that is off stops the ability for every caller. An assistant still can never do more than the WordPress user it signs in as.
 
 = 2.30.0 =
 * Changed: a new look for Settings. A menu on the left shows one section at a time (General, Email and alerts, CAPTCHA, Spam rules, each payment provider, Data and privacy, License) instead of one very long page, with a "Find a setting" box. On/off options are switches, deleting data on uninstall sits in its own Danger zone, and the Save bar says when you have unsaved changes. Every setting keeps its value.
