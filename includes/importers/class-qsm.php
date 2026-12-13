@@ -57,8 +57,7 @@ class QSM extends Base_Importer {
             return false;
         }
         global $wpdb;
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from $wpdb->prefix.
-        return (int) $wpdb->get_var( "SELECT COUNT(*) FROM " . self::quizzes_table() . " WHERE deleted = 0" ) > 0;
+        return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE deleted = 0", self::quizzes_table() ) ) > 0;
     }
 
     public function forms(): array {
@@ -66,8 +65,7 @@ class QSM extends Base_Importer {
             return [];
         }
         global $wpdb;
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from $wpdb->prefix.
-        $rows = (array) $wpdb->get_results( "SELECT quiz_id, quiz_name FROM " . self::quizzes_table() . " WHERE deleted = 0 ORDER BY quiz_id ASC", ARRAY_A );
+        $rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT quiz_id, quiz_name FROM %i WHERE deleted = 0 ORDER BY quiz_id ASC", self::quizzes_table() ), ARRAY_A );
         $out  = [];
         foreach ( $rows as $r ) {
             // QSM's results are not imported, so no count is offered for them.
@@ -116,8 +114,8 @@ class QSM extends Base_Importer {
     private static function questions( array $quiz, array $settings ): array {
         global $wpdb;
         $rows = (array) $wpdb->get_results( $wpdb->prepare(
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from $wpdb->prefix.
-            "SELECT * FROM " . self::questions_table() . " WHERE quiz_id = %d AND deleted = 0 ORDER BY question_order ASC, question_id ASC",
+            "SELECT * FROM %i WHERE quiz_id = %d AND deleted = 0 ORDER BY question_order ASC, question_id ASC",
+            self::questions_table(),
             (int) $quiz["quiz_id"]
         ), ARRAY_A );
         $by_id = [];
@@ -149,8 +147,8 @@ class QSM extends Base_Importer {
             return null;
         }
         $quiz = $wpdb->get_row( $wpdb->prepare(
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from $wpdb->prefix.
-            "SELECT * FROM " . self::quizzes_table() . " WHERE quiz_id = %d AND deleted = 0",
+            "SELECT * FROM %i WHERE quiz_id = %d AND deleted = 0",
+            self::quizzes_table(),
             (int) $source_id
         ), ARRAY_A );
         if ( ! $quiz ) {
@@ -249,8 +247,8 @@ class QSM extends Base_Importer {
                     }
                     $pen = $wrong ? max( $wrong ) : 0.0;
                     if ( $wrong && count( array_unique( $wrong ) ) > 1 ) {
-                        /* translators: %s: question text. */
-                        $skipped[] = sprintf( __( "%s: its wrong answers cost different points; every wrong answer now costs %s.", "trinity-forms" ), $label, (string) $pen );
+                        /* translators: 1: question text, 2: the points every wrong answer now costs. */
+                        $skipped[] = sprintf( __( "%1\$s: its wrong answers cost different points; every wrong answer now costs %2\$s.", "trinity-forms" ), $label, (string) $pen );
                     }
                     $penalties[ $id ] = $pen;
                     $count++;

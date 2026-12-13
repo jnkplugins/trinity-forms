@@ -283,6 +283,7 @@ class Anti_Spam {
 
     /** Supported CAPTCHA providers → siteverify endpoint, response field, widget class, script. */
     public const CAPTCHA_PROVIDERS = [
+        // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Cloudflare Turnstile's own API script and verify endpoint (like the other CAPTCHA rows); the service requires loading them from Cloudflare, and only when the site owner turns Turnstile on.
         "turnstile"    => [ "endpoint" => "https://challenges.cloudflare.com/turnstile/v0/siteverify", "field" => "cf-turnstile-response", "class" => "cf-turnstile", "script" => "https://challenges.cloudflare.com/turnstile/v0/api.js", "label" => "Cloudflare Turnstile" ],
         "recaptcha"    => [ "endpoint" => "https://www.google.com/recaptcha/api/siteverify",           "field" => "g-recaptcha-response",  "class" => "g-recaptcha",  "script" => "https://www.google.com/recaptcha/api.js",              "label" => "Google reCAPTCHA v2" ],
         "recaptcha_v3" => [ "endpoint" => "https://www.google.com/recaptcha/api/siteverify",           "field" => "g-recaptcha-response",  "class" => "",             "script" => "https://www.google.com/recaptcha/api.js",              "label" => "Google reCAPTCHA v3", "score" => true ],

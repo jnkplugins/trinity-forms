@@ -129,7 +129,8 @@ class Campaign {
         $holds = implode( ",", array_fill( 0, count( $ids ), "%s" ) );
         // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
         $rows = $wpdb->get_results( $wpdb->prepare(
-            "SELECT field_id, value FROM " . Entries::meta_table() . " WHERE entry_id = %d AND field_id IN ({$holds})",
+            "SELECT field_id, value FROM %i WHERE entry_id = %d AND field_id IN ({$holds})",
+            Entries::meta_table(),
             $entry_id, ...$ids
         ), ARRAY_A );
         $found = [];

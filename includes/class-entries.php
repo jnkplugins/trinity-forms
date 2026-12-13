@@ -374,11 +374,8 @@ class Entries {
         // string, so its value has to come first in the argument list too.
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $rows_sql = "SELECT e.* FROM {$table} e{$join} WHERE {$where} ORDER BY {$order_sql}, e.id {$order} LIMIT %d OFFSET %d";
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-        $rows = $wpdb->get_results( $wpdb->prepare(
-            $rows_sql,
-            ...array_merge( $sort_params, $params, [ $per_page, $offset ] )
-        ) );
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $rows_sql is built above from the prefixed table, build_where()'s placeholder clauses and whitelisted ORDER BY parts; every value goes through prepare().
+        $rows = $wpdb->get_results( $wpdb->prepare( $rows_sql, ...array_merge( $sort_params, $params, [ $per_page, $offset ] ) ) );
 
         return [ "rows" => (array) $rows, "total" => $total ];
     }
@@ -712,11 +709,13 @@ class Entries {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
             $cols = $wpdb->get_results( $wpdb->prepare(
                 "SELECT m.field_id, MIN(m.field_label) AS field_label, MIN(m.id) AS first_seen, GROUP_CONCAT(DISTINCT e.form_id) AS form_ids
-                   FROM {$meta_table} m
-                   JOIN " . self::table() . " e ON e.id = m.entry_id
+                   FROM %i m
+                   JOIN %i e ON e.id = m.entry_id
                   WHERE m.entry_id IN ({$holds})
                GROUP BY m.field_id
                ORDER BY first_seen ASC",
+                $meta_table,
+                self::table(),
                 ...$chunk
             ), ARRAY_A );
             foreach ( (array) $cols as $c ) {
@@ -776,7 +775,7 @@ class Entries {
             foreach ( array_chunk( $ids, 500 ) as $chunk ) {
                 $holds = implode( ",", array_fill( 0, count( $chunk ), "%d" ) );
                 // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-                if ( $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM " . self::table() . " WHERE id IN ({$holds}) AND ip_address IS NOT NULL LIMIT 1", ...$chunk ) ) ) {
+                if ( $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM %i WHERE id IN ({$holds}) AND ip_address IS NOT NULL LIMIT 1", self::table(), ...$chunk ) ) ) {
                     $out[ Ip_Privacy::COLUMN ] = __( "IP address", "trinity-forms" );
                     break;
                 }
@@ -1202,7 +1201,7 @@ class Entries {
                 static fn( $v ) => is_scalar( $v ) ? (string) ( $map[ (string) $v ] ?? $v ) : "",
                 $value
             );
-            $text = implode( array_is_list( $value ) ? ", " : " ", array_filter( $parts, static fn( $p ) => "" !== $p ) );
+            $text = implode( Fields\Field_Base::is_list( $value ) ? ", " : " ", array_filter( $parts, static fn( $p ) => "" !== $p ) );
         } else {
             $text = (string) ( $map[ (string) $value ] ?? $value );
         }

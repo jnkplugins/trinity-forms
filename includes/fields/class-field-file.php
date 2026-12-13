@@ -86,6 +86,7 @@ class Field_File extends Field_Base {
             if ( $accept ) {
                 $ext = strtolower( pathinfo( (string) ( $item["filename"] ?? "" ), PATHINFO_EXTENSION ) );
                 if ( $ext === "" || ! in_array( "." . $ext, $accept, true ) ) {
+                    /* translators: %s: the uploaded file's name. */
                     $errors[] = sprintf( __( "File %s has a disallowed type.", "trinity-forms" ), $item["filename"] ?? "" );
                 }
             }

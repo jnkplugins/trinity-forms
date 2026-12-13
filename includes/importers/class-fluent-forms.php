@@ -105,10 +105,10 @@ class Fluent_Forms extends Base_Importer {
         if ( ! $this->is_available() ) {
             return [];
         }
-        $rows   = $wpdb->get_results( "SELECT id, title FROM " . self::table( "fluentform_forms" ) . " WHERE type IS NULL OR type <> 'post' ORDER BY id ASC", ARRAY_A );
+        $rows   = $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM %i WHERE type IS NULL OR type <> 'post' ORDER BY id ASC", self::table( "fluentform_forms" ) ), ARRAY_A );
         $counts = [];
         if ( self::table_readable( self::table( "fluentform_submissions" ) ) ) {
-            foreach ( (array) $wpdb->get_results( "SELECT form_id, COUNT(*) AS n FROM " . self::table( "fluentform_submissions" ) . " WHERE status NOT IN ('trashed','spam') GROUP BY form_id", ARRAY_A ) as $r ) {
+            foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT form_id, COUNT(*) AS n FROM %i WHERE status NOT IN ('trashed','spam') GROUP BY form_id", self::table( "fluentform_submissions" ) ), ARRAY_A ) as $r ) {
                 $counts[ (int) $r["form_id"] ] = (int) $r["n"];
             }
         }
@@ -146,7 +146,7 @@ class Fluent_Forms extends Base_Importer {
             }
         }
         if ( null === $row && self::table_readable( self::table( "fluentform_forms" ) ) ) {
-            $row = $wpdb->get_row( $wpdb->prepare( "SELECT title, form_fields FROM " . self::table( "fluentform_forms" ) . " WHERE id = %d", $id ), ARRAY_A );
+            $row = $wpdb->get_row( $wpdb->prepare( "SELECT title, form_fields FROM %i WHERE id = %d", self::table( "fluentform_forms" ), $id ), ARRAY_A );
         }
         if ( ! $row ) {
             return null;
@@ -158,7 +158,7 @@ class Fluent_Forms extends Base_Importer {
     /** @return array<int,mixed> Every value stored under this meta key, decoded. */
     private static function meta( int $form_id, string $key ): array {
         global $wpdb;
-        $values = $wpdb->get_col( $wpdb->prepare( "SELECT value FROM " . self::table( "fluentform_form_meta" ) . " WHERE form_id = %d AND meta_key = %s ORDER BY id ASC", $form_id, $key ) );
+        $values = $wpdb->get_col( $wpdb->prepare( "SELECT value FROM %i WHERE form_id = %d AND meta_key = %s ORDER BY id ASC", self::table( "fluentform_form_meta" ), $form_id, $key ) );
         return array_map( static fn( $v ) => json_decode( (string) $v, true ), (array) $values );
     }
 
@@ -640,8 +640,9 @@ class Fluent_Forms extends Base_Importer {
         $last  = 0;
         do {
             $rows = $wpdb->get_results( $wpdb->prepare(
-                "SELECT id, response, source_url, user_id, status, is_favourite, ip, browser, created_at FROM " . self::table( "fluentform_submissions" ) . "
+                "SELECT id, response, source_url, user_id, status, is_favourite, ip, browser, created_at FROM %i
                   WHERE form_id = %d AND id > %d AND status NOT IN ('trashed','spam') ORDER BY id ASC LIMIT 200",
+                self::table( "fluentform_submissions" ),
                 (int) $source_id,
                 $last
             ), ARRAY_A );

@@ -95,10 +95,10 @@ class Formidable extends Base_Importer {
         if ( ! $this->is_available() ) {
             return [];
         }
-        $rows   = $wpdb->get_results( "SELECT id, name FROM " . self::table( "frm_forms" ) . " WHERE is_template = 0 AND status = 'published' AND ( parent_form_id = 0 OR parent_form_id IS NULL ) ORDER BY id ASC", ARRAY_A );
+        $rows   = $wpdb->get_results( $wpdb->prepare( "SELECT id, name FROM %i WHERE is_template = 0 AND status = 'published' AND ( parent_form_id = 0 OR parent_form_id IS NULL ) ORDER BY id ASC", self::table( "frm_forms" ) ), ARRAY_A );
         $counts = [];
         if ( self::table_readable( self::table( "frm_items" ) ) ) {
-            foreach ( (array) $wpdb->get_results( "SELECT form_id, COUNT(*) AS n FROM " . self::table( "frm_items" ) . " WHERE is_draft = 0 GROUP BY form_id", ARRAY_A ) as $r ) {
+            foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT form_id, COUNT(*) AS n FROM %i WHERE is_draft = 0 GROUP BY form_id", self::table( "frm_items" ) ), ARRAY_A ) as $r ) {
                 $counts[ (int) $r["form_id"] ] = (int) $r["n"];
             }
         }
@@ -127,7 +127,7 @@ class Formidable extends Base_Importer {
         if ( ! self::table_readable( self::table( "frm_forms" ) ) ) {
             return null;
         }
-        $form = $wpdb->get_row( $wpdb->prepare( "SELECT id, name, options FROM " . self::table( "frm_forms" ) . " WHERE id = %d", $id ), ARRAY_A );
+        $form = $wpdb->get_row( $wpdb->prepare( "SELECT id, name, options FROM %i WHERE id = %d", self::table( "frm_forms" ), $id ), ARRAY_A );
         if ( ! $form ) {
             return null;
         }
@@ -138,7 +138,7 @@ class Formidable extends Base_Importer {
             }
         }
         if ( ! $fields ) {
-            $fields = (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM " . self::table( "frm_fields" ) . " WHERE form_id = %d ORDER BY field_order ASC, id ASC", $id ), ARRAY_A );
+            $fields = (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE form_id = %d ORDER BY field_order ASC, id ASC", self::table( "frm_fields" ), $id ), ARRAY_A );
         }
         foreach ( $fields as $i => $f ) {
             foreach ( [ "options", "field_options", "default_value" ] as $k ) {
@@ -429,7 +429,6 @@ class Formidable extends Base_Importer {
             "numberposts"      => -1,
             "orderby"          => "ID",
             "order"            => "ASC",
-            "suppress_filters" => true,
         ] );
         $out = [];
         foreach ( $posts as $post ) {
@@ -545,14 +544,15 @@ class Formidable extends Base_Importer {
         $last  = 0;
         do {
             $items = $wpdb->get_results( $wpdb->prepare(
-                "SELECT id, ip, user_id, description, created_at FROM " . self::table( "frm_items" ) . " WHERE form_id = %d AND is_draft = 0 AND id > %d ORDER BY id ASC LIMIT 200",
+                "SELECT id, ip, user_id, description, created_at FROM %i WHERE form_id = %d AND is_draft = 0 AND id > %d ORDER BY id ASC LIMIT 200",
+                self::table( "frm_items" ),
                 (int) $source_id,
                 $last
             ), ARRAY_A );
             foreach ( (array) $items as $item ) {
                 $last   = (int) $item["id"];
                 $values = [];
-                $metas  = $wpdb->get_results( $wpdb->prepare( "SELECT field_id, meta_value FROM " . self::table( "frm_item_metas" ) . " WHERE item_id = %d", $last ), ARRAY_A );
+                $metas  = $wpdb->get_results( $wpdb->prepare( "SELECT field_id, meta_value FROM %i WHERE item_id = %d", self::table( "frm_item_metas" ), $last ), ARRAY_A );
                 foreach ( (array) $metas as $m ) {
                     $tid = $ids[ (string) $m["field_id"] ] ?? null;
                     if ( null === $tid ) {

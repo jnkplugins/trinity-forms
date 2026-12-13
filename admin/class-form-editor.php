@@ -930,9 +930,9 @@ class Form_Editor {
             <label><?php esc_html_e( "Page", "trinity-forms" ); ?></label>
             <?php
             wp_dropdown_pages( [
-                "name"              => $name_attr . "[page_id]",
+                "name"              => esc_attr( $name_attr . "[page_id]" ),
                 "selected"          => (int) ( $c["page_id"] ?? 0 ),
-                "show_option_none"  => __( "— select —", "trinity-forms" ),
+                "show_option_none"  => esc_html__( "— select —", "trinity-forms" ),
                 "option_none_value" => 0,
             ] );
             ?>

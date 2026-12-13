@@ -57,6 +57,34 @@ abstract class Field_Base {
         return is_scalar( $raw ) ? (string) $raw : "";
     }
 
+    /**
+     * array_is_list() without the function: WordPress only polyfills it from 6.5,
+     * and Plugin Check measures against our Requires at least (6.2).
+     *
+     * @param array<mixed> $value
+     */
+    public static function is_list( array $value ): bool {
+        return [] === $value || array_keys( $value ) === range( 0, count( $value ) - 1 );
+    }
+
+    /**
+     * The Unicode code point of one UTF-8 character, in plain PHP so it needs
+     * neither mbstring nor intl.
+     */
+    private static function code_point( string $char ): int {
+        $b = array_values( (array) unpack( "C*", $char ) );
+        switch ( count( $b ) ) {
+            case 1:
+                return $b[0];
+            case 2:
+                return ( ( $b[0] & 0x1F ) << 6 ) | ( $b[1] & 0x3F );
+            case 3:
+                return ( ( $b[0] & 0x0F ) << 12 ) | ( ( $b[1] & 0x3F ) << 6 ) | ( $b[2] & 0x3F );
+            default:
+                return ( ( $b[0] & 0x07 ) << 18 ) | ( ( $b[1] & 0x3F ) << 12 ) | ( ( $b[2] & 0x3F ) << 6 ) | ( $b[3] & 0x3F );
+        }
+    }
+
     public static function ascii_digits( string $value ): string {
         if ( "" === $value || ! preg_match( "/[^\x00-\x7F]/", $value ) ) {
             return $value;
@@ -73,7 +101,7 @@ abstract class Field_Base {
                     return $d >= 0 ? (string) $d : $m[0];
                 }
                 // Without intl: Unicode lays every script's digits out as a run of ten.
-                $cp = mb_ord( $m[0], "UTF-8" );
+                $cp = self::code_point( $m[0] );
                 foreach ( [ 0x0660, 0x06F0, 0x07C0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0DE6, 0x0E50, 0x0ED0, 0x0F20, 0x1040, 0x1090, 0x17E0, 0x1810, 0xFF10 ] as $zero ) {
                     if ( $cp >= $zero && $cp <= $zero + 9 ) {
                         return (string) ( $cp - $zero );

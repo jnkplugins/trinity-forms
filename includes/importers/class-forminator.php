@@ -107,7 +107,8 @@ class Forminator extends Base_Importer {
         $rows   = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = %s AND post_status = 'publish' ORDER BY ID ASC", self::POST_TYPE ), ARRAY_A );
         $counts = [];
         if ( self::table_readable( $wpdb->prefix . "frmt_form_entry" ) ) {
-            foreach ( (array) $wpdb->get_results( "SELECT form_id, COUNT(*) AS n FROM {$wpdb->prefix}frmt_form_entry WHERE " . self::live_entries() . " GROUP BY form_id", ARRAY_A ) as $r ) {
+            $live = self::live_entries();
+            foreach ( (array) $wpdb->get_results( "SELECT form_id, COUNT(*) AS n FROM {$wpdb->prefix}frmt_form_entry WHERE {$live} GROUP BY form_id", ARRAY_A ) as $r ) {
                 $counts[ (int) $r["form_id"] ] = (int) $r["n"];
             }
         }
@@ -553,10 +554,11 @@ class Forminator extends Base_Importer {
         $types = array_column( $fields, "type", "id" );
         $count = 0;
         $last  = 0;
+        $live  = self::live_entries();
         do {
             $rows = $wpdb->get_results( $wpdb->prepare(
                 "SELECT entry_id, date_created FROM {$wpdb->prefix}frmt_form_entry
-                  WHERE form_id = %d AND " . self::live_entries() . " AND entry_id > %d ORDER BY entry_id ASC LIMIT 200",
+                  WHERE form_id = %d AND {$live} AND entry_id > %d ORDER BY entry_id ASC LIMIT 200",
                 (int) $source_id,
                 $last
             ), ARRAY_A );

@@ -183,12 +183,13 @@ class Results {
         );
 
         if ( ! $form_id ) {
-            echo Admin_UI::empty_state( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+            $empty = Admin_UI::empty_state(
                 __( "No published forms yet", "trinity-forms" ),
                 __( "Publish a form and collect a few entries. Its results show up here.", "trinity-forms" ),
                 '<a class="button" href="' . esc_url( admin_url( Admin::PARENT ) ) . '">' . esc_html__( "Go to your forms", "trinity-forms" ) . "</a>",
                 "chart"
             );
+            echo $empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside empty_state().
             Admin_UI::close();
             return;
         }
@@ -218,12 +219,15 @@ class Results {
         ?>
 
         <?php if ( empty( $data["fields"] ) ) : ?>
-            <?php echo Admin_UI::empty_state( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+            <?php
+            $empty = Admin_UI::empty_state(
                 __( "Nothing to chart yet", "trinity-forms" ),
                 __( "Add choice questions (radio, dropdown, checkboxes) or rating, range and number fields, then collect a few entries.", "trinity-forms" ),
                 "",
                 "chart"
-            ); ?>
+            );
+            echo $empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside empty_state().
+            ?>
         <?php else : ?>
             <div class="tf-res-grid">
             <?php foreach ( $data["fields"] as $f ) : ?>

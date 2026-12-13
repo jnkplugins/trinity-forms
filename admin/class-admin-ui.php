@@ -240,22 +240,24 @@ class Admin_UI {
             $actions = $type && current_user_can( (string) $type->cap->create_posts )
                 ? '<a class="button button-primary" href="' . esc_url( admin_url( "post-new.php?post_type=trinity_forms_view" ) ) . '">' . esc_html__( "New View", "trinity-forms" ) . "</a>"
                 : "";
-            echo self::head( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in head().
+            $head = self::head(
                 __( "Views", "trinity-forms" ),
                 __( "Show entries on your site as a table, a list or cards. Put a View on any page with its shortcode.", "trinity-forms" ),
                 $actions
             );
+            echo $head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in head().
             echo "</div></div>";
             return;
         }
 
         $actions = '<a class="button" href="' . esc_url( self::page_url( Templates::PAGE ) ) . '">' . esc_html__( "Start from a template", "trinity-forms" ) . "</a>"
             . '<a class="button button-primary" href="' . esc_url( admin_url( "post-new.php?post_type=trinity_forms_form" ) ) . '">' . esc_html__( "New form", "trinity-forms" ) . "</a>";
-        echo self::head( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in head().
+        $head = self::head(
             __( "Forms", "trinity-forms" ),
             __( "Every form on your site. Open one to edit it, or copy its shortcode onto a page.", "trinity-forms" ),
             $actions
         );
+        echo $head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in head().
         echo self::form_stats(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in form_stats().
         echo Onboarding::render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
         echo "</div></div>";
@@ -274,7 +276,7 @@ class Admin_UI {
         // submitted_at is UTC, so the cutoff is too.
         $since   = Dates::cutoff( WEEK_IN_SECONDS );
         // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %s placeholders; table name from $wpdb->prefix.
-        $week = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM " . Entries::table() . " WHERE submitted_at >= %s AND status IN ({$holds})", $since, ...$counted ) );
+        $week = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE submitted_at >= %s AND status IN ({$holds})", Entries::table(), $since, ...$counted ) );
 
         $entries = self::page_url( Admin::ENTRIES );
         $tile    = static function ( string $label, int $value, string $foot, string $dot, string $href = "" ): string {

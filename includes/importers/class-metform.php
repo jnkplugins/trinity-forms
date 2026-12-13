@@ -304,7 +304,6 @@ class MetForm extends Base_Importer {
                 "order"            => "ASC",
                 "posts_per_page"   => 200,
                 "paged"            => $page,
-                "suppress_filters" => true,
             ] );
             foreach ( $posts as $entry ) {
                 $data   = get_post_meta( $entry->ID, "metform_entries__form_data", true );

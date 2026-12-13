@@ -162,12 +162,13 @@ Admin_UI::open(
     <?php
     // First run: no forms exist yet, so the filters and empty table below are noise.
     if ( ! $titles_by_id ) :
-        echo Admin_UI::empty_state( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+        $tf_empty = Admin_UI::empty_state(
             __( "No forms yet", "trinity-forms" ),
             __( "Build a form, put its shortcode on a page, and every submission is stored here in your own database. No caps, no per-entry fees.", "trinity-forms" ),
             '<a class="button button-primary" href="' . esc_url( admin_url( "post-new.php?post_type=trinity_forms_form" ) ) . '">' . esc_html__( "Create your first form", "trinity-forms" ) . "</a>",
             "form"
         );
+        echo $tf_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside empty_state().
         Admin_UI::close();
         return;
     endif;
@@ -180,21 +181,33 @@ Admin_UI::open(
     $tf_n    = isset( $_GET["tf_n"] ) ? absint( wp_unslash( $_GET["tf_n"] ) ) : 0;
     if ( $tf_done ) :
         $tf_messages = [
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "read"         => __( "%s marked as read.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "unread"       => __( "%s marked as unread.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "star"         => __( "%s starred.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "unstar"       => __( "%s unstarred.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "spam"         => __( "%s marked as spam.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "trash"        => __( "%s moved to trash.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "restore"      => __( "%s restored.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "delete"       => __( "%s permanently deleted.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "deleted"      => __( "%s permanently deleted.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "resend"       => __( "Notifications resent for %s.", "trinity-forms" ),
             "resend_held"  => __( "Nothing was sent: entries in Spam or Trash are not resent. Restore them first, then resend.", "trinity-forms" ),
             "note"         => __( "Note added.", "trinity-forms" ),
             "note_deleted" => __( "Note deleted.", "trinity-forms" ),
             "columns"      => __( "Columns updated.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "approve"      => __( "%s approved.", "trinity-forms" ),
+            /* translators: %s: number of entries, e.g. "3 entries". */
             "reject"       => __( "%s rejected.", "trinity-forms" ),
             "noop"         => __( "Nothing selected.", "trinity-forms" ),
         ];

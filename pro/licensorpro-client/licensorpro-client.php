@@ -17,6 +17,14 @@
  *   ]);
  *   $client->init();
  *
+ * Text domain: every translation call uses the literal domain 'trinity-forms'.
+ * Your build replaces it with your plugin's slug, e.g.
+ *   sed -i "s/'trinity-forms'/'your-plugin'/g" licensorpro-client.php
+ * Plugin Check (the wordpress.org tool the LicensorPro hub runs on listed
+ * plugins) requires a literal domain that matches the plugin slug; a domain
+ * passed in a variable fails it. The 'text_domain' option is still accepted
+ * for older callers but no longer used for lookups.
+ *
  * @package LicensorPro
  */
 
@@ -60,7 +68,7 @@ class LicensorPro_Client {
      * change and re-propagate to every plugin's pro/licensorpro-client/.
      * Audit sync with: LicensorPro_Client::SDK_VERSION.
      */
-    const SDK_VERSION = '1.8.9';
+    const SDK_VERSION = '1.8.12';
 
     /** @var array */
     private $opts;
@@ -339,7 +347,7 @@ class LicensorPro_Client {
      * lowercased host with a leading "www." stripped.
      */
     private function client_site_hash($url) {
-        $host = parse_url((string) $url, PHP_URL_HOST);
+        $host = wp_parse_url((string) $url, PHP_URL_HOST);
         if (!$host) {
             $host = (string) $url;
         }
@@ -755,14 +763,13 @@ class LicensorPro_Client {
     public function plugin_action_links($links) {
         $links = (array) $links;
         $url   = esc_url((string) $this->opts['settings_url']);
-        $td    = $this->text_domain;
         $key   = 'licensorpro_' . $this->slug . '_license';
         if ($this->is_licensed()) {
-            $links[$key] = '<a href="' . $url . '">' . esc_html__('Manage license', $td) . '</a>';
+            $links[$key] = '<a href="' . $url . '">' . esc_html__('Manage license', 'trinity-forms') . '</a>';
         } else {
             $label = $this->has_key() && !$this->is_free_licence()
-                ? __('Renew license', $td)
-                : __('Activate license', $td);
+                ? __('Renew license', 'trinity-forms')
+                : __('Activate license', 'trinity-forms');
             $links[$key] = '<a href="' . $url . '" style="color:#b45309;font-weight:600;">' . esc_html($label) . '</a>';
         }
         $upsell = (string) $this->opts['upsell_link'];
@@ -799,7 +806,7 @@ class LicensorPro_Client {
         }
         $msg = sprintf(
             /* translators: %s: plugin name */
-            __('<strong>%s Pro is on.</strong> Thank you! Every Pro tool is switched on for this site, and updates come to your dashboard.', $this->text_domain),
+            __('<strong>%s Pro is on.</strong> Thank you! Every Pro tool is switched on for this site, and updates come to your dashboard.', 'trinity-forms'),
             esc_html($this->plugin_name)
         );
         echo '<div class="notice notice-success is-dismissible"><p>' . wp_kses($msg, ['strong' => []]) . '</p></div>';
@@ -844,20 +851,19 @@ class LicensorPro_Client {
         if (!(bool) apply_filters('licensorpro_show_unlicensed_notice', $here, $this->slug)) {
             return;
         }
-        $td   = $this->text_domain;
         $url  = (string) $this->opts['settings_url'];
         $msg  = sprintf(
             /* translators: %s: plugin name */
-            __('<strong>%s Pro is installed, but no Pro license is active on this site.</strong> Enter your license key to switch on the Pro tools.', $td),
+            __('<strong>%s Pro is installed, but no Pro license is active on this site.</strong> Enter your license key to switch on the Pro tools.', 'trinity-forms'),
             esc_html($this->plugin_name)
         );
         echo '<div class="notice notice-warning licensorpro-unlicensed-notice" data-licensorpro="' . esc_attr($this->slug) . '"><p>'
             . wp_kses($msg, ['strong' => []]);
         if ($url !== '') {
-            echo ' <a href="' . esc_url($url) . '">' . esc_html__('Enter license key', $td) . '</a>';
+            echo ' <a href="' . esc_url($url) . '">' . esc_html__('Enter license key', 'trinity-forms') . '</a>';
         }
         echo ' &middot; <a href="' . esc_url($this->account_url()) . '" target="_blank" rel="noopener">'
-            . esc_html__('Find your key in your account', $td) . '</a></p></div>';
+            . esc_html__('Find your key in your account', 'trinity-forms') . '</a></p></div>';
     }
 
     /**
@@ -879,17 +885,16 @@ class LicensorPro_Client {
             return;
         }
 
-        $td    = $this->text_domain;
         $name  = $this->plugin_name;
         $fmt   = get_option('date_format') ?: 'j F Y';
         $renew = '<a href="' . esc_url($this->renew_url()) . '" target="_blank" rel="noopener">'
-            . esc_html__('Renew your license', $td) . '</a>';
+            . esc_html__('Renew your license', 'trinity-forms') . '</a>';
 
         if ($st['state'] === 'grace') {
             $class = 'notice-warning';
             $msg   = sprintf(
                 /* translators: 1: plugin name, 2: expiry date, 3: lock date, 4: days left */
-                __('<strong>Your %1$s Pro license expired on %2$s.</strong> Pro keeps working as normal until %3$s (%4$d days left). Updates, including security fixes, and email support have stopped. After %3$s, everything you already set up keeps working and your visitors won\'t notice a thing, but the Pro tools in your dashboard will lock.', $td),
+                __('<strong>Your %1$s Pro license expired on %2$s.</strong> Pro keeps working as normal until %3$s (%4$d days left). Updates, including security fixes, and email support have stopped. After %3$s, everything you already set up keeps working and your visitors won\'t notice a thing, but the Pro tools in your dashboard will lock.', 'trinity-forms'),
                 esc_html($name),
                 esc_html(date_i18n($fmt, $st['expired_at'])),
                 esc_html(date_i18n($fmt, $st['grace_ends'])),
@@ -899,7 +904,7 @@ class LicensorPro_Client {
             $class = 'notice-error';
             $msg   = sprintf(
                 /* translators: 1: plugin name, 2: expiry date */
-                __('<strong>%1$s Pro tools are locked because your license expired on %2$s.</strong> Your site, and everything visitors see, still works. Renew to unlock the Pro tools and get updates, including security fixes, again.', $td),
+                __('<strong>%1$s Pro tools are locked because your license expired on %2$s.</strong> Your site, and everything visitors see, still works. Renew to unlock the Pro tools and get updates, including security fixes, again.', 'trinity-forms'),
                 esc_html($name),
                 esc_html(date_i18n($fmt, $st['expired_at']))
             );
@@ -907,14 +912,14 @@ class LicensorPro_Client {
             $class = 'notice-error';
             $msg   = sprintf(
                 /* translators: %s: plugin name */
-                __('<strong>This site is no longer activated on your %s Pro license.</strong> The Pro tools in your dashboard are locked until you activate it again. Everything visitors see keeps working.', $td),
+                __('<strong>This site is no longer activated on your %s Pro license.</strong> The Pro tools in your dashboard are locked until you activate it again. Everything visitors see keeps working.', 'trinity-forms'),
                 esc_html($name)
             );
         } elseif (in_array($st['code'], ['license_cancelled', 'license_refunded', ''], true)) {
             $class = 'notice-error';
             $msg   = sprintf(
                 /* translators: %s: plugin name */
-                __('<strong>Your %s Pro license is no longer active.</strong> It was refunded or cancelled, so the Pro tools in your dashboard are locked and updates have stopped. Everything visitors see keeps working.', $td),
+                __('<strong>Your %s Pro license is no longer active.</strong> It was refunded or cancelled, so the Pro tools in your dashboard are locked and updates have stopped. Everything visitors see keeps working.', 'trinity-forms'),
                 esc_html($name)
             );
         } else {
@@ -923,13 +928,13 @@ class LicensorPro_Client {
             $class = 'notice-error';
             $msg   = '<strong>' . esc_html(sprintf(
                 /* translators: %s: plugin name */
-                __('Your %s Pro license is no longer active on this site.', $td),
+                __('Your %s Pro license is no longer active on this site.', 'trinity-forms'),
                 $name
             )) . '</strong> ' . esc_html($this->message_for($st['code']));
         }
         // Tagged so the license card can take it away once a check says the
         // license is fine again (1.8.5), instead of after the next page load.
-        echo '<div class="notice ' . esc_attr($class) . ' licensorpro-licence-notice" data-licensorpro="' . esc_attr($this->slug) . '"><p>' . wp_kses($msg, ['strong' => []]) . ' ' . $renew . '</p></div>';
+        echo '<div class="notice ' . esc_attr($class) . ' licensorpro-licence-notice" data-licensorpro="' . esc_attr($this->slug) . '"><p>' . wp_kses($msg, ['strong' => []]) . ' ' . wp_kses($renew, ['a' => ['href' => [], 'target' => [], 'rel' => []]]) . '</p></div>';
     }
 
     /**
@@ -1058,7 +1063,9 @@ class LicensorPro_Client {
             return $missing;
         }
         if (function_exists('wp_set_option_autoload')) {
-            wp_set_option_autoload($name, true);   // WordPress 6.4+
+            // WordPress 6.4+. Called by name: Plugin Check 2.x flags a direct
+            // call as above a plugin's "Requires at least" even when guarded.
+            call_user_func('wp_set_option_autoload', $name, true);
         } else {
             delete_option($name);
             add_option($name, $value, '', 'yes');
@@ -1069,7 +1076,7 @@ class LicensorPro_Client {
     public function activate($key) {
         $key = trim((string) $key);
         if ($key === '') {
-            return ['ok' => false, 'message' => __('Please enter a license key.', $this->text_domain)];
+            return ['ok' => false, 'message' => __('Please enter a license key.', 'trinity-forms')];
         }
         $resp = $this->post('/api/v1/license/activate', [
             'license_key'    => $key,
@@ -1084,7 +1091,7 @@ class LicensorPro_Client {
         if (!empty($resp['ok'])) {
             if (!$this->signature_acceptable($resp)) {
                 return ['ok' => false, 'code' => 'signature_invalid',
-                        'message' => __('License response failed signature verification.', $this->text_domain)];
+                        'message' => __('License response failed signature verification.', 'trinity-forms')];
             }
             $resp['_checked_at'] = time();
             update_option($this->opt_key, $key, true);
@@ -1126,7 +1133,7 @@ class LicensorPro_Client {
     public function check_license() {
         $key = (string) get_option($this->opt_key, '');
         if ($key === '') {
-            return ['ok' => false, 'code' => 'no_key', 'message' => __('No license key set.', $this->text_domain)];
+            return ['ok' => false, 'code' => 'no_key', 'message' => __('No license key set.', 'trinity-forms')];
         }
         $resp = $this->post('/api/v1/license/validate', [
             'license_key' => $key,
@@ -1144,7 +1151,7 @@ class LicensorPro_Client {
         if (!empty($resp['ok'])) {
             if (!$this->signature_acceptable($resp)) {
                 return ['ok' => false, 'code' => 'signature_invalid',
-                        'message' => __('License response failed signature verification.', $this->text_domain)];
+                        'message' => __('License response failed signature verification.', 'trinity-forms')];
             }
             $resp['_checked_at'] = time();
             unset($resp['_offline']);
@@ -1281,14 +1288,14 @@ class LicensorPro_Client {
      */
     public function feedback_reasons() {
         return [
-            'temporary'      => __('Only deactivating temporarily', $this->text_domain),
-            'confusing'      => __('I could not work out how to use it', $this->text_domain),
-            'missing'        => __('It is missing a feature I need', $this->text_domain),
-            'not_working'    => __('It did not work', $this->text_domain),
-            'broke_site'     => __('It broke something on my site', $this->text_domain),
-            'found_better'   => __('I found a better plugin', $this->text_domain),
-            'no_longer_need' => __('I no longer need it', $this->text_domain),
-            'other'          => __('Something else', $this->text_domain),
+            'temporary'      => __('Only deactivating temporarily', 'trinity-forms'),
+            'confusing'      => __('I could not work out how to use it', 'trinity-forms'),
+            'missing'        => __('It is missing a feature I need', 'trinity-forms'),
+            'not_working'    => __('It did not work', 'trinity-forms'),
+            'broke_site'     => __('It broke something on my site', 'trinity-forms'),
+            'found_better'   => __('I found a better plugin', 'trinity-forms'),
+            'no_longer_need' => __('I no longer need it', 'trinity-forms'),
+            'other'          => __('Something else', 'trinity-forms'),
         ];
     }
 
@@ -1315,11 +1322,11 @@ class LicensorPro_Client {
                 <h2 id="<?php echo esc_attr($modal_id); ?>-title" style="margin-top:0">
                     <?php
                     /* translators: %s: plugin name. */
-                    echo esc_html(sprintf(__('Before you turn %s off', $this->text_domain), $this->plugin_name));
+                    echo esc_html(sprintf(__('Before you turn %s off', 'trinity-forms'), $this->plugin_name));
                     ?>
                 </h2>
                 <p class="description">
-                    <?php esc_html_e('If you have a moment, what went wrong? It is the only way we hear about it.', $this->text_domain); ?>
+                    <?php esc_html_e('If you have a moment, what went wrong? It is the only way we hear about it.', 'trinity-forms'); ?>
                 </p>
                 <div class="licensorpro-fb-reasons">
                     <?php foreach ($reasons as $key => $label) : ?>
@@ -1330,19 +1337,19 @@ class LicensorPro_Client {
                     <?php endforeach; ?>
                 </div>
                 <textarea class="licensorpro-fb-message" rows="3" style="width:100%;margin-top:8px"
-                          placeholder="<?php esc_attr_e('Anything else? (optional)', $this->text_domain); ?>"></textarea>
+                          placeholder="<?php esc_attr_e('Anything else? (optional)', 'trinity-forms'); ?>"></textarea>
                 <p class="description" style="margin-top:6px">
-                    <?php esc_html_e('Sends your answer, the plugin version and your site address. Nothing else, and nothing from your site content.', $this->text_domain); ?>
+                    <?php esc_html_e('Sends your answer, the plugin version, your site address and, if you entered one, your license key. Nothing from your site content is sent.', 'trinity-forms'); ?>
                 </p>
                 <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
                     <button type="button" class="button button-primary licensorpro-fb-send">
-                        <?php esc_html_e('Send and deactivate', $this->text_domain); ?>
+                        <?php esc_html_e('Send and deactivate', 'trinity-forms'); ?>
                     </button>
                     <button type="button" class="button licensorpro-fb-skip">
-                        <?php esc_html_e('Skip and deactivate', $this->text_domain); ?>
+                        <?php esc_html_e('Skip and deactivate', 'trinity-forms'); ?>
                     </button>
                     <button type="button" class="button-link licensorpro-fb-cancel" style="margin-left:auto">
-                        <?php esc_html_e('Cancel', $this->text_domain); ?>
+                        <?php esc_html_e('Cancel', 'trinity-forms'); ?>
                     </button>
                 </div>
             </div>
@@ -1473,7 +1480,7 @@ class LicensorPro_Client {
 
     private function post($path, array $body) {
         if ($this->api_url === '') {
-            return ['ok' => false, 'message' => __('API URL not configured.', $this->text_domain)];
+            return ['ok' => false, 'message' => __('API URL not configured.', 'trinity-forms')];
         }
         $resp = wp_remote_post($this->api_url . $path, [
             'timeout'   => 15,
@@ -1489,7 +1496,7 @@ class LicensorPro_Client {
 
     private function get($path, array $args) {
         if ($this->api_url === '') {
-            return ['ok' => false, 'message' => __('API URL not configured.', $this->text_domain)];
+            return ['ok' => false, 'message' => __('API URL not configured.', 'trinity-forms')];
         }
         $url = $this->api_url . $path . '?' . http_build_query($args);
         $resp = wp_remote_get($url, [
@@ -1508,7 +1515,7 @@ class LicensorPro_Client {
         $data = json_decode((string) $body, true);
         if (!is_array($data)) {
             return ['ok' => false, 'code' => 'bad_response',
-                    'message' => __('Unexpected response from license server.', $this->text_domain)];
+                    'message' => __('Unexpected response from license server.', 'trinity-forms')];
         }
         // The API's rate limiter answers {"error": "rate_limit_exceeded"} with no
         // `code`, so the card had nothing to map and showed "Too Many Requests"
@@ -1895,8 +1902,10 @@ class LicensorPro_Client {
         }
         $now = time();
         $rel = ($ts >= $now)
-            ? sprintf(__('in %s', $this->text_domain), human_time_diff($now, $ts))
-            : sprintf(__('%s ago', $this->text_domain), human_time_diff($ts, $now));
+            /* translators: %s: a span of time, e.g. "3 days" */
+            ? sprintf(__('in %s', 'trinity-forms'), human_time_diff($now, $ts))
+            /* translators: %s: a span of time, e.g. "3 days" */
+            : sprintf(__('%s ago', 'trinity-forms'), human_time_diff($ts, $now));
         return $abs . ' (' . $rel . ')';
     }
 
@@ -1908,11 +1917,11 @@ class LicensorPro_Client {
         $licensed = $st['state'] !== 'unlicensed';
         $nonce    = wp_create_nonce('licensorpro_' . $this->slug);
         $ajax_url = admin_url('admin-ajax.php');
-        $td       = $this->text_domain;
 
         // Rendered inline within the plugin's own settings screen (not a standalone
         // wrap/page), so emit a section heading rather than an <h1> + .wrap.
-        echo '<h2 id="lp-' . esc_attr($this->slug) . '-license">' . esc_html(sprintf(__('%s License', $td), $this->plugin_name)) . '</h2>';
+        /* translators: %s: plugin name */
+        echo '<h2 id="lp-' . esc_attr($this->slug) . '-license">' . esc_html(sprintf(__('%s License', 'trinity-forms'), $this->plugin_name)) . '</h2>';
         echo '<div id="lp-' . esc_attr($this->slug) . '-msg" style="margin:1em 0;"></div>';
 
         // "Deactivate this site" reloads the page, which used to take its own
@@ -1922,7 +1931,7 @@ class LicensorPro_Client {
             delete_transient($flag);
             if (!$licensed) {
                 echo '<div class="notice notice-info inline"><p>'
-                    . esc_html__('This site was deactivated, so its seat is free for another site. Enter the key again here to switch the Pro tools back on.', $td)
+                    . esc_html__('This site was deactivated, so its seat is free for another site. Enter the key again here to switch the Pro tools back on.', 'trinity-forms')
                     . '</p></div>';
             }
         }
@@ -1940,20 +1949,20 @@ class LicensorPro_Client {
         // decided in PHP (message_for()), so every answer arrives with its text.
         $slug_js = esc_js($this->slug);
         $js_text = [
-            'no_key'             => __('Enter your license key first.', $td),
-            'installing'         => __('Installing Pro. This takes a few seconds, keep this page open…', $td),
-            'reload_pro'         => __('Reloading to switch on the Pro tools…', $td),
-            'reload'             => __('Reload now', $td),
-            'offline'            => __('Could not reach the licensing server. Check your connection and try again.', $td),
-            'confirm_deactivate' => __('Deactivate this license on this site? Premium features switch off here and the seat is freed for another site.', $td),
-            'done'               => __('Done.', $td),
-            'deactivated'        => __('Deactivated.', $td),
-            'checked'            => __('Checked.', $td),
+            'no_key'             => __('Enter your license key first.', 'trinity-forms'),
+            'installing'         => __('Installing Pro. This takes a few seconds, keep this page open…', 'trinity-forms'),
+            'reload_pro'         => __('Reloading to switch on the Pro tools…', 'trinity-forms'),
+            'reload'             => __('Reload now', 'trinity-forms'),
+            'offline'            => __('Could not reach the licensing server. Check your connection and try again.', 'trinity-forms'),
+            'confirm_deactivate' => __('Deactivate this license on this site? Premium features switch off here and the seat is freed for another site.', 'trinity-forms'),
+            'done'               => __('Done.', 'trinity-forms'),
+            'deactivated'        => __('Deactivated.', 'trinity-forms'),
+            'checked'            => __('Checked.', 'trinity-forms'),
         ];
         ?>
         <script>
         (function(){
-            var slug = '<?php echo $slug_js; ?>';
+            var slug = '<?php echo esc_js($slug_js); ?>';
             var ajaxUrl = '<?php echo esc_url($ajax_url); ?>';
             var nonce   = '<?php echo esc_js($nonce); ?>';
             var $msg    = document.getElementById('lp-' + slug + '-msg');
@@ -2107,7 +2116,6 @@ class LicensorPro_Client {
         $info     = $this->get_license();
         $key      = (string) get_option($this->opt_key, '');
         $masked   = $key !== '' ? $this->mask_key($key) : '';
-        $td       = $this->text_domain;
 
         $license = is_array($info) && isset($info['license']) ? $info['license'] : [];
         $status     = isset($license['status']) ? (string) $license['status'] : '';
@@ -2119,29 +2127,29 @@ class LicensorPro_Client {
             // to deactivate (it has no seats) and nothing Pro to switch off.
             $checkedAt = isset($info['_checked_at']) ? (int) $info['_checked_at'] : 0;
             echo '<table class="form-table"><tbody>';
-            echo '<tr><th>' . esc_html__('License key', $td) . '</th><td><code>' . esc_html($masked) . '</code></td></tr>';
-            echo '<tr><th>' . esc_html__('Type', $td) . '</th><td>' . esc_html(
+            echo '<tr><th>' . esc_html__('License key', 'trinity-forms') . '</th><td><code>' . esc_html($masked) . '</code></td></tr>';
+            echo '<tr><th>' . esc_html__('Type', 'trinity-forms') . '</th><td>' . esc_html(
                 $this->pro_build
-                    ? __('Free license: updates of the free version only. It does not switch on Pro.', $td)
-                    : __('Free license: updates arrive in your dashboard like any other plugin.', $td)
+                    ? __('Free license: updates of the free version only. It does not switch on Pro.', 'trinity-forms')
+                    : __('Free license: updates arrive in your dashboard like any other plugin.', 'trinity-forms')
             ) . '</td></tr>';
-            echo '<tr><th>' . esc_html__('Last checked', $td) . '</th><td>' . esc_html($checkedAt ? $this->human_dt($checkedAt) : '—') . '</td></tr>';
+            echo '<tr><th>' . esc_html__('Last checked', 'trinity-forms') . '</th><td>' . esc_html($checkedAt ? $this->human_dt($checkedAt) : '—') . '</td></tr>';
             echo '</tbody></table>';
             if (!$this->pro_build) {
                 echo '<p><button class="button" id="lp-' . esc_attr($this->slug) . '-check">'
-                     . esc_html__('Check for updates now', $td) . '</button></p>';
+                     . esc_html__('Check for updates now', 'trinity-forms') . '</button></p>';
                 // Key-only upgrade (1.8.0): the key installs Pro over this copy.
                 echo '<div id="lp-' . esc_attr($this->slug) . '-unlicensed">';
-                echo '<p><strong>' . esc_html__('Bought Pro?', $td) . '</strong> '
-                     . esc_html__('Enter your Pro license key and Pro is installed over this version. Everything you set up stays.', $td) . '</p>';
+                echo '<p><strong>' . esc_html__('Bought Pro?', 'trinity-forms') . '</strong> '
+                     . esc_html__('Enter your Pro license key and Pro is installed over this version. Everything you set up stays.', 'trinity-forms') . '</p>';
                 echo '<table class="form-table"><tbody><tr>';
-                echo '<th><label for="lp-' . esc_attr($this->slug) . '-key">' . esc_html__('Pro license key', $td) . '</label></th>';
+                echo '<th><label for="lp-' . esc_attr($this->slug) . '-key">' . esc_html__('Pro license key', 'trinity-forms') . '</label></th>';
                 echo '<td><input type="text" class="regular-text" id="lp-' . esc_attr($this->slug) . '-key" autocomplete="off" /> ';
                 echo '<button class="button button-primary" id="lp-' . esc_attr($this->slug) . '-activate" data-install="1">'
-                     . esc_html__('Install Pro now', $td) . '</button></td>';
+                     . esc_html__('Install Pro now', 'trinity-forms') . '</button></td>';
                 echo '</tr></tbody></table>';
-                echo '<p class="description">' . esc_html__('Rather do it by hand? Download the Pro zip from your account and upload it over this plugin.', $td)
-                     . ' <a href="' . esc_url($this->account_url()) . '" target="_blank" rel="noopener">' . esc_html__('Go to your account', $td) . '</a></p>';
+                echo '<p class="description">' . esc_html__('Rather do it by hand? Download the Pro zip from your account and upload it over this plugin.', 'trinity-forms')
+                     . ' <a href="' . esc_url($this->account_url()) . '" target="_blank" rel="noopener">' . esc_html__('Go to your account', 'trinity-forms') . '</a></p>';
                 echo '</div>';
             }
         } elseif ($licensed) {
@@ -2150,63 +2158,64 @@ class LicensorPro_Client {
             $checkedStr = $checkedAt ? $this->human_dt($checkedAt) : '—';
             $graceUntil = $checkedAt ? date_i18n(get_option('date_format'), $checkedAt + ($this->grace_days * DAY_IN_SECONDS)) : '';
             echo '<table class="form-table"><tbody>';
-            echo '<tr><th>' . esc_html__('License key', $td) . '</th><td><code>' . esc_html($masked) . '</code></td></tr>';
+            echo '<tr><th>' . esc_html__('License key', 'trinity-forms') . '</th><td><code>' . esc_html($masked) . '</code></td></tr>';
             // Revoked has several causes; "refunded or cancelled" was shown for all
             // of them, including a key for another plugin (1.8.5).
             $revoked = [
-                'site_not_activated' => __('this site is not activated', $td),
-                'product_mismatch'   => __('this key is for a different plugin', $td),
-                'invalid_license'    => __('key not recognised', $td),
-                'blocklisted'        => __('revoked', $td),
-                'license_revoked'    => __('revoked', $td),
+                'site_not_activated' => __('this site is not activated', 'trinity-forms'),
+                'product_mismatch'   => __('this key is for a different plugin', 'trinity-forms'),
+                'invalid_license'    => __('key not recognised', 'trinity-forms'),
+                'blocklisted'        => __('revoked', 'trinity-forms'),
+                'license_revoked'    => __('revoked', 'trinity-forms'),
             ];
             $labels = [
                 // The server's raw status word is English; show our own translated label.
-                'active'  => __('active', $td),
+                'active'  => __('active', 'trinity-forms'),
                 /* translators: %s: date the Pro tools lock */
-                'grace'   => sprintf(__('expired, Pro tools stay on until %s', $td), date_i18n(get_option('date_format'), $st['grace_ends'])),
-                'locked'  => __('expired, Pro tools locked', $td),
-                'revoked' => $revoked[$st['code']] ?? __('no longer active (refunded or cancelled)', $td),
+                'grace'   => sprintf(__('expired, Pro tools stay on until %s', 'trinity-forms'), date_i18n(get_option('date_format'), $st['grace_ends'])),
+                'locked'  => __('expired, Pro tools locked', 'trinity-forms'),
+                'revoked' => $revoked[$st['code']] ?? __('no longer active (refunded or cancelled)', 'trinity-forms'),
             ];
             if ($st['state'] === 'grace' && $st['code'] === 'license_suspended') {
                 /* translators: %s: date the Pro tools lock */
-                $labels['grace'] = sprintf(__('renewal payment failed, Pro tools stay on until %s', $td), date_i18n(get_option('date_format'), $st['grace_ends']));
+                $labels['grace'] = sprintf(__('renewal payment failed, Pro tools stay on until %s', 'trinity-forms'), date_i18n(get_option('date_format'), $st['grace_ends']));
             }
-            echo '<tr><th>' . esc_html__('Status', $td) . '</th><td>' . esc_html($labels[$st['state']] ?? $status);
+            echo '<tr><th>' . esc_html__('Status', 'trinity-forms') . '</th><td>' . esc_html($labels[$st['state']] ?? $status);
             if ($st['state'] !== 'active') {
-                echo ' <a href="' . esc_url($this->renew_url()) . '" target="_blank" rel="noopener">' . esc_html__('Renew', $td) . '</a>';
+                echo ' <a href="' . esc_url($this->renew_url()) . '" target="_blank" rel="noopener">' . esc_html__('Renew', 'trinity-forms') . '</a>';
             }
             if ($offline) {
                 echo ' <span style="background:#f0b849;color:#fff;padding:2px 8px;border-radius:3px;font-size:11px;margin-left:6px">'
-                     . esc_html__('Offline mode', $td) . '</span>';
+                     . esc_html__('Offline mode', 'trinity-forms') . '</span>';
                 if ($graceUntil !== '') {
-                    echo ' <small>' . esc_html(sprintf(__('cached license valid until %s', $td), $graceUntil)) . '</small>';
+                    /* translators: %s: date and time */
+                    echo ' <small>' . esc_html(sprintf(__('cached license valid until %s', 'trinity-forms'), $graceUntil)) . '</small>';
                 }
             }
             echo '</td></tr>';
             $channels = [
-                'stable' => _x('stable', 'update channel', $td),
-                'beta'   => _x('beta', 'update channel', $td),
-                'rc'     => _x('release candidate', 'update channel', $td),
-                'dev'    => _x('development', 'update channel', $td),
+                'stable' => _x('stable', 'update channel', 'trinity-forms'),
+                'beta'   => _x('beta', 'update channel', 'trinity-forms'),
+                'rc'     => _x('release candidate', 'update channel', 'trinity-forms'),
+                'dev'    => _x('development', 'update channel', 'trinity-forms'),
             ];
-            echo '<tr><th>' . esc_html__('Update channel', $td) . '</th><td>' . esc_html($channels[$this->channel] ?? $this->channel) . '</td></tr>';
-            echo '<tr><th>' . esc_html__('Site limit', $td) . '</th><td>' . esc_html((int) $site_limit > 0 ? number_format_i18n((int) $site_limit) : __('Unlimited', $td)) . '</td></tr>';
-            echo '<tr><th>' . esc_html__('Expires', $td) . '</th><td>' . esc_html($expires_at ? $this->human_dt($expires_at) : __('Never', $td)) . '</td></tr>';
-            echo '<tr><th>' . esc_html__('Last checked', $td) . '</th><td>' . esc_html($checkedStr) . '</td></tr>';
+            echo '<tr><th>' . esc_html__('Update channel', 'trinity-forms') . '</th><td>' . esc_html($channels[$this->channel] ?? $this->channel) . '</td></tr>';
+            echo '<tr><th>' . esc_html__('Site limit', 'trinity-forms') . '</th><td>' . esc_html((int) $site_limit > 0 ? number_format_i18n((int) $site_limit) : __('Unlimited', 'trinity-forms')) . '</td></tr>';
+            echo '<tr><th>' . esc_html__('Expires', 'trinity-forms') . '</th><td>' . esc_html($expires_at ? $this->human_dt($expires_at) : __('Never', 'trinity-forms')) . '</td></tr>';
+            echo '<tr><th>' . esc_html__('Last checked', 'trinity-forms') . '</th><td>' . esc_html($checkedStr) . '</td></tr>';
             echo '</tbody></table>';
             echo '<p>';
             echo '<button class="button button-secondary" id="lp-' . esc_attr($this->slug) . '-deactivate">'
-                 . esc_html__('Deactivate this site', $td) . '</button> ';
+                 . esc_html__('Deactivate this site', 'trinity-forms') . '</button> ';
             echo '<button class="button" id="lp-' . esc_attr($this->slug) . '-check">'
-                 . esc_html__('Check for updates now', $td) . '</button>';
+                 . esc_html__('Check for updates now', 'trinity-forms') . '</button>';
             echo '</p>';
             if (!$this->pro_build && $st['state'] === 'active') {
                 // A Pro key on the free build: the install did not run or did not
                 // finish. One click, with the key already here.
-                echo '<p>' . esc_html__('This is the free version, running on your Pro license.', $td) . ' '
+                echo '<p>' . esc_html__('This is the free version, running on your Pro license.', 'trinity-forms') . ' '
                      . '<button class="button button-primary" id="lp-' . esc_attr($this->slug) . '-activate" data-install="1" data-nokey="1">'
-                     . esc_html__('Install Pro now', $td) . '</button></p>';
+                     . esc_html__('Install Pro now', 'trinity-forms') . '</button></p>';
             }
         }
         // The key box. In a Pro build: no licence, a free one, or a lapsed one. In
@@ -2221,27 +2230,27 @@ class LicensorPro_Client {
             echo '<div id="lp-' . esc_attr($this->slug) . '-unlicensed">';
             echo '<p>' . esc_html(
                 $free
-                    ? __('Have a Pro license key? Enter it here to switch on the Pro tools. It replaces the free license on this site.', $td)
-                    : __('Enter your license key to activate this site.', $td)
+                    ? __('Have a Pro license key? Enter it here to switch on the Pro tools. It replaces the free license on this site.', 'trinity-forms')
+                    : __('Enter your license key to activate this site.', 'trinity-forms')
             ) . '</p>';
             echo '<table class="form-table"><tbody><tr>';
-            echo '<th><label for="lp-' . esc_attr($this->slug) . '-key">' . esc_html__('License key', $td) . '</label></th>';
+            echo '<th><label for="lp-' . esc_attr($this->slug) . '-key">' . esc_html__('License key', 'trinity-forms') . '</label></th>';
             echo '<td><input type="text" class="regular-text" id="lp-' . esc_attr($this->slug) . '-key" autocomplete="off" /> ';
             echo '<button class="button button-primary" id="lp-' . esc_attr($this->slug) . '-activate"'
                  . ($this->pro_build ? '' : ' data-install="1"') . '>'
-                 . esc_html__('Activate', $td) . '</button></td>';
+                 . esc_html__('Activate', 'trinity-forms') . '</button></td>';
             echo '</tr></tbody></table>';
             if ($this->pro_build) {
-                echo '<p class="description">' . esc_html__('Your key is in your purchase email and in your account.', $td)
-                     . ' <a href="' . esc_url($this->account_url()) . '" target="_blank" rel="noopener">' . esc_html__('Go to your account', $td) . '</a></p>';
+                echo '<p class="description">' . esc_html__('Your key is in your purchase email and in your account.', 'trinity-forms')
+                     . ' <a href="' . esc_url($this->account_url()) . '" target="_blank" rel="noopener">' . esc_html__('Go to your account', 'trinity-forms') . '</a></p>';
             }
             echo '</div>';
         }
 
         $support = (string) $this->opts['support_url'];
         if ($support !== '') {
-            echo '<p class="description">' . esc_html__('Need a hand?', $td)
-                 . ' <a href="' . esc_url($support) . '" target="_blank" rel="noopener">' . esc_html__('Contact support', $td) . '</a></p>';
+            echo '<p class="description">' . esc_html__('Need a hand?', 'trinity-forms')
+                 . ' <a href="' . esc_url($support) . '" target="_blank" rel="noopener">' . esc_html__('Contact support', 'trinity-forms') . '</a></p>';
         }
     }
 
@@ -2286,9 +2295,8 @@ class LicensorPro_Client {
      */
     public function ajax_install_pro() {
         $this->verify_ajax();
-        $td = $this->text_domain;
         if (!current_user_can('update_plugins') || !current_user_can('install_plugins')) {
-            wp_send_json(['ok' => false, 'message' => __('Only someone who may install plugins on this site can install Pro.', $td)], 403);
+            wp_send_json(['ok' => false, 'message' => __('Only someone who may install plugins on this site can install Pro.', 'trinity-forms')], 403);
         }
         $key = isset($_POST['license_key']) ? sanitize_text_field((string) wp_unslash($_POST['license_key'])) : '';
         // No key typed: the Pro key is already active here and an earlier install
@@ -2301,20 +2309,20 @@ class LicensorPro_Client {
         }
         if (self::verdict_is_free($resp)) {
             wp_send_json(['ok' => true, 'reload' => true, 'free' => true,
-                'message' => __('That is a free license key, so it keeps this free version updated. Pro needs the key from your purchase email.', $td)]);
+                'message' => __('That is a free license key, so it keeps this free version updated. Pro needs the key from your purchase email.', 'trinity-forms')]);
         }
 
         $fallback = ' ' . sprintf(
             /* translators: %s: URL of the customer account */
-            __('Your key is active. Download the Pro zip from your account (%s) and upload it over this plugin instead.', $td),
+            __('Your key is active. Download the Pro zip from your account (%s) and upload it over this plugin instead.', 'trinity-forms'),
             $this->account_url()
         );
         if (defined('DISALLOW_FILE_MODS') && DISALLOW_FILE_MODS) {
-            wp_send_json(['ok' => false, 'message' => __('This site does not allow installing plugins from the dashboard.', $td) . $fallback]);
+            wp_send_json(['ok' => false, 'message' => __('This site does not allow installing plugins from the dashboard.', 'trinity-forms') . $fallback]);
         }
         $pkg = $this->pro_package();
         if (!$pkg) {
-            wp_send_json(['ok' => false, 'message' => __('The Pro download could not be fetched for this key.', $td) . $fallback]);
+            wp_send_json(['ok' => false, 'message' => __('The Pro download could not be fetched for this key.', 'trinity-forms') . $fallback]);
         }
 
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -2322,7 +2330,7 @@ class LicensorPro_Client {
         if (!WP_Filesystem()) {
             // The host wants FTP details for every install; that dialog cannot run
             // inside this request.
-            wp_send_json(['ok' => false, 'message' => __('This site asks for FTP details to install plugins.', $td) . $fallback]);
+            wp_send_json(['ok' => false, 'message' => __('This site asks for FTP details to install plugins.', 'trinity-forms') . $fallback]);
         }
 
         // Hand core's updater the Pro package for this plugin, for this request
@@ -2357,12 +2365,12 @@ class LicensorPro_Client {
         if (is_wp_error($skin->result) || $skin->get_errors()->has_errors() || !is_array($result) || empty($result[$basename]) || true === $result[$basename]) {
             $why = is_wp_error($skin->result) ? $skin->result->get_error_message()
                 : ($skin->get_errors()->has_errors() ? implode(' ', (array) $skin->get_error_messages()) : '');
-            wp_send_json(['ok' => false, 'message' => __('Installing Pro did not finish.', $td) . ($why !== '' ? ' ' . $why : '') . $fallback]);
+            wp_send_json(['ok' => false, 'message' => __('Installing Pro did not finish.', 'trinity-forms') . ($why !== '' ? ' ' . $why : '') . $fallback]);
         }
         wp_send_json(['ok' => true, 'reload' => true,
             'message' => sprintf(
                 /* translators: %s: plugin name */
-                __('%s Pro is installed and your license is active. Reloading…', $td),
+                __('%s Pro is installed and your license is active. Reloading…', 'trinity-forms'),
                 $this->plugin_name
             )]);
     }
@@ -2381,7 +2389,7 @@ class LicensorPro_Client {
             }
         }
         if (!empty($resp['ok']) && empty($resp['message'])) {
-            $resp['message'] = __('License activated.', $this->text_domain);
+            $resp['message'] = __('License activated.', 'trinity-forms');
         }
         wp_send_json($this->with_message($resp));
     }
@@ -2393,7 +2401,7 @@ class LicensorPro_Client {
             set_transient('licensorpro_' . $this->slug . '_deactivated_' . get_current_user_id(), 1, 5 * MINUTE_IN_SECONDS);
         }
         if (!empty($resp['ok']) && empty($resp['message'])) {
-            $resp['message'] = __('Site deactivated.', $this->text_domain);
+            $resp['message'] = __('Site deactivated.', 'trinity-forms');
         }
         wp_send_json($this->with_message($resp));
     }
@@ -2415,7 +2423,7 @@ class LicensorPro_Client {
         $resp = $this->check_license();
         $this->refresh_remote(true);
         if (!empty($resp['ok']) && empty($resp['message'])) {
-            $resp['message'] = __('License is valid. Update info refreshed.', $this->text_domain);
+            $resp['message'] = __('License is valid. Update info refreshed.', 'trinity-forms');
         }
         // Only what the card needs; the verdict and its signature stay server-side.
         $out = $this->with_message([
@@ -2445,64 +2453,63 @@ class LicensorPro_Client {
      * @return string
      */
     public function message_for($code) {
-        $td   = $this->text_domain;
         $code = (string) $code;
         switch ($code) {
             case 'site_limit_reached':
-                return __('Every seat on this license is in use. Deactivate one of your other sites from your account, then try again.', $td);
+                return __('Every seat on this license is in use. Deactivate one of your other sites from your account, then try again.', 'trinity-forms');
             case 'expired':
             case 'license_expired':
-                return __('This license has expired. Renewing it from your account reactivates this site immediately. Your settings and data are untouched.', $td);
+                return __('This license has expired. Renewing it from your account reactivates this site immediately. Your settings and data are untouched.', 'trinity-forms');
             case 'license_suspended':
-                return __('The last renewal payment for this license did not go through, so it is paused. Update your payment details in your account and it switches back on. Your settings and data are untouched.', $td);
+                return __('The last renewal payment for this license did not go through, so it is paused. Update your payment details in your account and it switches back on. Your settings and data are untouched.', 'trinity-forms');
             case 'license_cancelled':
             case 'license_refunded':
-                return __('This license was cancelled or refunded, so it no longer switches on Pro. If that is a mistake, reply to your purchase email.', $td);
+                return __('This license was cancelled or refunded, so it no longer switches on Pro. If that is a mistake, reply to your purchase email.', 'trinity-forms');
             case 'invalid_license':
             case 'license_not_found':
-                return __('That key was not recognised. Check for a missing character, or copy it again from your purchase email.', $td);
+                return __('That key was not recognised. Check for a missing character, or copy it again from your purchase email.', 'trinity-forms');
             case 'product_mismatch':
-                return __('This key is for a different plugin. Each plugin has its own key: use the one from the purchase email for this plugin.', $td);
+                return __('This key is for a different plugin. Each plugin has its own key: use the one from the purchase email for this plugin.', 'trinity-forms');
             case 'blocklisted':
             case 'license_revoked':
-                return __('This key has been revoked. If you believe that is a mistake, reply to your purchase email and we will sort it out.', $td);
+                return __('This key has been revoked. If you believe that is a mistake, reply to your purchase email and we will sort it out.', 'trinity-forms');
             case 'site_not_activated':
-                return __('This site is not activated on this license any more. Enter the key again to activate it.', $td);
+                return __('This site is not activated on this license any more. Enter the key again to activate it.', 'trinity-forms');
             case 'free_key_on_pro':
-                return __('That is a free license key. It keeps the free version updated but does not switch on Pro. Enter the Pro key from your purchase email.', $td);
+                return __('That is a free license key. It keeps the free version updated but does not switch on Pro. Enter the Pro key from your purchase email.', 'trinity-forms');
             case 'no_free_tier':
             case 'not_available':
-                return __('This plugin has no free license. Use the key from your purchase email.', $td);
+                return __('This plugin has no free license. Use the key from your purchase email.', 'trinity-forms');
             case 'product_not_found':
-                return __('The licensing server does not know this plugin. Update the plugin, or reply to your purchase email.', $td);
+                return __('The licensing server does not know this plugin. Update the plugin, or reply to your purchase email.', 'trinity-forms');
             case 'unauthorized':
-                return __('This site\'s license session ran out. Check the license again to renew it.', $td);
+                return __('This site\'s license session ran out. Check the license again to renew it.', 'trinity-forms');
             case 'invalid_token':
             case 'token_expired':
-                return __('The download link has expired. Check for updates again to get a fresh one.', $td);
+                return __('The download link has expired. Check for updates again to get a fresh one.', 'trinity-forms');
             case 'file_not_found':
-                return __('The download is not on the server right now. Try again later, or download the zip from your account.', $td);
+                return __('The download is not on the server right now. Try again later, or download the zip from your account.', 'trinity-forms');
             case 'invalid_email':
-                return __('Enter a valid email address.', $td);
+                return __('Enter a valid email address.', 'trinity-forms');
             case 'missing_params':
             case 'missing_product':
-                return __('The request to the licensing server was missing details. Reload this page and try again.', $td);
+                return __('The request to the licensing server was missing details. Reload this page and try again.', 'trinity-forms');
             case 'no_key':
-                return __('Enter your license key first.', $td);
+                return __('Enter your license key first.', 'trinity-forms');
             case 'signature_invalid':
-                return __('The answer from the licensing server could not be verified, so it was not trusted. Try again in a few minutes. If it keeps happening, reply to your purchase email.', $td);
+                return __('The answer from the licensing server could not be verified, so it was not trusted. Try again in a few minutes. If it keeps happening, reply to your purchase email.', 'trinity-forms');
             case 'http_error':
             case 'bad_response':
-                return __('Could not reach the licensing server. Your site may be blocking outbound requests. This is usually temporary, so try again in a minute.', $td);
+                return __('Could not reach the licensing server. Your site may be blocking outbound requests. This is usually temporary, so try again in a minute.', 'trinity-forms');
             case 'too_many_requests':
             case 'rate_limit_exceeded':
-                return __('Too many attempts in a short window. Wait a minute and try again.', $td);
+                return __('Too many attempts in a short window. Wait a minute and try again.', 'trinity-forms');
             case 'server_error':
-                return __('The licensing server had a problem on its side. Your key was not rejected. Try again in a few minutes, and if it keeps happening, reply to your purchase email.', $td);
+                return __('The licensing server had a problem on its side. Your key was not rejected. Try again in a few minutes, and if it keeps happening, reply to your purchase email.', 'trinity-forms');
         }
         return sprintf(
             /* translators: %s: short error code from the licensing server */
-            __('The licensing server could not confirm this license (%s). Try again in a few minutes. If it keeps happening, reply to your purchase email and quote that code.', $td),
+            __('The licensing server could not confirm this license (%s). Try again in a few minutes. If it keeps happening, reply to your purchase email and quote that code.', 'trinity-forms'),
             $code !== '' ? substr((string) preg_replace('/[^a-z0-9_]/', '', strtolower($code)), 0, 40) : '?'
         );
     }
@@ -2528,7 +2535,7 @@ class LicensorPro_Client {
 
     private function verify_ajax() {
         if (!current_user_can('manage_options')) {
-            wp_send_json(['ok' => false, 'message' => __('Permission denied.', $this->text_domain)], 403);
+            wp_send_json(['ok' => false, 'message' => __('Permission denied.', 'trinity-forms')], 403);
         }
         check_ajax_referer('licensorpro_' . $this->slug, '_wpnonce');
     }

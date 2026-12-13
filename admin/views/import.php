@@ -83,13 +83,14 @@ $tf_names     = implode( ", ", array_map( static fn( $i ) => $i->label(), $tf_im
 
     <?php if ( ! $tf_found ) : ?>
         <?php
-        echo \TrinityForms\Admin_UI::empty_state( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+        $tf_empty = \TrinityForms\Admin_UI::empty_state(
             __( "No forms to import were found on this site", "trinity-forms" ),
             /* translators: %s: list of form plugins. */
             sprintf( __( "The importer reads the forms that %s left on this site, even when the plugin is deactivated. To move forms from another site, install Trinity Forms there, import, then use Import / Export to copy the forms here.", "trinity-forms" ), $tf_names ),
             '<a class="button" href="' . esc_url( admin_url( \TrinityForms\Admin::PARENT . "&page=" . \TrinityForms\Forms_List::TRANSFER_PAGE ) ) . '">' . esc_html__( "Go to Import / Export", "trinity-forms" ) . "</a>",
             "search"
         );
+        echo $tf_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside empty_state().
         \TrinityForms\Admin_UI::close();
         ?>
         <?php return; ?>

@@ -2,9 +2,9 @@
 Contributors: suresh1986
 Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.30.1
+Stable tag: 2.30.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,13 +141,22 @@ Buy any two at ~20% off or all three at ~25% off. See [the bundle pricing](https
 
 == External services ==
 
-The zip from jnkplugins.com checks our license server for updates: once or twice
-a day it sends your site address, its license key and the installed version to
-our license server on jnkplugins.com so WordPress can offer the update, and the
-update itself downloads from there. No form data is sent. Terms:
+The zip from jnkplugins.com checks our licence and update server on
+jnkplugins.com (run by JnK Plugins): once or twice a day it sends your site
+address, its licence key, the plugin name and the installed version so WordPress
+can offer the update, and the update itself downloads from there. Activating a
+licence key also sends your WordPress and PHP versions. If you deactivate
+the plugin and choose to send the short feedback form, your answer, site address
+and licence key are sent too. No form data is sent. Terms:
 https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
 
-Apart from that, Trinity Forms does not contact any external service by default.
+Apart from that, Trinity Forms contacts an outside service only in these cases.
+
+If the Akismet plugin (or a WordPress.com API key) is set up on your site,
+Trinity Forms asks Akismet (rest.akismet.com, by Automattic) whether each
+submission is spam: the visitor's name, email, message text, IP address, browser
+user agent and referring page are sent on submission. Terms:
+https://akismet.com/tos/ · Privacy: https://automattic.com/privacy/
 
 If — and only if — you enable a CAPTCHA challenge for a form and enter your own
 keys for the chosen provider under Trinity Forms Settings, the plugin contacts that
@@ -183,6 +192,12 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.30.3 =
+* Fixed: the optional feedback box shown when you deactivate now says that your license key, if you entered one, is sent with your answer. The readme already said so.
+
+= 2.30.2 =
+* Fixed: Plugin Check 2.x compatibility; tested with WordPress 7.2.
 
 = 2.30.1 =
 * Fixed: the switches under Trinity Forms > AI assistants (Read forms and entries, Build and edit forms, Delete) were only obeyed by assistants that connect through the MCP Adapter or the REST API. A plugin that runs AI tools inside WordPress itself, such as Novamira, could still use every Trinity Forms ability with all three switched off. Now a switch that is off stops the ability for every caller. An assistant still can never do more than the WordPress user it signs in as.

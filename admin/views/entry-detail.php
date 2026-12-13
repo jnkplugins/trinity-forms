@@ -19,12 +19,13 @@ $entry    = Entries::get( $entry_id );
 
 if ( ! $entry ) {
     Admin_UI::open( __( "Entry not found", "trinity-forms" ) );
-    echo Admin_UI::empty_state( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+    $tf_empty = Admin_UI::empty_state(
         __( "This entry is gone", "trinity-forms" ),
         __( "It may have been deleted. The rest of your entries are still in the list.", "trinity-forms" ),
         '<a class="button" href="' . esc_url( admin_url( "edit.php?post_type=trinity_forms_form&page=" . Admin::ENTRIES ) ) . '">' . esc_html__( "Back to entries", "trinity-forms" ) . "</a>",
         "search"
     );
+    echo $tf_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside empty_state().
     Admin_UI::close();
     return;
 }

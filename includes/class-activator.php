@@ -226,7 +226,6 @@ class Activator {
                 "no_found_rows"          => true,
                 "update_post_meta_cache" => false,
                 "update_post_term_cache" => false,
-                "suppress_filters"       => true,
             ] );
 
             foreach ( $ids as $id ) {

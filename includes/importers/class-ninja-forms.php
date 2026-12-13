@@ -112,7 +112,7 @@ class Ninja_Forms extends Base_Importer {
             return [];
         }
         $out = [];
-        foreach ( (array) $wpdb->get_results( "SELECT id, title FROM " . self::table( "nf3_forms" ) . " ORDER BY id ASC", ARRAY_A ) as $row ) {
+        foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM %i ORDER BY id ASC", self::table( "nf3_forms" ) ), ARRAY_A ) as $row ) {
             $out[ (int) $row["id"] ] = [ "title" => (string) $row["title"], "entries" => $this->count_entries( (int) $row["id"] ) ];
         }
         return $out;
@@ -175,7 +175,7 @@ class Ninja_Forms extends Base_Importer {
         if ( ! self::table_readable( self::table( "nf3_forms" ) ) ) {
             return null;
         }
-        $title = $wpdb->get_var( $wpdb->prepare( "SELECT title FROM " . self::table( "nf3_forms" ) . " WHERE id = %d", $id ) );
+        $title = $wpdb->get_var( $wpdb->prepare( "SELECT title FROM %i WHERE id = %d", self::table( "nf3_forms" ), $id ) );
         if ( null === $title ) {
             return null;
         }
@@ -183,14 +183,14 @@ class Ninja_Forms extends Base_Importer {
         $settings["title"] = (string) ( $settings["title"] ?? $title );
 
         // The row holds the key, type and label; everything else is meta.
-        $rows   = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, `key`, type, label FROM " . self::table( "nf3_fields" ) . " WHERE parent_id = %d ORDER BY id", $id ), ARRAY_A );
+        $rows   = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, `key`, type, label FROM %i WHERE parent_id = %d ORDER BY id", self::table( "nf3_fields" ), $id ), ARRAY_A );
         $metas  = self::meta_of( "nf3_field_meta", array_map( "intval", array_column( $rows, "id" ) ) );
         $fields = [];
         foreach ( $rows as $r ) {
             $fid      = (int) $r["id"];
             $fields[] = array_merge( array_filter( [ "key" => $r["key"], "type" => $r["type"], "label" => $r["label"] ], static fn( $v ) => null !== $v ), $metas[ $fid ] ?? [], [ "id" => $fid ] );
         }
-        $arows   = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, type, label FROM " . self::table( "nf3_actions" ) . " WHERE parent_id = %d ORDER BY id", $id ), ARRAY_A );
+        $arows   = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, type, label FROM %i WHERE parent_id = %d ORDER BY id", self::table( "nf3_actions" ), $id ), ARRAY_A );
         $ametas  = self::meta_of( "nf3_action_meta", array_map( "intval", array_column( $arows, "id" ) ) );
         $actions = [];
         foreach ( $arows as $r ) {
@@ -208,8 +208,10 @@ class Ninja_Forms extends Base_Importer {
         if ( ! $parents ) {
             return [];
         }
-        $in   = implode( ",", array_map( "intval", $parents ) );
-        $rows = $wpdb->get_results( "SELECT parent_id, `key`, value FROM " . self::table( $table ) . " WHERE parent_id IN ({$in}) ORDER BY id ASC", ARRAY_A );
+        $parents = array_values( array_map( "intval", $parents ) );
+        $holds   = implode( ",", array_fill( 0, count( $parents ), "%d" ) );
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %d placeholders.
+        $rows = $wpdb->get_results( $wpdb->prepare( "SELECT parent_id, `key`, value FROM %i WHERE parent_id IN ({$holds}) ORDER BY id ASC", self::table( $table ), ...$parents ), ARRAY_A );
         $out  = [];
         foreach ( (array) $rows as $r ) {
             $out[ (int) $r["parent_id"] ][ (string) $r["key"] ] = self::unserialize_safe( $r["value"] );

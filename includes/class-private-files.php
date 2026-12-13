@@ -52,7 +52,7 @@ class Private_Files {
         } else {
             $parent    = dirname( untrailingslashit( ABSPATH ) );
             $candidate = $parent . "/" . self::DIR . "-private-" . substr( md5( (string) home_url() ), 0, 12 );
-            if ( ( is_dir( $candidate ) && is_writable( $candidate ) ) || ( is_writable( $parent ) && wp_mkdir_p( $candidate ) ) ) {
+            if ( ( is_dir( $candidate ) && wp_is_writable( $candidate ) ) || ( wp_is_writable( $parent ) && wp_mkdir_p( $candidate ) ) ) {
                 $root = $candidate;
             }
         }

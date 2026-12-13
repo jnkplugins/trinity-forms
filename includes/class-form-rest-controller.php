@@ -84,7 +84,6 @@ class Form_REST_Controller extends \WP_REST_Posts_Controller {
             "orderby"          => "title",
             "order"            => "ASC",
             "fields"           => "ids",
-            "suppress_filters" => true,
         ] );
         $response = rest_ensure_response( array_map( [ $this, "picker_item" ], array_map( "intval", $ids ) ) );
         $response->header( "X-WP-Total", (string) count( $ids ) );
