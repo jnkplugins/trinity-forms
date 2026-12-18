@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.30.4
+Stable tag: 2.30.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,9 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.30.5 =
+* Fixed: update and licence checks now send your licence key inside the request instead of in the web address, so it no longer lands in server logs on the way.
 
 = 2.30.4 =
 * Security: when a form with a file upload field refused a submission (a file too big or of the wrong type, or another field left empty), the uploaded files stayed on the server, with no entry and nothing in the admin showing them. Repeated on purpose, that could fill the disk. Files that don't end up in an entry are now deleted straight away. The same goes for extra files sent to a field that takes one file, and for a file sent to a field hidden by conditional logic. The files were in the private upload folder, so visitors could not open them.

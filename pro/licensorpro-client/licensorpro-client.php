@@ -68,7 +68,7 @@ class LicensorPro_Client {
      * change and re-propagate to every plugin's pro/licensorpro-client/.
      * Audit sync with: LicensorPro_Client::SDK_VERSION.
      */
-    const SDK_VERSION = '1.8.12';
+    const SDK_VERSION = '1.8.13';
 
     /** @var array */
     private $opts;
@@ -1462,7 +1462,7 @@ class LicensorPro_Client {
         if ($token === '') {
             return null;
         }
-        $resp = $this->get('/api/v1/license/siblings', [
+        $resp = $this->post('/api/v1/license/siblings', [
             'license_key' => $key,
             'site_url'    => home_url('/'),
             'token'       => $token,
@@ -1478,6 +1478,8 @@ class LicensorPro_Client {
 
     // ---- HTTP --------------------------------------------------------------
 
+    // Every call is a POST (1.8.13): the license key goes in the body, because
+    // servers and proxies write the URL, query string included, to their logs.
     private function post($path, array $body) {
         if ($this->api_url === '') {
             return ['ok' => false, 'message' => __('API URL not configured.', 'trinity-forms')];
@@ -1490,19 +1492,6 @@ class LicensorPro_Client {
                 'Accept'       => 'application/json',
             ],
             'body'      => wp_json_encode($body),
-        ]);
-        return $this->parse_response($resp);
-    }
-
-    private function get($path, array $args) {
-        if ($this->api_url === '') {
-            return ['ok' => false, 'message' => __('API URL not configured.', 'trinity-forms')];
-        }
-        $url = $this->api_url . $path . '?' . http_build_query($args);
-        $resp = wp_remote_get($url, [
-            'timeout'   => 15,
-            'sslverify' => true,
-            'headers'   => ['Accept' => 'application/json'],
         ]);
         return $this->parse_response($resp);
     }
@@ -1637,7 +1626,7 @@ class LicensorPro_Client {
         if ($this->pro_build_declared) {
             $args['build'] = 'pro';
         }
-        $resp = $this->get('/api/v1/update/check', $args);
+        $resp = $this->post('/api/v1/update/check', $args);
         if (!empty($resp['ok'])) {
             set_transient($this->tr_update, $resp, 12 * HOUR_IN_SECONDS);
             update_option($this->opt_remote, $resp);
@@ -1781,7 +1770,7 @@ class LicensorPro_Client {
             return $result;
         }
         $key  = (string) get_option($this->opt_key, '');
-        $resp = $this->get('/api/v1/update/info', [
+        $resp = $this->post('/api/v1/update/info', [
             'product_slug' => $this->slug,
             'license_key'  => $key,
             'site_url'     => home_url('/'),
@@ -2268,7 +2257,7 @@ class LicensorPro_Client {
         if ($key === '') {
             return null;
         }
-        $resp = $this->get('/api/v1/update/check', [
+        $resp = $this->post('/api/v1/update/check', [
             'license_key'     => $key,
             'site_url'        => home_url('/'),
             'product_slug'    => $this->slug,
