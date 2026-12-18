@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.30.3
+Stable tag: 2.30.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ paying hundreds a year just to run a contact form.
 Trinity Forms ships the whole builder for free — a drag-and-drop form builder with
 conditional logic, native entry storage, CSV export, email notifications, and
 spam protection, with no submission caps and no tracking. Payments and
-integrations are Pro, from $29/year, only when you actually need them.
+integrations are Pro, only when you actually need them.
 
 It's built for the WordPress shops that ship things: agencies, freelancers,
 membership sites, donation pages, course creators, and local businesses that want
@@ -47,7 +47,7 @@ a real form tool without the renewal shock.
 
 = Get Pro =
 
-Pro is available at https://jnkplugins.com/trinity-forms/pricing.php (from $29/year, flat, and the renewal price is the year-one price). Pro adds:
+Pro is available at https://jnkplugins.com/trinity-forms/pricing.php (a flat yearly price, or a one-time lifetime licence). Pro adds:
 
 * Payments — Stripe, PayPal, and Mollie. Hosted Checkout keeps your site PCI out-of-scope. If a licence ends, forms keep taking payments and everything visitors use keeps working; 30 days after expiry only adding new Pro features in the dashboard locks.
 * CRM & marketing integrations — automatically send submissions to popular email-marketing, CRM, chat, spreadsheet, and automation tools, plus a generic HMAC-signed webhook.
@@ -58,7 +58,7 @@ Pro is available at https://jnkplugins.com/trinity-forms/pricing.php (from $29/y
 * Save & resume for partial submissions, and PDF export of submissions.
 * Entry → post/CPT creation and a front-end submissions table.
 
-Or bundle any two JnK plugins for ~20% off, or all three for ~25% off: https://license.jnkplugins.com/bundles
+All Access gets you all three JnK plugins for less than buying them one by one: https://license.jnkplugins.com/bundles
 
 = Why Trinity Forms instead of the big form plugins? =
 
@@ -66,8 +66,8 @@ Trinity Forms puts the features other plugins sell as "Pro" in the free tier, an
 
 * Conditional logic, native entry storage, and CSV export — free.
 * No submission caps, ever — free.
-* Payments (Stripe, PayPal, Mollie): Pro, from $29/year flat, not bundled into a $200–$400/year plan.
-* Renewal price is the same as year one. No "introductory pricing" trap.
+* Payments (Stripe, PayPal, Mollie): Pro on every paid plan, at a flat yearly price, not bundled into a $200–$400/year plan.
+* You renew at the plan price you signed up at. No "introductory pricing" trap.
 
 See the full feature comparison at https://jnkplugins.com/trinity-forms/features.php
 
@@ -129,7 +129,7 @@ Yes — Trinity Forms is one of three JnK Plugins:
 * [Trinity Forms](https://jnkplugins.com/trinity-forms/?utm_source=wporg&utm_medium=readme&utm_campaign=listing) — flat-priced form builder with Stripe.
 * [EntryVault](https://jnkplugins.com/entryvault/?utm_source=wporg&utm_medium=readme&utm_campaign=listing) — Kanban CRM for form submissions.
 
-Buy any two at ~20% off or all three at ~25% off. See [the bundle pricing](https://license.jnkplugins.com/bundles?utm_source=wporg&utm_medium=readme&utm_campaign=listing).
+All Access gets you all three for less than buying them one by one. See [the bundle pricing](https://license.jnkplugins.com/bundles?utm_source=wporg&utm_medium=readme&utm_campaign=listing).
 
 == Screenshots ==
 
@@ -192,6 +192,10 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.30.4 =
+* Security: when a form with a file upload field refused a submission (a file too big or of the wrong type, or another field left empty), the uploaded files stayed on the server, with no entry and nothing in the admin showing them. Repeated on purpose, that could fill the disk. Files that don't end up in an entry are now deleted straight away. The same goes for extra files sent to a field that takes one file, and for a file sent to a field hidden by conditional logic. The files were in the private upload folder, so visitors could not open them.
+* Fixed: deleting an entry also removes the empty folder its upload was in.
 
 = 2.30.3 =
 * Fixed: the optional feedback box shown when you deactivate now says that your license key, if you entered one, is sent with your answer. The readme already said so.

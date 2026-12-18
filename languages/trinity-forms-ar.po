@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.17.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-12T14:34:22+00:00\n"
+"POT-Creation-Date: 2026-12-16T16:31:58+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Arabic\n"
@@ -1779,7 +1779,7 @@ msgstr "ليست لديك صلاحية تصدير هذا النموذج."
 #: includes/class-abilities.php:224 includes/class-abilities.php:371
 #: includes/class-rest-api.php:151 includes/class-rest-resources.php:228
 #: includes/class-rest-resources.php:236
-#: includes/class-submission-pipeline.php:55
+#: includes/class-submission-pipeline.php:84
 msgid "Form not found."
 msgstr "لم يتم العثور على النموذج."
 
@@ -4855,11 +4855,11 @@ msgstr "إرسالات Trinity Forms"
 msgid "Form submissions"
 msgstr "إرسالات النماذج"
 
-#: includes/class-private-files.php:189
+#: includes/class-private-files.php:205
 msgid "You do not have permission to download this file."
 msgstr "ليست لديك صلاحية تنزيل هذا الملف."
 
-#: includes/class-private-files.php:197
+#: includes/class-private-files.php:213
 msgid "File not found."
 msgstr "لم يتم العثور على الملف."
 
@@ -4991,7 +4991,7 @@ msgstr "زر الرجوع في متصفحك يعيد ما كتبته."
 msgid "The file is too big to send. Files can be up to %s."
 msgstr "الملف أكبر من أن يُرسل. يمكن أن يصل حجم الملفات إلى %s."
 
-#: includes/class-rest-api.php:341 includes/class-submission-pipeline.php:98
+#: includes/class-rest-api.php:341 includes/class-submission-pipeline.php:127
 msgid "Upload failed."
 msgstr "فشل الرفع."
 
@@ -5214,45 +5214,45 @@ msgstr "Trinity Forms: امتداد PHP OpenSSL مطلوب لتشفير بيان
 msgid "The submissions table is available in Trinity Forms Pro."
 msgstr "جدول الإرسالات متاح في Trinity Forms Pro."
 
-#: includes/class-submission-pipeline.php:69
+#: includes/class-submission-pipeline.php:98
 msgid "Please complete the bot check (CAPTCHA) and submit again. If you can't see it, reload the page or allow its script."
 msgstr "الرجاء إكمال فحص الروبوتات (CAPTCHA) والإرسال مرة أخرى. إن لم تره، فأعد تحميل الصفحة أو اسمح بتشغيل السكربت الخاص به."
 
-#: includes/class-submission-pipeline.php:76
+#: includes/class-submission-pipeline.php:105
 msgid "This page was open for a while, so the form needs one more press. Check your answers and send it again."
 msgstr "كانت هذه الصفحة مفتوحة لفترة، لذا يحتاج النموذج إلى ضغطة أخرى. راجع إجاباتك وأرسله مرة أخرى."
 
-#: includes/class-submission-pipeline.php:82
 #: includes/class-submission-pipeline.php:111
+#: includes/class-submission-pipeline.php:140
 msgid "This form needs one more press. Check your answers and send it again."
 msgstr "يحتاج هذا النموذج إلى ضغطة أخرى. راجع إجاباتك وأرسله مرة أخرى."
 
-#: includes/class-submission-pipeline.php:104
+#: includes/class-submission-pipeline.php:133
 msgid "Validation failed."
 msgstr "فشل التحقق."
 
 #. translators: %s: why the entry was judged spam.
-#: includes/class-submission-pipeline.php:130
+#: includes/class-submission-pipeline.php:159
 #, php-format
 msgid "Marked as spam: %s"
 msgstr "عُلّم كمزعج: %s"
 
-#: includes/class-submission-pipeline.php:131
+#: includes/class-submission-pipeline.php:160
 msgid "Marked as spam by the spam filter"
 msgstr "علّمه مرشّح الرسائل المزعجة كمزعج"
 
-#: includes/class-submission-pipeline.php:228
+#: includes/class-submission-pipeline.php:257
 msgid "This value has already been used."
 msgstr "هذه القيمة مستخدمة من قبل."
 
 #. translators: %s: form title.
-#: includes/class-submission-pipeline.php:437
+#: includes/class-submission-pipeline.php:468
 #, php-format
 msgid "[Trinity Forms] Payments are failing on \"%s\""
 msgstr "[Trinity Forms] المدفوعات تفشل في \"%s\""
 
 #. translators: 1: form title, 2: provider error, 3: entry admin URL.
-#: includes/class-submission-pipeline.php:440
+#: includes/class-submission-pipeline.php:471
 #, php-format
 msgid ""
 "A visitor could not start a payment on \"%1$s\". Nothing was charged.\n"
@@ -5267,34 +5267,34 @@ msgstr ""
 "\n"
 "تحقق من مفاتيح الدفع في Trinity Forms > الإعدادات. الإدخال: %3$s"
 
-#: includes/class-submission-pipeline.php:453
+#: includes/class-submission-pipeline.php:484
 msgid "Payment skipped: this site has never had a Pro licence."
 msgstr "تم تخطي الدفع: لم يكن لهذا الموقع ترخيص Pro من قبل."
 
 #. translators: %s: payment provider key, e.g. stripe.
-#: includes/class-submission-pipeline.php:465
+#: includes/class-submission-pipeline.php:496
 #, php-format
 msgid "Payment is on, but the provider \"%s\" is not available."
 msgstr "الدفع مُفعّل، لكن مزوّد الدفع \"%s\" غير متاح."
 
 #. translators: %s: why the payment could not start.
-#: includes/class-submission-pipeline.php:489
+#: includes/class-submission-pipeline.php:520
 #, php-format
 msgid "Payment could not be started, so the visitor was not charged and this entry stays pending. Reason: %s"
 msgstr "تعذّر بدء الدفع، لذا لم يُخصم أي مبلغ من الزائر ويبقى هذا الإدخال معلّقًا. السبب: %s"
 
-#: includes/class-submission-pipeline.php:494
+#: includes/class-submission-pipeline.php:525
 msgid "Payment could not be started, so nothing was charged. Please try again later, or contact the site owner if it keeps happening."
 msgstr "تعذّر بدء عملية الدفع، لذا لم يُخصم أي مبلغ. الرجاء المحاولة لاحقًا، أو التواصل مع مالك الموقع إن استمر ذلك."
 
 #. translators: %s: uploaded file name.
-#: includes/class-submission-pipeline.php:565
+#: includes/class-submission-pipeline.php:600
 #, php-format
 msgid "Upload error for %s."
 msgstr "خطأ في رفع %s."
 
 #. translators: %s: uploaded file name.
-#: includes/class-submission-pipeline.php:571
+#: includes/class-submission-pipeline.php:606
 #, php-format
 msgid "%s is empty."
 msgstr "%s فارغ."

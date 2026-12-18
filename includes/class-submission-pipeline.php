@@ -46,7 +46,36 @@ class Submission_Pipeline {
         return is_scalar( $v ) ? (string) $v : "";
     }
 
+    /**
+     * Files this request moved into the private folder that no entry has taken over
+     * yet, path => path.
+     *
+     * @var array<string,string>
+     */
+    private static array $unclaimed = [];
+
+    /**
+     * Handle one submission. Whatever way it ends (refused, failed half way, a
+     * hidden field's file), an upload that did not end up in an entry is deleted:
+     * nothing in the admin would show it and no cleanup would ever find it.
+     */
     public function handle( int $form_id, array $payload ): array {
+        try {
+            return $this->process( $form_id, $payload );
+        } finally {
+            self::discard_unclaimed();
+        }
+    }
+
+    /** Public only as a shutdown hook: a request that dies half way skips the finally above. */
+    public static function discard_unclaimed(): void {
+        foreach ( self::$unclaimed as $path ) {
+            Private_Files::delete( $path );
+        }
+        self::$unclaimed = [];
+    }
+
+    private function process( int $form_id, array $payload ): array {
         self::$current_payload = $payload;
         do_action( "trinity_forms_before_submit", $form_id, $payload );
 
@@ -359,6 +388,9 @@ class Submission_Pipeline {
                 if ( ! is_array( $file ) || empty( $file["filename"] ) ) {
                     continue;
                 }
+                if ( $entry_id > 0 ) {
+                    unset( self::$unclaimed[ (string) ( $file["path"] ?? "" ) ] );
+                }
                 $wpdb->insert(
                     $wpdb->prefix . "trinity_forms_files",
                     [
@@ -389,9 +421,8 @@ class Submission_Pipeline {
             // uploads directory for entries stored before 2.4.1.
             // Resolved first: a row whose path climbs out with "../" (or is a
             // symlink to somewhere else) is left alone, only its row goes.
-            $real = "" !== $path ? Private_Files::real_managed_path( $path ) : "";
-            if ( "" !== $real ) {
-                wp_delete_file( $real );
+            if ( "" !== $path ) {
+                Private_Files::delete( $path );
             }
         }
         $wpdb->delete( $wpdb->prefix . "trinity_forms_files", [ "entry_id" => $entry_id ], [ "%d" ] );
@@ -535,6 +566,10 @@ class Submission_Pipeline {
 
             $stored = [];
             $iter   = $multi ? $names : [ $names ];
+            // A field that takes one file takes the first; the rest are never moved.
+            if ( empty( $field->config["multiple"] ) ) {
+                $iter = array_slice( array_filter( $iter ), 0, 1, true );
+            }
             foreach ( $iter as $idx => $original_name ) {
                 if ( ! $original_name ) { continue; }
                 // The client-supplied filename and MIME type are untrusted: sanitize
@@ -577,6 +612,10 @@ class Submission_Pipeline {
                     $errors[ $field->id ][] = (string) $result["error"];
                     continue;
                 }
+                if ( ! has_action( "shutdown", [ self::class, "discard_unclaimed" ] ) ) {
+                    add_action( "shutdown", [ self::class, "discard_unclaimed" ] );
+                }
+                self::$unclaimed[ $result["file"] ] = $result["file"];
                 $stored[] = Fields\Field_File::issue( [
                     "filename" => basename( $result["file"] ),
                     "url"      => Private_Files::url_for( (string) $result["file"] ),

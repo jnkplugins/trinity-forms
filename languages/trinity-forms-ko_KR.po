@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.8.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-12T14:34:22+00:00\n"
+"POT-Creation-Date: 2026-12-16T16:31:58+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:35+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Korean\n"
@@ -1774,7 +1774,7 @@ msgstr "이 양식을 내보낼 권한이 없습니다."
 #: includes/class-abilities.php:224 includes/class-abilities.php:371
 #: includes/class-rest-api.php:151 includes/class-rest-resources.php:228
 #: includes/class-rest-resources.php:236
-#: includes/class-submission-pipeline.php:55
+#: includes/class-submission-pipeline.php:84
 msgid "Form not found."
 msgstr "양식을 찾을 수 없습니다."
 
@@ -4810,11 +4810,11 @@ msgstr "Trinity Forms 항목"
 msgid "Form submissions"
 msgstr "양식 항목"
 
-#: includes/class-private-files.php:189
+#: includes/class-private-files.php:205
 msgid "You do not have permission to download this file."
 msgstr "이 파일을 다운로드할 권한이 없습니다."
 
-#: includes/class-private-files.php:197
+#: includes/class-private-files.php:213
 msgid "File not found."
 msgstr "파일을 찾을 수 없습니다."
 
@@ -4946,7 +4946,7 @@ msgstr "브라우저의 뒤로 버튼을 누르면 입력한 내용이 돌아옵
 msgid "The file is too big to send. Files can be up to %s."
 msgstr "파일이 너무 커서 보낼 수 없습니다. 파일은 최대 %s까지 가능합니다."
 
-#: includes/class-rest-api.php:341 includes/class-submission-pipeline.php:98
+#: includes/class-rest-api.php:341 includes/class-submission-pipeline.php:127
 msgid "Upload failed."
 msgstr "업로드에 실패했습니다."
 
@@ -5144,45 +5144,45 @@ msgstr "Trinity Forms: 저장된 자격 증명을 암호화하려면 PHP OpenSSL
 msgid "The submissions table is available in Trinity Forms Pro."
 msgstr "제출 항목 표는 Trinity Forms Pro에서 사용할 수 있습니다."
 
-#: includes/class-submission-pipeline.php:69
+#: includes/class-submission-pipeline.php:98
 msgid "Please complete the bot check (CAPTCHA) and submit again. If you can't see it, reload the page or allow its script."
 msgstr "봇 확인(CAPTCHA)을 완료한 후 다시 제출하세요. 보이지 않으면 페이지를 새로 고치거나 해당 스크립트를 허용하세요."
 
-#: includes/class-submission-pipeline.php:76
+#: includes/class-submission-pipeline.php:105
 msgid "This page was open for a while, so the form needs one more press. Check your answers and send it again."
 msgstr "이 페이지가 한동안 열려 있어서 한 번 더 눌러야 합니다. 답변을 확인하고 다시 보내 주세요."
 
-#: includes/class-submission-pipeline.php:82
 #: includes/class-submission-pipeline.php:111
+#: includes/class-submission-pipeline.php:140
 msgid "This form needs one more press. Check your answers and send it again."
 msgstr "이 양식은 한 번 더 눌러야 합니다. 답변을 확인하고 다시 보내 주세요."
 
-#: includes/class-submission-pipeline.php:104
+#: includes/class-submission-pipeline.php:133
 msgid "Validation failed."
 msgstr "유효성 검사에 실패했습니다."
 
 #. translators: %s: why the entry was judged spam.
-#: includes/class-submission-pipeline.php:130
+#: includes/class-submission-pipeline.php:159
 #, php-format
 msgid "Marked as spam: %s"
 msgstr "스팸으로 표시됨: %s"
 
-#: includes/class-submission-pipeline.php:131
+#: includes/class-submission-pipeline.php:160
 msgid "Marked as spam by the spam filter"
 msgstr "스팸 필터가 스팸으로 표시함"
 
-#: includes/class-submission-pipeline.php:228
+#: includes/class-submission-pipeline.php:257
 msgid "This value has already been used."
 msgstr "이미 사용된 값입니다."
 
 #. translators: %s: form title.
-#: includes/class-submission-pipeline.php:437
+#: includes/class-submission-pipeline.php:468
 #, php-format
 msgid "[Trinity Forms] Payments are failing on \"%s\""
 msgstr "[Trinity Forms] \"%s\" 양식에서 결제가 실패하고 있습니다"
 
 #. translators: 1: form title, 2: provider error, 3: entry admin URL.
-#: includes/class-submission-pipeline.php:440
+#: includes/class-submission-pipeline.php:471
 #, php-format
 msgid ""
 "A visitor could not start a payment on \"%1$s\". Nothing was charged.\n"
@@ -5197,34 +5197,34 @@ msgstr ""
 "\n"
 "Trinity Forms > 설정에서 결제 키를 확인하세요. 항목: %3$s"
 
-#: includes/class-submission-pipeline.php:453
+#: includes/class-submission-pipeline.php:484
 msgid "Payment skipped: this site has never had a Pro licence."
 msgstr "결제 건너뜀: 이 사이트에는 Pro 라이선스가 있었던 적이 없습니다."
 
 #. translators: %s: payment provider key, e.g. stripe.
-#: includes/class-submission-pipeline.php:465
+#: includes/class-submission-pipeline.php:496
 #, php-format
 msgid "Payment is on, but the provider \"%s\" is not available."
 msgstr "결제가 켜져 있지만 \"%s\" 결제 서비스를 사용할 수 없습니다."
 
 #. translators: %s: why the payment could not start.
-#: includes/class-submission-pipeline.php:489
+#: includes/class-submission-pipeline.php:520
 #, php-format
 msgid "Payment could not be started, so the visitor was not charged and this entry stays pending. Reason: %s"
 msgstr "결제를 시작할 수 없어서 방문자에게 청구되지 않았고 이 항목은 대기 상태로 남습니다. 이유: %s"
 
-#: includes/class-submission-pipeline.php:494
+#: includes/class-submission-pipeline.php:525
 msgid "Payment could not be started, so nothing was charged. Please try again later, or contact the site owner if it keeps happening."
 msgstr "결제를 시작할 수 없어 청구된 금액은 없습니다. 나중에 다시 시도하시고, 계속 문제가 생기면 사이트 운영자에게 문의하세요."
 
 #. translators: %s: uploaded file name.
-#: includes/class-submission-pipeline.php:565
+#: includes/class-submission-pipeline.php:600
 #, php-format
 msgid "Upload error for %s."
 msgstr "%s 업로드 중 오류가 발생했습니다."
 
 #. translators: %s: uploaded file name.
-#: includes/class-submission-pipeline.php:571
+#: includes/class-submission-pipeline.php:606
 #, php-format
 msgid "%s is empty."
 msgstr "%s 파일이 비어 있습니다."

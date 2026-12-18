@@ -126,6 +126,22 @@ class Private_Files {
         return "" === self::encode( $path ) ? "" : wp_normalize_path( (string) realpath( $path ) );
     }
 
+    /**
+     * Delete a stored upload, and its random folder once that is empty. A path
+     * outside the managed folders is left alone.
+     */
+    public static function delete( string $path ): void {
+        $real = self::real_managed_path( $path );
+        if ( "" === $real ) {
+            return;
+        }
+        wp_delete_file( $real );
+        $dir = dirname( $real );
+        if ( preg_match( "/^[0-9a-f]{32}$/", basename( $dir ) ) && 2 === count( (array) @scandir( $dir ) ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- another request may have removed it already.
+            @rmdir( $dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own empty per-upload folder.
+        }
+    }
+
     /** "p:<relative>" / "u:<relative>", or "" when the path is outside both roots. */
     private static function encode( string $path ): string {
         // Compared after resolving, never as text: a stored path is not trusted (a
