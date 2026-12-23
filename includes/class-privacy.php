@@ -143,7 +143,10 @@ class Privacy {
             if ( Entries::is_internal_field( (string) $r["field_id"] ) ) {
                 continue; // internal meta
             }
-            $value = Entries::display_value( (string) $r["field_type"], $r["value"], $labels[ $r["field_id"] ] ?? [] );
+            // A signature is exported as stored (the picture itself), as before.
+            $value = "signature" === (string) $r["field_type"]
+                ? (string) $r["value"]
+                : Entries::display_value( (string) $r["field_type"], $r["value"], $labels[ $r["field_id"] ] ?? [] );
             $out[] = [ "label" => (string) ( $r["field_label"] ?: $r["field_id"] ), "value" => $value ];
         }
         return $out;

@@ -269,12 +269,13 @@ Admin_UI::open(
                 // either raw ({"first":"Ravi"}, "premium_finance_software") makes the screen
                 // read like a database dump instead of somebody's message.
                 $tf_choice_labels = Form_Manager::choice_labels( $form_id );
+                $tf_amount_fields = Form_Manager::display_configs( $form_id );
                 foreach ( $meta as $m ) :
                     if ( Entries::is_internal_field( (string) $m["field_id"] ) ) {
                         continue; // quiz score, created-post marker: shown in Details, not as answers.
                     }
                     $map   = $tf_choice_labels[ $m["field_id"] ] ?? [];
-                    $value = Entries::display_value( (string) $m["field_type"], $m["value"], $map );
+                    $value = Entries::display_value( (string) $m["field_type"], $m["value"], $map, false, $tf_amount_fields[ $m["field_id"] ] ?? [] );
                     ?>
                     <div>
                         <dt><?php echo esc_html( $m["field_label"] ?: $m["field_id"] ); ?></dt>
@@ -283,8 +284,8 @@ Admin_UI::open(
                                 <bdi dir="ltr"><a href="<?php echo esc_url( "mailto:" . $value ); ?>"><?php echo esc_html( $value ); ?></a></bdi>
                             <?php elseif ( "phone" === $m["field_type"] && "" !== $value ) : ?>
                                 <bdi dir="ltr"><a href="<?php echo esc_url( "tel:" . preg_replace( '/[^0-9+]/', "", $value ) ); ?>"><?php echo esc_html( $value ); ?></a></bdi>
-                            <?php elseif ( in_array( $m["field_type"], [ "rich_text", "file" ], true ) ) : ?>
-                                <?php echo Entries::display_value( (string) $m["field_type"], $m["value"], $map, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- display_value() escapes (kses for rich text, esc_url/esc_html for file links). ?>
+                            <?php elseif ( in_array( $m["field_type"], [ "rich_text", "file" ], true ) || ( "signature" === $m["field_type"] && "" !== trim( $value ) ) ) : ?>
+                                <?php echo Entries::display_value( (string) $m["field_type"], $m["value"], $map, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- display_value() escapes (kses for rich text, esc_url/esc_html for file links, esc_attr for a signature image). ?>
                             <?php elseif ( "" === trim( $value ) ) : ?>
                                 <span class="jnkui-muted"><?php esc_html_e( "Not answered", "trinity-forms" ); ?></span>
                             <?php elseif ( Entries::is_ltr_value( (string) $m["field_type"], $value ) ) : ?>

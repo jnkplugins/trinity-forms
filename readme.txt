@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.31.0
+Stable tag: 2.32.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,10 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.32.0 =
+* Fixed: AI assistants: a sender's name is masked only where it is written as a name (an email address like ana@lopezcatering.mx is no longer garbled), and a masked name at the end of a sentence no longer gets two full stops.
+* Fixed: a new form's status box says "Publish when saved" until the form is saved, instead of "Published".
 
 = 2.31.0 =
 * New: a "Write a review" link under the plugin on the Plugins screen, when the store you got it from takes reviews.

@@ -283,8 +283,29 @@
             "Back button text": [
                 "Texto del bot\u00f3n Atr\u00e1s"
             ],
+            "None (not a quiz question)": [
+                "Ninguna (no es una pregunta de cuestionario)"
+            ],
+            "%s (not one of the choices)": [
+                "%s (no es una de las opciones)"
+            ],
+            "Correct answer (quiz)": [
+                "Respuesta correcta (cuestionario)"
+            ],
+            "This answer is not one of the choices, so nobody can get it right. Pick the right choice.": [
+                "Esta respuesta no es una de las opciones, as\u00ed que nadie puede acertarla. Elige la opci\u00f3n correcta."
+            ],
+            "Pick the choice that scores points. Leave it on None for a normal form.": [
+                "Elige la opci\u00f3n que suma puntos. D\u00e9jalo en Ninguna para un formulario normal."
+            ],
             "Points": [
                 "Puntos"
+            ],
+            "Points off for a wrong answer": [
+                "Puntos que resta una respuesta incorrecta"
+            ],
+            "e.g. 0.25 for negative marking. Leave blank to use the form's Quiz setting. A question left unanswered always scores 0.": [
+                "p. ej., 0.25 para puntuaci\u00f3n negativa. D\u00e9jalo en blanco para usar el ajuste Cuestionario del formulario. Una pregunta sin responder siempre punt\u00faa 0."
             ],
             "Stars": [
                 "Estrellas"
@@ -459,9 +480,6 @@
             ],
             "e.g. [{\"id\":\"name\",\"type\":\"text\",\"label\":\"Name\"}]. Left empty, one \"Item\" column is shown.": [
                 "p. ej. [{\"id\":\"name\",\"type\":\"text\",\"label\":\"Name\"}]. Si lo dejas vac\u00edo, se muestra una columna \"Item\"."
-            ],
-            "Correct answer value (quiz)": [
-                "Valor de la respuesta correcta (cuestionario)"
             ],
             "Check it is a full phone number (7 to 15 digits, + allowed)": [
                 "Comprobar que es un n\u00famero de tel\u00e9fono completo (de 7 a 15 d\u00edgitos, se admite +)"
@@ -703,8 +721,14 @@
             "Draft": [
                 "Borrador"
             ],
+            "Save as draft": [
+                "Guardar como borrador"
+            ],
             "Published": [
                 "Publicado"
+            ],
+            "Publish when saved": [
+                "Publicar al guardar"
             ],
             "Saving\u2026": [
                 "Guardando\u2026"
@@ -831,6 +855,54 @@
             ],
             "The browser remembers the vote, so there is no IP check. The results show right after voting and on later visits from the same browser. The limits above, if you set one, also show the results instead of an error.": [
                 "El navegador recuerda el voto, as\u00ed que no hay comprobaci\u00f3n de IP. Los resultados aparecen justo despu\u00e9s de votar y en las visitas posteriores desde el mismo navegador. Los l\u00edmites de arriba, si pones alguno, tambi\u00e9n muestran los resultados en lugar de un error."
+            ],
+            "Quiz": [
+                "Cuestionario"
+            ],
+            "A form becomes a quiz when a Radio or Dropdown field has a correct answer (pick it in the field's settings). Visitors see their score after sending it.": [
+                "Un formulario se convierte en cuestionario cuando un campo de botones de opci\u00f3n o desplegable tiene una respuesta correcta (el\u00edgela en los ajustes del campo). Los visitantes ven su puntuaci\u00f3n despu\u00e9s de enviarlo."
+            ],
+            "Negative marking, e.g. 0.25. 0 = none. Unanswered questions score 0; the total can go below zero.": [
+                "Puntuaci\u00f3n negativa, p. ej., 0.25. 0 = ninguna. Las preguntas sin responder punt\u00faan 0; el total puede quedar por debajo de cero."
+            ],
+            "Show the correct answers in {quiz_answer_key}": [
+                "Mostrar las respuestas correctas en {quiz_answer_key}"
+            ],
+            "Number the questions (1., 2., 3. \u2026)": [
+                "Numerar las preguntas (1., 2., 3. \u2026)"
+            ],
+            "Show the score and the answer key after the quiz is sent": [
+                "Mostrar la puntuaci\u00f3n y las respuestas despu\u00e9s de enviar el cuestionario"
+            ],
+            "Added under the confirmation message. To word it yourself, put {quiz_score}, {quiz_max}, {quiz_percent} or {quiz_answer_key} in the message instead.": [
+                "Se a\u00f1ade debajo del mensaje de confirmaci\u00f3n. Para redactarlo t\u00fa, pon {quiz_score}, {quiz_max}, {quiz_percent} o {quiz_answer_key} en el mensaje."
+            ],
+            "Time limit (minutes)": [
+                "L\u00edmite de tiempo (minutos)"
+            ],
+            "0 = no limit. 180 is a 3-hour test. When time runs out, the answers given so far are sent and scored.": [
+                "0 = sin l\u00edmite. 180 es una prueba de 3 horas. Cuando se acaba el tiempo, se env\u00edan y punt\u00faan las respuestas dadas hasta entonces."
+            ],
+            "Show the time left (h:mm:ss) at the top of the quiz": [
+                "Mostrar el tiempo restante (h:mm:ss) arriba del cuestionario"
+            ],
+            "Timer starts": [
+                "El temporizador empieza"
+            ],
+            "With Start quiz, visitors first see the number of questions and the time limit.": [
+                "Con Empezar cuestionario, los visitantes ven primero el n\u00famero de preguntas y el l\u00edmite de tiempo."
+            ],
+            "When the visitor presses Start quiz": [
+                "Cuando el visitante pulsa Empezar cuestionario"
+            ],
+            "As soon as the page opens": [
+                "En cuanto se abre la p\u00e1gina"
+            ],
+            "Shuffle the order of the questions (within each page)": [
+                "Mezclar el orden de las preguntas (dentro de cada p\u00e1gina)"
+            ],
+            "Shuffle the answer options of each question": [
+                "Mezclar las opciones de respuesta de cada pregunta"
             ],
             "Who can submit": [
                 "Qui\u00e9n puede enviar"

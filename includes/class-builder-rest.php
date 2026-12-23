@@ -131,6 +131,9 @@ class Builder_REST {
             "id"           => (int) $post->ID,
             "title"        => $post->post_title,
             "status"       => self::public_status( $post ),
+            // A form never saved (the auto-draft Add Form makes) is neither
+            // published nor a draft yet: the status box says what Save will do.
+            "saved"        => "auto-draft" !== $post->post_status,
             "can_publish"  => current_user_can( "publish_post", (int) $post->ID ),
             "content_hash" => self::content_hash( $post->post_content ),
             "blocks"       => self::blocks_for( $post->post_content ),
@@ -361,6 +364,7 @@ class Builder_REST {
         return rest_ensure_response( [
             "id"           => (int) $post->ID,
             "status"       => self::public_status( $fresh ),
+            "saved"        => "auto-draft" !== $fresh->post_status,
             "title"        => $fresh->post_title,
             "content_hash" => self::content_hash( $fresh->post_content ),
             "blocks"       => self::blocks_for( $fresh->post_content ),

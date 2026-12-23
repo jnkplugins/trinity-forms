@@ -27,20 +27,30 @@ abstract class Field_Pricing_Base extends Field_Base {
      * An amount the way every price on the form shows it ("$5,00" on a Spanish
      * site): the entry screen and emails used to print the stored "0.00".
      */
-    public static function money( float $amount ): string {
-        return self::symbol() . number_format_i18n( $amount, 2 );
+    public static function money( float $amount, string $currency = "" ): string {
+        return self::symbol( $currency ) . number_format_i18n( $amount, 2 );
     }
 
-    /** Currency symbol for display, from the site's Trinity Forms settings. */
-    public static function symbol(): string {
+    /**
+     * Currency symbol for display: of the given currency code, else the one in
+     * the site's Trinity Forms settings.
+     */
+    public static function symbol( string $currency = "" ): string {
         $settings = get_option( "trinity_forms_settings", [] );
-        $code     = strtoupper( (string) ( $settings["currency"] ?? "USD" ) );
+        $code     = strtoupper( "" !== trim( $currency ) ? trim( $currency ) : (string) ( $settings["currency"] ?? "USD" ) );
 
         $symbols = [
             "USD" => "$", "EUR" => "€", "GBP" => "£", "INR" => "₹",
             "AUD" => "A$", "CAD" => "C$", "JPY" => "¥",
         ];
         return $symbols[ $code ] ?? ( $code . " " );
+    }
+
+    /** The site locale's decimal or thousands separator ("decimal_point" / "thousands_sep"). */
+    public static function separator( string $key, string $fallback ): string {
+        global $wp_locale;
+        $sep = isset( $wp_locale->number_format[ $key ] ) ? (string) $wp_locale->number_format[ $key ] : $fallback;
+        return "" !== $sep ? html_entity_decode( $sep, ENT_QUOTES, "UTF-8" ) : $fallback;
     }
 
     /** Format an amount for display next to a label. */

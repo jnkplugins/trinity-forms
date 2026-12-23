@@ -132,7 +132,11 @@ class Notification_Engine {
             // "WordPress") is already in place by then, and ones that set it in
             // phpmailer_init run after this anyway.
             add_filter( "wp_mail_from_name", [ self::class, "site_title_for_default_name" ], PHP_INT_MAX );
+            // A signature (a data: image) goes inside the mail as a picture the
+            // mail app can show; most of them block data: images.
+            $body = Mail_Images::begin( (string) $body );
             $sent = wp_mail( $to, $subject, $body, $headers, $attachments );
+            Mail_Images::end();
             remove_filter( "wp_mail_from_name", [ self::class, "site_title_for_default_name" ], PHP_INT_MAX );
             if ( $name_only ) {
                 remove_filter( "wp_mail_from_name", $name_only, 99 );

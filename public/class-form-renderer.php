@@ -301,6 +301,12 @@ class Form_Renderer {
             $html .= '<div class="trinity-forms-messages trinity-forms-success trinity-forms-resume-restored" role="status">'
                 . esc_html__( "Welcome back — we restored the answers you saved. Check them and carry on.", "trinity-forms" )
                 . "</div>";
+            // The saved answers are printed as the controls' own values, so the
+            // reset after sending put them all back. The form as a new visitor
+            // gets it, for public.js to empty the form to once it is sent. A
+            // <template> is inert: never shown, posted or read by other scripts.
+            $pristine = [];
+            $html    .= '<template class="trinity-forms-pristine">' . implode( "", self::step_groups( $form, [], $pristine ) ) . "</template>";
         }
         // Which page the form was embedded on. The submit is an AJAX POST, so its
         // HTTP_REFERER is that same page and the *original* referrer is long gone —

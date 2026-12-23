@@ -400,6 +400,39 @@
         return ( reason === "user_limit_reached" || reason === "ip_limit_reached" ) && !! form.closest( ".trinity-forms-poll" );
     }
 
+    /**
+     * A form opened from a "finish later" link has the saved answers printed as
+     * its controls' own values, so form.reset() after sending filled them all in
+     * again. Make the form's own defaults (the copy in <template
+     * class="trinity-forms-pristine">, as a new visitor gets it) the controls'
+     * defaults before the reset. The link is used up: its token goes too.
+     */
+    function forgetResumedAnswers( form ) {
+        var tpl = form.querySelector( "template.trinity-forms-pristine" );
+        if ( ! tpl || ! tpl.content ) return;
+        var own = {};
+        Array.prototype.forEach.call( tpl.content.querySelectorAll( "input, select, textarea" ), function ( el ) {
+            if ( el.name ) ( own[ el.name ] = own[ el.name ] || [] ).push( el );
+        } );
+        Array.prototype.forEach.call( form.querySelectorAll( "input, select, textarea" ), function ( el ) {
+            if ( ! el.name || el.name.indexOf( "trinity_forms_fields[" ) !== 0 || el.type === "file" ) return;
+            var mine = own[ el.name ] || [];
+            if ( el.type === "radio" || el.type === "checkbox" ) {
+                el.defaultChecked = mine.some( function ( o ) { return o.value === el.value && o.defaultChecked; } );
+            } else if ( el.tagName === "SELECT" ) {
+                Array.prototype.forEach.call( el.options, function ( opt ) {
+                    var o = mine[ 0 ] && mine[ 0 ].options ? Array.prototype.filter.call( mine[ 0 ].options, function ( x ) { return x.value === opt.value; } )[ 0 ] : null;
+                    opt.defaultSelected = !! ( o && o.defaultSelected );
+                } );
+            } else {
+                el.defaultValue = mine.length ? mine[ 0 ].defaultValue : "";
+            }
+        } );
+        var token = form.querySelector( 'input[name="_trinity_forms_resume_token"]' );
+        if ( token ) token.parentNode.removeChild( token );
+        tpl.parentNode.removeChild( tpl );
+    }
+
     function submit( form ) {
         if ( form.dataset.submitting === "1" ) return;
         markHuman( form );
@@ -448,6 +481,7 @@
                 try { form.dispatchEvent( new CustomEvent( "trinity-forms:submitted" ) ); } catch ( e ) {}
                 // Cleared before a redirect too: the browser restored the filled-in
                 // form on Back, and one more tap sent a duplicate entry and mail.
+                forgetResumedAnswers( form );
                 form.reset();
                 if ( body.data && body.data.redirect ) {
                     window.location.assign( body.data.redirect );
@@ -1033,6 +1067,23 @@
     // The server recomputes the value authoritatively at save time; this only
     // updates the on-screen display. Safe recursive-descent eval (no eval()).
     function tfNum( v ) { var f = parseFloat( v ); return isFinite( f ) ? f : 0; }
+    /** "-1500.50" -> "-1,500.50" with the site's separators (defaults "." and ","). */
+    function tfGroup( text, dec, thou ) {
+        dec  = dec === null || dec === undefined || dec === "" ? "." : dec;
+        thou = thou === null || thou === undefined ? "," : thou;
+        var neg   = text.charAt( 0 ) === "-";
+        var parts = ( neg ? text.slice( 1 ) : text ).split( "." );
+        parts[ 0 ] = parts[ 0 ].replace( /\B(?=(\d{3})+(?!\d))/g, thou );
+        return ( neg ? "-" : "" ) + parts.join( dec );
+    }
+    // An answer in a formula: a number only when all of it is one (PHP's
+    // is_numeric(), which the server's re-computation uses), else 0: "12abc" is 0.
+    function tfFieldNum( v ) {
+        v = String( v === undefined || v === null ? "" : v );
+        if ( ! /^[ \t\n\r\v\f]*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?[ \t\n\r\v\f]*$/.test( v ) ) return 0;
+        var f = parseFloat( v );
+        return isFinite( f ) ? f : 0;
+    }
     /**
      * Mirrors the server-side formula evaluator in the premium build.
      *
@@ -1128,10 +1179,19 @@
     function attachCalc( form ) {
         var calcs = form.querySelectorAll( ".trinity-forms-calc" );
         if ( ! calcs.length ) return;
+        // A field's number the way the server re-computes it from what is sent:
+        // a radio or checkbox counts only when picked (an unpicked Radio counted as
+        // its first choice, so "Your price $500" showed before any click); a list
+        // (checkboxes, name "x[]") and anything that is not a plain number count 0.
         function fieldVal( fid ) {
-            var checked = form.querySelector( '[name="trinity_forms_fields[' + fid + ']"]:checked' );
-            var input   = checked || form.querySelector( '[name="trinity_forms_fields[' + fid + ']"]' );
-            return tfNum( input ? input.value : 0 );
+            var name  = 'trinity_forms_fields[' + fid + ']';
+            var input = form.querySelector( '[name="' + name + '"]' );
+            if ( ! input ) return 0;
+            if ( input.type === "radio" || input.type === "checkbox" ) {
+                input = form.querySelector( '[name="' + name + '"]:checked' );
+                if ( ! input ) return 0;
+            }
+            return tfFieldNum( input.value );
         }
         // Repeater columns: the rows with something typed in, as numbers.
         function column( rep, col ) {
@@ -1181,7 +1241,8 @@
                 var text = ( val === null || val === undefined ) ? "" : val.toFixed( dec );
                 var out = el.querySelector( ".trinity-forms-calc-out" );
                 var hidden = el.querySelector( 'input[type="hidden"]' );
-                if ( out ) out.textContent = text;
+                // Shown in the site's number format ("1,500.00"); posted plain.
+                if ( out ) out.textContent = text === "" ? "" : tfGroup( text, el.getAttribute( "data-decimal" ), el.getAttribute( "data-thousands" ) );
                 if ( hidden ) hidden.value = text;
             } );
         }

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Trinity Forms 2.31.0\n"
+"Project-Id-Version: Trinity Forms 2.32.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T10:21:42+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:38:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: trinity-forms\n"
@@ -39,7 +39,7 @@ msgid "<strong>%s Pro is installed, but no Pro license is active on this site.</
 msgstr ""
 
 #: pro/licensorpro-client/licensorpro-client.php:870
-#: builder/src/app.jsx:992
+#: builder/src/app.jsx:1001
 msgid "Enter license key"
 msgstr ""
 
@@ -333,7 +333,7 @@ msgstr ""
 
 #: pro/licensorpro-client/licensorpro-client.php:2214
 #: admin/views/entries-list.php:414
-#: admin/views/entry-detail.php:402
+#: admin/views/entry-detail.php:403
 #: includes/class-entries.php:683
 #: includes/class-my-submissions.php:54
 msgid "Status"
@@ -604,7 +604,7 @@ msgstr ""
 #: includes/class-templates.php:24
 #: includes/class-templates.php:25
 #: includes/class-templates.php:214
-#: builder/src/app.jsx:550
+#: builder/src/app.jsx:555
 msgid "Templates"
 msgstr ""
 
@@ -615,7 +615,7 @@ msgstr ""
 #: admin/class-forms-list.php:77
 #: admin/views/entries-list.php:155
 #: admin/views/import.php:115
-#: includes/class-entries.php:919
+#: includes/class-entries.php:929
 msgid "Entries"
 msgstr ""
 
@@ -683,7 +683,7 @@ msgstr ""
 #: admin/class-admin.php:222
 #: admin/class-admin.php:223
 #: admin/views/settings.php:27
-#: builder/src/app.jsx:560
+#: builder/src/app.jsx:565
 msgid "Settings"
 msgstr ""
 
@@ -697,7 +697,7 @@ msgstr ""
 
 #: admin/class-admin-ui.php:253
 #: admin/class-forms-list.php:61
-#: builder/src/app.jsx:938
+#: builder/src/app.jsx:947
 msgid "Start from a template"
 msgstr ""
 
@@ -943,8 +943,8 @@ msgid "Basics"
 msgstr ""
 
 #: admin/class-form-editor.php:124
-#: builder/src/app.jsx:618
-#: builder/src/app.jsx:631
+#: builder/src/app.jsx:623
+#: builder/src/app.jsx:636
 msgid "Notifications"
 msgstr ""
 
@@ -961,47 +961,47 @@ msgid "Rules"
 msgstr ""
 
 #: admin/class-form-editor.php:128
-#: builder/src/app.jsx:767
+#: builder/src/app.jsx:776
 msgid "Restrictions"
 msgstr ""
 
 #: admin/class-form-editor.php:129
-#: builder/src/app.jsx:832
+#: builder/src/app.jsx:841
 msgid "Quiz"
 msgstr ""
 
 #: admin/class-form-editor.php:141
-#: builder/src/app.jsx:722
+#: builder/src/app.jsx:731
 msgid "Submit button text"
 msgstr ""
 
 #: admin/class-form-editor.php:142
 #: admin/class-form-editor.php:358
 #: includes/class-form-basics.php:48
-#: includes/class-form-manager.php:325
+#: includes/class-form-manager.php:355
 #: includes/class-gf-importer.php:231
 #: public/class-form-renderer.php:166
-#: builder/src/app.jsx:724
+#: builder/src/app.jsx:733
 msgid "Submit"
 msgstr ""
 
 #: admin/class-form-editor.php:144
-#: builder/src/app.jsx:728
+#: builder/src/app.jsx:737
 msgid "After submit"
 msgstr ""
 
 #: admin/class-form-editor.php:146
-#: builder/src/app.jsx:731
+#: builder/src/app.jsx:740
 msgid "Show a message"
 msgstr ""
 
 #: admin/class-form-editor.php:147
-#: builder/src/app.jsx:732
+#: builder/src/app.jsx:741
 msgid "Go to a page"
 msgstr ""
 
 #: admin/class-form-editor.php:148
-#: builder/src/app.jsx:733
+#: builder/src/app.jsx:742
 msgid "Go to a URL"
 msgstr ""
 
@@ -1009,31 +1009,31 @@ msgstr ""
 #: includes/importers/class-formidable.php:238
 #: includes/importers/class-forminator.php:232
 #: includes/importers/class-wpforms.php:517
-#: builder/src/app.jsx:739
+#: builder/src/app.jsx:748
 msgid "Confirmation message"
 msgstr ""
 
 #: admin/class-form-editor.php:151
 #: includes/class-confirmations.php:46
-#: includes/class-form-manager.php:327
-#: builder/src/app.jsx:741
+#: includes/class-form-manager.php:357
+#: builder/src/app.jsx:750
 msgid "Thank you!"
 msgstr ""
 
 #: admin/class-form-editor.php:152
 #: admin/class-form-editor.php:930
-#: builder/src/app.jsx:747
+#: builder/src/app.jsx:756
 msgid "Page"
 msgstr ""
 
 #: admin/class-form-editor.php:154
 #: admin/class-form-qr.php:173
-#: builder/src/app.jsx:750
+#: builder/src/app.jsx:759
 msgid "Choose a page"
 msgstr ""
 
 #: admin/class-form-editor.php:159
-#: builder/src/app.jsx:758
+#: builder/src/app.jsx:767
 msgid "Redirect URL"
 msgstr ""
 
@@ -1315,107 +1315,107 @@ msgid "Useful for a consent checkbox that has to be ticked before the form can b
 msgstr ""
 
 #: admin/class-form-editor.php:466
-#: builder/src/app.jsx:769
+#: builder/src/app.jsx:778
 msgid "Control when the form accepts submissions, and how many it takes. Leave a field blank or at 0 to leave that rule off."
 msgstr ""
 
 #: admin/class-form-editor.php:468
-#: builder/src/app.jsx:771
+#: builder/src/app.jsx:780
 msgid "Schedule"
 msgstr ""
 
 #: admin/class-form-editor.php:470
-#: builder/src/app.jsx:773
+#: builder/src/app.jsx:782
 msgid "Opens"
 msgstr ""
 
 #: admin/class-form-editor.php:473
-#: builder/src/app.jsx:776
+#: builder/src/app.jsx:785
 msgid "Before this, visitors see the message below instead of the form. Uses your site's timezone."
 msgstr ""
 
 #: admin/class-form-editor.php:475
-#: builder/src/app.jsx:780
+#: builder/src/app.jsx:789
 msgid "Message before it opens"
 msgstr ""
 
 #: admin/class-form-editor.php:476
 #: includes/class-restrictions.php:73
-#: builder/src/app.jsx:782
+#: builder/src/app.jsx:791
 msgid "This form is not open yet."
 msgstr ""
 
 #: admin/class-form-editor.php:477
-#: builder/src/app.jsx:786
+#: builder/src/app.jsx:795
 msgid "Closes"
 msgstr ""
 
 #: admin/class-form-editor.php:479
-#: builder/src/app.jsx:792
+#: builder/src/app.jsx:801
 msgid "Message after it closes"
 msgstr ""
 
 #: admin/class-form-editor.php:480
 #: includes/class-restrictions.php:81
-#: builder/src/app.jsx:794
+#: builder/src/app.jsx:803
 msgid "This form is now closed."
 msgstr ""
 
 #: admin/class-form-editor.php:483
-#: builder/src/app.jsx:797
+#: builder/src/app.jsx:806
 msgid "Entry limits"
 msgstr ""
 
 #: admin/class-form-editor.php:485
-#: builder/src/app.jsx:799
+#: builder/src/app.jsx:808
 msgid "Total entries"
 msgstr ""
 
 #: admin/class-form-editor.php:488
-#: builder/src/app.jsx:799
+#: builder/src/app.jsx:808
 msgid "0 = unlimited. Spam and trashed entries do not count towards the limit."
 msgstr ""
 
 #: admin/class-form-editor.php:490
-#: builder/src/app.jsx:800
+#: builder/src/app.jsx:809
 msgid "Per logged-in user"
 msgstr ""
 
 #: admin/class-form-editor.php:492
-#: builder/src/app.jsx:801
+#: builder/src/app.jsx:810
 msgid "Per IP address"
 msgstr ""
 
 #: admin/class-form-editor.php:495
-#: builder/src/app.jsx:801
+#: builder/src/app.jsx:810
 msgid "Blunt: everyone behind one office router or mobile network shares an address."
 msgstr ""
 
 #: admin/class-form-editor.php:497
-#: builder/src/app.jsx:814
+#: builder/src/app.jsx:823
 msgid "Message when full"
 msgstr ""
 
 #: admin/class-form-editor.php:498
 #: includes/class-restrictions.php:99
-#: builder/src/app.jsx:816
+#: builder/src/app.jsx:825
 msgid "This form is no longer accepting submissions."
 msgstr ""
 
 #: admin/class-form-editor.php:499
-#: builder/src/app.jsx:820
+#: builder/src/app.jsx:829
 msgid "Message when you've already submitted"
 msgstr ""
 
 #: admin/class-form-editor.php:500
 #: includes/class-restrictions.php:110
 #: includes/class-restrictions.php:122
-#: builder/src/app.jsx:822
+#: builder/src/app.jsx:831
 msgid "You have already submitted this form."
 msgstr ""
 
 #: admin/class-form-editor.php:503
-#: builder/src/app.jsx:825
+#: builder/src/app.jsx:834
 msgid "Poll"
 msgstr ""
 
@@ -1424,17 +1424,17 @@ msgid "Poll mode"
 msgstr ""
 
 #: admin/class-form-editor.php:510
-#: builder/src/app.jsx:827
+#: builder/src/app.jsx:836
 msgid "Poll: after a vote, show the results instead of the form"
 msgstr ""
 
 #: admin/class-form-editor.php:512
-#: builder/src/app.jsx:828
+#: builder/src/app.jsx:837
 msgid "The browser remembers the vote, so there is no IP check. The results show right after voting and on later visits from the same browser. The limits above, if you set one, also show the results instead of an error."
 msgstr ""
 
 #: admin/class-form-editor.php:516
-#: builder/src/app.jsx:898
+#: builder/src/app.jsx:907
 msgid "Who can submit"
 msgstr ""
 
@@ -1443,18 +1443,18 @@ msgid "Require login"
 msgstr ""
 
 #: admin/class-form-editor.php:523
-#: builder/src/app.jsx:900
+#: builder/src/app.jsx:909
 msgid "Only logged-in users may see and submit this form"
 msgstr ""
 
 #: admin/class-form-editor.php:526
-#: builder/src/app.jsx:905
+#: builder/src/app.jsx:914
 msgid "Message for logged-out visitors"
 msgstr ""
 
 #: admin/class-form-editor.php:527
 #: includes/class-restrictions.php:52
-#: builder/src/app.jsx:907
+#: builder/src/app.jsx:916
 msgid "Please log in to fill in this form."
 msgstr ""
 
@@ -1469,7 +1469,7 @@ msgstr ""
 #: admin/class-form-editor.php:539
 #: blocks/field-radio/index.js:37
 #: blocks/field-select/index.js:37
-#: builder/src/app.jsx:837
+#: builder/src/app.jsx:846
 #: builder/src/field-panel.jsx:129
 msgid "Points off for a wrong answer"
 msgstr ""
@@ -1479,12 +1479,12 @@ msgid "Negative marking, e.g. 0.25. 0 = none. A question left unanswered scores 
 msgstr ""
 
 #: admin/class-form-editor.php:544
-#: admin/views/entry-detail.php:308
+#: admin/views/entry-detail.php:309
 msgid "Answer key"
 msgstr ""
 
 #: admin/class-form-editor.php:549
-#: builder/src/app.jsx:844
+#: builder/src/app.jsx:853
 msgid "Show the correct answers in {quiz_answer_key}"
 msgstr ""
 
@@ -1497,7 +1497,7 @@ msgid "Question numbers"
 msgstr ""
 
 #: admin/class-form-editor.php:557
-#: builder/src/app.jsx:849
+#: builder/src/app.jsx:858
 msgid "Number the questions (1., 2., 3. …)"
 msgstr ""
 
@@ -1507,7 +1507,7 @@ msgid "Result"
 msgstr ""
 
 #: admin/class-form-editor.php:563
-#: builder/src/app.jsx:854
+#: builder/src/app.jsx:863
 msgid "Show the score and the answer key after the quiz is sent"
 msgstr ""
 
@@ -1520,12 +1520,12 @@ msgid "Time limit"
 msgstr ""
 
 #: admin/class-form-editor.php:571
-#: builder/src/app.jsx:862
+#: builder/src/app.jsx:871
 msgid "Time limit (minutes)"
 msgstr ""
 
 #: admin/class-form-editor.php:574
-#: builder/src/app.jsx:863
+#: builder/src/app.jsx:872
 msgid "0 = no limit. 180 is a 3-hour test. When time runs out, the answers given so far are sent and scored."
 msgstr ""
 
@@ -1534,22 +1534,22 @@ msgid "Countdown"
 msgstr ""
 
 #: admin/class-form-editor.php:580
-#: builder/src/app.jsx:870
+#: builder/src/app.jsx:879
 msgid "Show the time left (h:mm:ss) at the top of the quiz"
 msgstr ""
 
 #: admin/class-form-editor.php:582
-#: builder/src/app.jsx:877
+#: builder/src/app.jsx:886
 msgid "Timer starts"
 msgstr ""
 
 #: admin/class-form-editor.php:584
-#: builder/src/app.jsx:881
+#: builder/src/app.jsx:890
 msgid "When the visitor presses Start quiz"
 msgstr ""
 
 #: admin/class-form-editor.php:585
-#: builder/src/app.jsx:882
+#: builder/src/app.jsx:891
 msgid "As soon as the page opens"
 msgstr ""
 
@@ -1566,12 +1566,12 @@ msgid "Shuffle"
 msgstr ""
 
 #: admin/class-form-editor.php:595
-#: builder/src/app.jsx:887
+#: builder/src/app.jsx:896
 msgid "Shuffle the order of the questions (within each page)"
 msgstr ""
 
 #: admin/class-form-editor.php:598
-#: builder/src/app.jsx:892
+#: builder/src/app.jsx:901
 msgid "Shuffle the answer options of each question"
 msgstr ""
 
@@ -2207,7 +2207,7 @@ msgid "When"
 msgstr ""
 
 #: admin/views/assistants.php:240
-#: admin/views/entry-detail.php:442
+#: admin/views/entry-detail.php:443
 msgid "User"
 msgstr ""
 
@@ -2216,7 +2216,7 @@ msgid "Asked"
 msgstr ""
 
 #: admin/views/assistants.php:250
-#: builder/src/app.jsx:914
+#: builder/src/app.jsx:923
 msgid "Done"
 msgstr ""
 
@@ -2377,7 +2377,7 @@ msgstr ""
 
 #: admin/views/entries-list.php:273
 #: admin/views/entries-list.php:399
-#: admin/views/entry-detail.php:385
+#: admin/views/entry-detail.php:386
 #: admin/views/import.php:113
 #: includes/class-beaver-builder.php:39
 #: includes/class-beaver-builder.php:58
@@ -2400,7 +2400,7 @@ msgstr ""
 
 #: admin/views/entries-list.php:282
 #: admin/views/entries-list.php:415
-#: admin/views/entry-detail.php:405
+#: admin/views/entry-detail.php:406
 msgid "Payment"
 msgstr ""
 
@@ -2532,8 +2532,8 @@ msgid "Score"
 msgstr ""
 
 #: admin/views/entries-list.php:413
-#: admin/views/entry-detail.php:400
-#: admin/views/entry-detail.php:514
+#: admin/views/entry-detail.php:401
+#: admin/views/entry-detail.php:515
 msgid "Submitted"
 msgstr ""
 
@@ -2625,7 +2625,7 @@ msgstr ""
 #: admin/views/entries-list.php:487
 #: admin/views/entry-detail.php:145
 #: admin/views/entry-print.php:57
-#: admin/views/entry-print.php:97
+#: admin/views/entry-print.php:98
 #, php-format
 msgid "Entry #%d"
 msgstr ""
@@ -2810,91 +2810,91 @@ msgstr ""
 msgid "Answers"
 msgstr ""
 
-#: admin/views/entry-detail.php:289
+#: admin/views/entry-detail.php:290
 #: includes/class-scoring.php:296
 #: includes/class-scoring.php:302
 msgid "Not answered"
 msgstr ""
 
-#: admin/views/entry-detail.php:315
+#: admin/views/entry-detail.php:316
 msgid "Files"
 msgstr ""
 
-#: admin/views/entry-detail.php:321
-#: admin/views/entry-detail.php:323
+#: admin/views/entry-detail.php:322
+#: admin/views/entry-detail.php:324
 #: admin/views/transfer.php:61
 #: includes/class-export-columns.php:127
 msgid "Download"
 msgstr ""
 
-#: admin/views/entry-detail.php:332
-#: admin/views/entry-print.php:127
+#: admin/views/entry-detail.php:333
+#: admin/views/entry-print.php:128
 #: includes/class-templates.php:95
 msgid "Notes"
 msgstr ""
 
-#: admin/views/entry-detail.php:333
+#: admin/views/entry-detail.php:334
 msgid "Private to your team. Never emailed or shown to the person who sent this."
 msgstr ""
 
-#: admin/views/entry-detail.php:351
+#: admin/views/entry-detail.php:352
 msgid "Delete this note?"
 msgstr ""
 
-#: admin/views/entry-detail.php:351
+#: admin/views/entry-detail.php:352
 msgid "Delete"
 msgstr ""
 
-#: admin/views/entry-detail.php:364
+#: admin/views/entry-detail.php:365
 msgid "Add a note"
 msgstr ""
 
-#: admin/views/entry-detail.php:365
+#: admin/views/entry-detail.php:366
 msgid "Add a note…"
 msgstr ""
 
-#: admin/views/entry-detail.php:366
+#: admin/views/entry-detail.php:367
 msgid "Add note"
 msgstr ""
 
-#: admin/views/entry-detail.php:383
+#: admin/views/entry-detail.php:384
 msgid "Details"
 msgstr ""
 
-#: admin/views/entry-detail.php:397
+#: admin/views/entry-detail.php:398
 msgid "Form deleted"
 msgstr ""
 
-#: admin/views/entry-detail.php:412
+#: admin/views/entry-detail.php:413
 msgid "Transaction ID"
 msgstr ""
 
-#: admin/views/entry-detail.php:422
+#: admin/views/entry-detail.php:423
 #: includes/class-entries.php:724
 #: includes/class-scoring.php:226
 msgid "Quiz score"
 msgstr ""
 
-#: admin/views/entry-detail.php:431
+#: admin/views/entry-detail.php:432
 msgid "Time taken"
 msgstr ""
 
-#: admin/views/entry-detail.php:434
+#: admin/views/entry-detail.php:435
 #: includes/class-entries.php:730
 msgid "Sent after the time limit"
 msgstr ""
 
-#: admin/views/entry-detail.php:443
+#: admin/views/entry-detail.php:444
 #: includes/class-entry-notes.php:134
 #: includes/class-form-revisions.php:289
 msgid "Deleted user"
 msgstr ""
 
-#: admin/views/entry-detail.php:451
+#: admin/views/entry-detail.php:452
 msgid "Created post"
 msgstr ""
 
-#: admin/views/entry-detail.php:457
+#: admin/views/entry-detail.php:458
 #: includes/class-entries.php:767
 #: includes/class-entries.php:779
 #: includes/class-export-columns.php:35
@@ -2903,28 +2903,28 @@ msgstr ""
 msgid "IP address"
 msgstr ""
 
-#: admin/views/entry-detail.php:457
+#: admin/views/entry-detail.php:458
 msgid "Not stored"
 msgstr ""
 
-#: admin/views/entry-detail.php:459
+#: admin/views/entry-detail.php:460
 msgid "Sent from"
 msgstr ""
 
-#: admin/views/entry-detail.php:463
+#: admin/views/entry-detail.php:464
 msgid "Came from"
 msgstr ""
 
-#: admin/views/entry-detail.php:474
+#: admin/views/entry-detail.php:475
 #: includes/class-privacy.php:62
 msgid "Browser"
 msgstr ""
 
-#: admin/views/entry-detail.php:486
+#: admin/views/entry-detail.php:487
 msgid "Activity"
 msgstr ""
 
-#: admin/views/entry-detail.php:513
+#: admin/views/entry-detail.php:514
 #: includes/class-logger.php:30
 msgid "entry"
 msgstr ""
@@ -3828,13 +3828,13 @@ msgid "Option"
 msgstr ""
 
 #: includes/class-block-defaults.php:51
-#: public/class-form-renderer.php:346
-#: public/class-form-renderer.php:412
+#: public/class-form-renderer.php:352
+#: public/class-form-renderer.php:418
 msgid "Next"
 msgstr ""
 
 #: includes/class-block-defaults.php:52
-#: public/class-form-renderer.php:412
+#: public/class-form-renderer.php:418
 msgid "Back"
 msgstr ""
 
@@ -3920,6 +3920,8 @@ msgid "Add item"
 msgstr ""
 
 #: includes/class-block-defaults.php:71
+#: includes/class-entries.php:1189
+#: includes/class-entries.php:1192
 #: includes/class-pro-absent.php:46
 msgid "Signature"
 msgstr ""
@@ -3987,20 +3989,20 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-#: includes/class-builder-rest.php:274
+#: includes/class-builder-rest.php:277
 msgid "This form can't be edited in the builder. Your form is unchanged."
 msgstr ""
 
-#: includes/class-builder-rest.php:290
+#: includes/class-builder-rest.php:293
 msgid "This form changed since you opened it. Reload before saving."
 msgstr ""
 
-#: includes/class-builder-rest.php:326
+#: includes/class-builder-rest.php:329
 msgid "You are not allowed to publish this form."
 msgstr ""
 
 #. translators: %s: the field's label.
-#: includes/class-builder-rest.php:431
+#: includes/class-builder-rest.php:435
 #, php-format
 msgid "The field \"%s\" has no field ID. Give it one in the field's settings, using English letters (a-z), digits and underscores."
 msgstr ""
@@ -4208,12 +4210,22 @@ msgstr ""
 msgid "Time taken (seconds)"
 msgstr ""
 
-#: includes/class-entries.php:1154
+#. translators: %s: link to the entry in wp-admin.
+#: includes/class-entries.php:859
+#, php-format
+msgid "Signed (see %s)"
+msgstr ""
+
+#: includes/class-entries.php:1185
+msgid "Signed"
+msgstr ""
+
+#: includes/class-entries.php:1236
 #: includes/class-templates.php:100
 msgid "Yes"
 msgstr ""
 
-#: includes/class-entries.php:1154
+#: includes/class-entries.php:1236
 #: includes/class-templates.php:100
 msgid "No"
 msgstr ""
@@ -4304,7 +4316,7 @@ msgstr ""
 #: includes/class-form-builder.php:273
 #: includes/class-form-builder.php:274
 #: includes/class-form-builder.php:325
-#: builder/src/app.jsx:709
+#: builder/src/app.jsx:718
 msgid "Form settings"
 msgstr ""
 
@@ -4331,7 +4343,7 @@ msgstr ""
 msgid "Trinity Forms Visual Builder: run `npm run build:builder` to compile the builder assets."
 msgstr ""
 
-#: includes/class-form-manager.php:249
+#: includes/class-form-manager.php:279
 #: includes/importers/class-everest-forms.php:267
 #: includes/importers/class-fluent-forms.php:546
 #: includes/importers/class-formidable.php:457
@@ -4344,7 +4356,7 @@ msgid "Admin notification"
 msgstr ""
 
 #. translators: {site_name} is a merge tag and must stay untranslated.
-#: includes/class-form-manager.php:254
+#: includes/class-form-manager.php:284
 #: includes/importers/class-everest-forms.php:270
 #: includes/importers/class-formidable.php:464
 #: includes/importers/class-metform.php:200
@@ -4861,13 +4873,13 @@ msgid "You have no submissions yet."
 msgstr ""
 
 #. translators: 1: notification name, 2: email address(es).
-#: includes/class-notification-engine.php:147
+#: includes/class-notification-engine.php:151
 #, php-format
 msgid "Email \"%1$s\" handed to the mail server for %2$s"
 msgstr ""
 
 #. translators: %s: email address(es).
-#: includes/class-notification-engine.php:157
+#: includes/class-notification-engine.php:161
 #, php-format
 msgid "Email to %s could not be sent"
 msgstr ""
@@ -4947,7 +4959,7 @@ msgid "The page could not be created."
 msgstr ""
 
 #: includes/class-onboarding.php:229
-#: builder/src/app.jsx:608
+#: builder/src/app.jsx:613
 msgid "Create a page"
 msgstr ""
 
@@ -6238,16 +6250,16 @@ msgstr ""
 msgid "Welcome back — we restored the answers you saved. Check them and carry on."
 msgstr ""
 
-#: public/class-form-renderer.php:345
-#: public/class-form-renderer.php:412
+#: public/class-form-renderer.php:351
+#: public/class-form-renderer.php:418
 msgid "Previous"
 msgstr ""
 
-#: public/class-form-renderer.php:356
+#: public/class-form-renderer.php:362
 msgid "Save & continue later"
 msgstr ""
 
-#: public/class-form-renderer.php:624
+#: public/class-form-renderer.php:630
 msgid "Thank you — your submission was received."
 msgstr ""
 
@@ -6294,7 +6306,7 @@ msgid "Send link"
 msgstr ""
 
 #: public/class-public-front.php:166
-#: builder/src/app.jsx:665
+#: builder/src/app.jsx:674
 msgid "Saving…"
 msgstr ""
 
@@ -6798,233 +6810,241 @@ msgstr ""
 msgid "Pick the poll whose results visitors should see."
 msgstr ""
 
-#: builder/src/app.jsx:161
+#: builder/src/app.jsx:165
 msgid "Could not load this form."
 msgstr ""
 
-#: builder/src/app.jsx:261
+#: builder/src/app.jsx:265
 msgid "new field"
 msgstr ""
 
-#: builder/src/app.jsx:264
+#: builder/src/app.jsx:268
 msgid "the end of the form"
 msgstr ""
 
-#: builder/src/app.jsx:269
+#: builder/src/app.jsx:273
 msgid "field"
 msgstr ""
 
 #. translators: 1: position, 2: total number of fields.
-#: builder/src/app.jsx:280
+#: builder/src/app.jsx:284
 #, js-format
 msgid "position %1$d of %2$d"
 msgstr ""
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:285
+#: builder/src/app.jsx:289
 #, js-format
 msgid "Picked up %s."
 msgstr ""
 
 #. translators: 1: dragged field label, 2: field it is over, 3: position text.
-#: builder/src/app.jsx:289
+#: builder/src/app.jsx:293
 #, js-format
 msgid "%1$s is over %2$s, %3$s."
 msgstr ""
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:291
+#: builder/src/app.jsx:295
 #, js-format
 msgid "%s is no longer over a drop position."
 msgstr ""
 
 #. translators: 1: dragged field label, 2: target field label.
-#: builder/src/app.jsx:295
+#: builder/src/app.jsx:299
 #, js-format
 msgid "%1$s was dropped at %2$s."
 msgstr ""
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:297
+#: builder/src/app.jsx:301
 #, js-format
 msgid "%s was dropped outside the form; nothing changed."
 msgstr ""
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:300
+#: builder/src/app.jsx:304
 #, js-format
 msgid "Moving %s was cancelled."
 msgstr ""
 
-#: builder/src/app.jsx:417
+#: builder/src/app.jsx:421
 msgid "Replace the current form with this template? Your unsaved changes will be lost."
 msgstr ""
 
-#: builder/src/app.jsx:465
+#: builder/src/app.jsx:470
 msgid "Form saved. It is published, so it shows wherever you embed it."
 msgstr ""
 
-#: builder/src/app.jsx:466
+#: builder/src/app.jsx:471
 msgid "Form saved as a draft. Visitors will not see it until you publish it."
 msgstr ""
 
-#: builder/src/app.jsx:481
+#: builder/src/app.jsx:486
 msgid "Could not save this form."
 msgstr ""
 
-#: builder/src/app.jsx:527
-#: builder/src/app.jsx:528
+#: builder/src/app.jsx:532
+#: builder/src/app.jsx:533
 msgid "Form title"
 msgstr ""
 
-#: builder/src/app.jsx:537
+#: builder/src/app.jsx:542
 msgid "Undo"
 msgstr ""
 
-#: builder/src/app.jsx:538
+#: builder/src/app.jsx:543
 msgid "Ctrl+Z"
 msgstr ""
 
-#: builder/src/app.jsx:544
+#: builder/src/app.jsx:549
 msgid "Redo"
 msgstr ""
 
-#: builder/src/app.jsx:545
+#: builder/src/app.jsx:550
 msgid "Ctrl+Shift+Z"
 msgstr ""
 
-#: builder/src/app.jsx:557
+#: builder/src/app.jsx:562
 msgid "Submit button text, what visitors see after they submit, schedule and entry limits"
 msgstr ""
 
-#: builder/src/app.jsx:567
+#: builder/src/app.jsx:572
 msgid "Every setting of this form: emails, layout, save and continue, popup, payments, integrations and more"
 msgstr ""
 
-#: builder/src/app.jsx:570
-#: builder/src/app.jsx:921
-#: builder/src/app.jsx:929
+#: builder/src/app.jsx:575
+#: builder/src/app.jsx:930
+#: builder/src/app.jsx:938
 msgid "All settings"
 msgstr ""
 
-#: builder/src/app.jsx:590
+#: builder/src/app.jsx:595
 msgid "Copy the shortcode that puts this form on a page or post"
 msgstr ""
 
-#: builder/src/app.jsx:593
+#: builder/src/app.jsx:598
 msgid "Copied"
 msgstr ""
 
-#: builder/src/app.jsx:594
+#: builder/src/app.jsx:599
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
-#: builder/src/app.jsx:597
+#: builder/src/app.jsx:602
 msgid "Copy shortcode"
 msgstr ""
 
-#: builder/src/app.jsx:605
+#: builder/src/app.jsx:610
 msgid "Make a draft page holding this form and open it. Save your changes first."
 msgstr ""
 
-#: builder/src/app.jsx:615
-#: builder/src/app.jsx:628
+#: builder/src/app.jsx:620
+#: builder/src/app.jsx:633
 msgid "Set up the emails sent when this form is submitted"
 msgstr ""
 
-#: builder/src/app.jsx:636
+#: builder/src/app.jsx:641
 msgid "Open in block editor"
 msgstr ""
 
-#: builder/src/app.jsx:643
+#: builder/src/app.jsx:648
 msgid "Describe your form and let AI draft the fields (opens the block editor)"
 msgstr ""
 
-#: builder/src/app.jsx:646
+#: builder/src/app.jsx:651
 msgid "Draft with AI"
 msgstr ""
 
-#: builder/src/app.jsx:652
+#: builder/src/app.jsx:657
 msgid "Form status"
 msgstr ""
 
-#: builder/src/app.jsx:659
+#: builder/src/app.jsx:665
 msgid "Draft"
 msgstr ""
 
-#: builder/src/app.jsx:661
+#: builder/src/app.jsx:665
+msgid "Save as draft"
+msgstr ""
+
+#: builder/src/app.jsx:669
 msgid "Published"
 msgstr ""
 
-#: builder/src/app.jsx:665
+#: builder/src/app.jsx:669
+msgid "Publish when saved"
+msgstr ""
+
+#: builder/src/app.jsx:674
 msgid "Save form"
 msgstr ""
 
-#: builder/src/app.jsx:673
+#: builder/src/app.jsx:682
 msgid "This form was saved in a format the builder can't open, so its fields don't show here. It still works on your site, and saving is turned off so nothing gets overwritten."
 msgstr ""
 
-#: builder/src/app.jsx:690
+#: builder/src/app.jsx:699
 msgid "This form changed somewhere else, most likely in the block editor in another tab. Your edits here have not been saved, and saving now would overwrite that change."
 msgstr ""
 
-#: builder/src/app.jsx:696
+#: builder/src/app.jsx:705
 msgid "Reload the form"
 msgstr ""
 
-#: builder/src/app.jsx:715
+#: builder/src/app.jsx:724
 msgid "Emails, layout, save and continue, popup, payments and the rest are under All settings."
 msgstr ""
 
-#: builder/src/app.jsx:717
+#: builder/src/app.jsx:726
 msgid "Open All settings"
 msgstr ""
 
-#: builder/src/app.jsx:834
+#: builder/src/app.jsx:843
 msgid "A form becomes a quiz when a Radio or Dropdown field has a correct answer (pick it in the field's settings). Visitors see their score after sending it."
 msgstr ""
 
-#: builder/src/app.jsx:838
+#: builder/src/app.jsx:847
 msgid "Negative marking, e.g. 0.25. 0 = none. Unanswered questions score 0; the total can go below zero."
 msgstr ""
 
-#: builder/src/app.jsx:855
+#: builder/src/app.jsx:864
 msgid "Added under the confirmation message. To word it yourself, put {quiz_score}, {quiz_max}, {quiz_percent} or {quiz_answer_key} in the message instead."
 msgstr ""
 
-#: builder/src/app.jsx:878
+#: builder/src/app.jsx:887
 msgid "With Start quiz, visitors first see the number of questions and the time limit."
 msgstr ""
 
-#: builder/src/app.jsx:911
+#: builder/src/app.jsx:920
 msgid "These are saved with the form when you press Save form."
 msgstr ""
 
-#: builder/src/app.jsx:926
+#: builder/src/app.jsx:935
 msgid "Press Save settings at the bottom before you close this window."
 msgstr ""
 
-#: builder/src/app.jsx:958
+#: builder/src/app.jsx:967
 msgid "fields"
 msgstr ""
 
-#: builder/src/app.jsx:979
+#: builder/src/app.jsx:988
 msgid "Add a field"
 msgstr ""
 
-#: builder/src/app.jsx:981
+#: builder/src/app.jsx:990
 msgid "Click to append, or drag onto the canvas to place."
 msgstr ""
 
-#: builder/src/app.jsx:988
+#: builder/src/app.jsx:997
 msgid "Pro fields"
 msgstr ""
 
-#: builder/src/app.jsx:990
+#: builder/src/app.jsx:999
 msgid "Activate your Pro license to add these."
 msgstr ""
 
-#: builder/src/app.jsx:1002
+#: builder/src/app.jsx:1011
 msgid "Requires an active Pro license"
 msgstr ""
 

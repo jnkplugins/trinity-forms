@@ -121,14 +121,29 @@
             "Options (one per line, label | value)": [
                 "Opciones (una por l\u00ednea, etiqueta | valor)"
             ],
-            "Correct answer value (quiz \u2014 optional)": [
-                "Valor de la respuesta correcta (cuestionario, opcional)"
+            "None (not a quiz question)": [
+                "Ninguna (no es una pregunta de cuestionario)"
             ],
-            "The option value that scores points. Leave blank for non-quiz forms.": [
-                "El valor de la opci\u00f3n que suma puntos. D\u00e9jalo en blanco en formularios que no son cuestionarios."
+            "%s (not one of the choices)": [
+                "%s (no es una de las opciones)"
+            ],
+            "Correct answer (quiz)": [
+                "Respuesta correcta (cuestionario)"
+            ],
+            "This answer is not one of the choices, so nobody can get it right. Pick the right choice.": [
+                "Esta respuesta no es una de las opciones, as\u00ed que nadie puede acertarla. Elige la opci\u00f3n correcta."
+            ],
+            "Pick the choice that scores points. Leave it on None for a normal form.": [
+                "Elige la opci\u00f3n que suma puntos. D\u00e9jalo en Ninguna para un formulario normal."
             ],
             "Points": [
                 "Puntos"
+            ],
+            "Points off for a wrong answer": [
+                "Puntos que resta una respuesta incorrecta"
+            ],
+            "e.g. 0.25 for negative marking. Leave blank to use the form's Quiz setting. A question left unanswered always scores 0.": [
+                "p. ej., 0.25 para puntuaci\u00f3n negativa. D\u00e9jalo en blanco para usar el ajuste Cuestionario del formulario. Una pregunta sin responder siempre punt\u00faa 0."
             ]
         }
     }

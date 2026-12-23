@@ -846,9 +846,19 @@ class Entries {
                     $m["value"],
                     "country" === (string) $m["field_type"] ? [] : ( $labels[ $form_id ][ $m["field_id"] ] ?? [] )
                 );
-                // A total stays a plain number a spreadsheet can add up.
-                if ( "total" === (string) $m["field_type"] ) {
+                // A total, a price and a calculation stay plain numbers a
+                // spreadsheet can add up.
+                if ( in_array( (string) $m["field_type"], [ "total", "payment", "calculation" ], true ) ) {
                     $by_entry[ (int) $m["entry_id"] ][ $m["field_id"] ] = (string) $m["value"];
+                }
+                // A signature is a picture: a cell says it was signed and where to
+                // see it, never the picture's base64 text.
+                if ( "signature" === (string) $m["field_type"] && preg_match( self::SIGNATURE_DATA, trim( (string) $m["value"] ) ) ) {
+                    $by_entry[ (int) $m["entry_id"] ][ $m["field_id"] ] = sprintf(
+                        /* translators: %s: link to the entry in wp-admin. */
+                        __( "Signed (see %s)", "trinity-forms" ),
+                        admin_url( "edit.php?post_type=trinity_forms_form&page=trinity-forms-entries&entry=" . (int) $m["entry_id"] )
+                    );
                 }
             }
 
@@ -1129,7 +1139,68 @@ class Entries {
         return $out;
     }
 
-    public static function display_value( string $type, $raw, array $map = [], bool $html = false ): string {
+    /**
+     * A Price (payment field) as money in its currency, a Calculation in the
+     * site's number format with its own prefix and suffix. Null for anything
+     * else, or an answer that is not a number.
+     *
+     * @param mixed               $value
+     * @param array<string,mixed> $field
+     */
+    public static function amount_text( string $type, $value, array $field = [] ): ?string {
+        if ( ! in_array( $type, [ "payment", "calculation" ], true ) || ! is_scalar( $value ) || ! is_numeric( trim( (string) $value ) ) ) {
+            return null;
+        }
+        $number = (float) trim( (string) $value );
+        if ( "payment" === $type ) {
+            return Fields\Field_Pricing_Base::money( $number, (string) ( $field["currency"] ?? "" ) );
+        }
+        if ( isset( $field["decimals"] ) && "" !== (string) $field["decimals"] ) {
+            $decimals = max( 0, min( 10, (int) $field["decimals"] ) );
+        } else {
+            $plain    = trim( (string) $value );
+            $dot      = strpos( $plain, "." );
+            $decimals = false === $dot ? 0 : min( 10, strlen( substr( $plain, $dot + 1 ) ) );
+        }
+        return (string) ( $field["prefix"] ?? "" ) . number_format_i18n( $number, $decimals ) . (string) ( $field["suffix"] ?? "" );
+    }
+
+    /** A drawn signature as the Signature field stores it. */
+    public const SIGNATURE_DATA = '#^data:image/(png|jpe?g);base64,[A-Za-z0-9+/=]+$#';
+
+    /**
+     * A signature answer. It is stored as a PNG data URL, which printed as
+     * thousands of characters of base64 on the entry screen, in Print, the PDF
+     * and the emails. HTML shows the drawing; text says "Signed" (a spreadsheet
+     * or a plain-text reading has no use for the picture's bytes). An address
+     * (a signature file kept by an importer) stays a link.
+     */
+    public static function signature_display( string $value, bool $html ): string {
+        $value = trim( $value );
+        if ( "" === $value ) {
+            return "";
+        }
+        if ( preg_match( self::SIGNATURE_DATA, $value ) ) {
+            if ( ! $html ) {
+                return __( "Signed", "trinity-forms" );
+            }
+            // esc_url() drops data: addresses; the pattern above allows only
+            // base64 characters, and esc_attr() covers the rest.
+            return '<img class="trinity-forms-signature-image" src="' . esc_attr( $value ) . '" alt="' . esc_attr__( "Signature", "trinity-forms" ) . '" width="300" style="max-width:100%;height:auto;border:1px solid #dcdcde;background:#fff;" />';
+        }
+        if ( preg_match( '#^https?://#i', $value ) ) {
+            return $html ? '<a href="' . esc_url( $value ) . '" target="_blank" rel="noopener">' . esc_html__( "Signature", "trinity-forms" ) . "</a>" : $value;
+        }
+        return $html ? esc_html( $value ) : $value;
+    }
+
+    /**
+     * @param array<string,mixed> $field The field's settings, when the caller knows
+     *                                   the form (Form_Manager::display_configs()):
+     *                                   a Price's currency, a Calculation's prefix,
+     *                                   suffix and decimals.
+     */
+    public static function display_value( string $type, $raw, array $map = [], bool $html = false, array $field = [] ): string {
         // A field type with an answer shape of its own (Pro's survey fields) says
         // how it reads. Returned HTML must already be escaped.
         $pre = apply_filters( "trinity_forms_display_value", null, $type, $raw, $map, $html );
@@ -1144,9 +1215,20 @@ class Entries {
             }
         }
 
+        // Amounts read as amounts: "Price: 49" and "Your price: 2000" became
+        // "$49.00" and "$2,000" (stored values stay plain numbers).
+        $amount = self::amount_text( $type, $value, $field );
+        if ( null !== $amount ) {
+            return $html ? esc_html( $amount ) : $amount;
+        }
+
         if ( "total" === $type && is_scalar( $value ) && is_numeric( (string) $value ) ) {
             $text = Fields\Field_Pricing_Base::money( (float) $value );
             return $html ? esc_html( $text ) : $text;
+        }
+
+        if ( "signature" === $type && is_scalar( $value ) ) {
+            return self::signature_display( (string) $value, $html );
         }
 
         if ( "consent" === $type ) {
@@ -1471,17 +1553,21 @@ class Entries {
         ), ARRAY_A );
         $form_of = array_map( "intval", array_column( (array) $form_of, "form_id", "id" ) );
         $labels  = [];
+        $amounts = [];
 
         $out = [];
         foreach ( (array) $rows as $r ) {
             $form_id = (int) ( $form_of[ (int) $r["entry_id"] ] ?? 0 );
             if ( ! isset( $labels[ $form_id ] ) ) {
-                $labels[ $form_id ] = Form_Manager::choice_labels( $form_id );
+                $labels[ $form_id ]  = Form_Manager::choice_labels( $form_id );
+                $amounts[ $form_id ] = Form_Manager::display_configs( $form_id );
             }
             $out[ (int) $r["entry_id"] ][ $r["field_id"] ] = self::display_value(
                 (string) $r["field_type"],
                 (string) $r["value"],
-                $labels[ $form_id ][ $r["field_id"] ] ?? []
+                $labels[ $form_id ][ $r["field_id"] ] ?? [],
+                false,
+                $amounts[ $form_id ][ $r["field_id"] ] ?? []
             );
         }
         return $out;

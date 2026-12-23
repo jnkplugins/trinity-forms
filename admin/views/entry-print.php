@@ -86,6 +86,7 @@ h2{font-size:1.05rem;margin:1.5rem 0 .5rem;border-bottom:1px solid #ddd;padding-
     $form_id       = (int) $entry["form_id"];
     $form_title    = get_the_title( $form_id );
     $choice_labels = Form_Manager::choice_labels( $form_id );
+    $amount_fields = Form_Manager::display_configs( $form_id );
     $ip            = ! empty( $entry["ip_address"] ) ? @inet_ntop( $entry["ip_address"] ) : "";
     $notes         = Entry_Notes::for_entry( $entry_id );
     $meta          = $wpdb->get_results( $wpdb->prepare(
@@ -117,7 +118,7 @@ h2{font-size:1.05rem;margin:1.5rem 0 .5rem;border-bottom:1px solid #ddd;padding-
             ?>
             <tr>
                 <th><?php echo esc_html( $m["field_label"] ?: $m["field_id"] ); ?></th>
-                <td><?php echo \TrinityForms\Entries::display_value( (string) $m["field_type"], $m["value"], $map, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- display_value() escapes its output. ?></td>
+                <td><?php echo \TrinityForms\Entries::display_value( (string) $m["field_type"], $m["value"], $map, true, $amount_fields[ $m["field_id"] ] ?? [] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- display_value() escapes its output. ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

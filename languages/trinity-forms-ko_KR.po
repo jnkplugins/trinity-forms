@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.8.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-21T10:21:42+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:38:42+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:35+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Korean\n"
@@ -39,7 +39,7 @@ msgstr "<strong>%s Pro가 켜졌습니다.</strong> 감사합니다! 이 사이�
 msgid "<strong>%s Pro is installed, but no Pro license is active on this site.</strong> Enter your license key to switch on the Pro tools."
 msgstr "<strong>%s Pro가 설치되었지만 이 사이트에 활성화된 Pro 라이선스가 없습니다.</strong> Pro 도구를 켜려면 라이선스 키를 입력하세요."
 
-#: pro/licensorpro-client/licensorpro-client.php:870 builder/src/app.jsx:992
+#: pro/licensorpro-client/licensorpro-client.php:870 builder/src/app.jsx:1001
 msgid "Enter license key"
 msgstr "라이선스 키 입력"
 
@@ -330,7 +330,7 @@ msgid "renewal payment failed, Pro tools stay on until %s"
 msgstr "갱신 결제 실패, Pro 도구는 %s까지 계속 켜져 있습니다"
 
 #: pro/licensorpro-client/licensorpro-client.php:2214
-#: admin/views/entries-list.php:414 admin/views/entry-detail.php:402
+#: admin/views/entries-list.php:414 admin/views/entry-detail.php:403
 #: includes/class-entries.php:683 includes/class-my-submissions.php:54
 msgid "Status"
 msgstr "상태"
@@ -593,14 +593,14 @@ msgstr "양식"
 
 #: admin/class-admin-ui.php:61 includes/class-templates.php:24
 #: includes/class-templates.php:25 includes/class-templates.php:214
-#: builder/src/app.jsx:550
+#: builder/src/app.jsx:555
 msgid "Templates"
 msgstr "템플릿"
 
 #: admin/class-admin-ui.php:62 admin/class-admin-ui.php:298
 #: admin/class-admin.php:206 admin/class-admin.php:207
 #: admin/class-forms-list.php:77 admin/views/entries-list.php:155
-#: admin/views/import.php:115 includes/class-entries.php:919
+#: admin/views/import.php:115 includes/class-entries.php:929
 msgid "Entries"
 msgstr "항목"
 
@@ -655,7 +655,7 @@ msgstr "도움말"
 
 #: admin/class-admin-ui.php:156 admin/class-admin.php:85
 #: admin/class-admin.php:222 admin/class-admin.php:223
-#: admin/views/settings.php:27 builder/src/app.jsx:560
+#: admin/views/settings.php:27 builder/src/app.jsx:565
 msgid "Settings"
 msgstr "설정"
 
@@ -668,7 +668,7 @@ msgid "Show entries on your site as a table, a list or cards. Put a View on any 
 msgstr "사이트에 항목을 표, 목록 또는 카드로 표시합니다. 숏코드로 어떤 페이지에든 뷰를 넣을 수 있습니다."
 
 #: admin/class-admin-ui.php:253 admin/class-forms-list.php:61
-#: builder/src/app.jsx:938
+#: builder/src/app.jsx:947
 msgid "Start from a template"
 msgstr "템플릿으로 시작하기"
 
@@ -752,7 +752,7 @@ msgstr "일반"
 
 #: admin/class-admin.php:344
 msgid "Protection"
-msgstr ""
+msgstr "보호"
 
 #: admin/class-admin.php:345 admin/views/upgrade.php:28
 #: includes/class-pro-absent.php:113
@@ -761,11 +761,11 @@ msgstr "결제"
 
 #: admin/class-admin.php:350
 msgid "Email & alerts"
-msgstr ""
+msgstr "이메일 및 알림"
 
 #: admin/class-admin.php:351
 msgid "CAPTCHA"
-msgstr ""
+msgstr "CAPTCHA"
 
 #: admin/class-admin.php:352
 msgid "Spam rules"
@@ -797,7 +797,7 @@ msgstr "중단된 양식"
 
 #: admin/class-admin.php:359
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 #: admin/class-admin.php:360
 msgid "PDF fonts"
@@ -805,7 +805,7 @@ msgstr "PDF 글꼴"
 
 #: admin/class-admin.php:361
 msgid "Data & privacy"
-msgstr ""
+msgstr "데이터 및 개인정보"
 
 #: admin/class-admin.php:362 admin/views/settings.php:250
 msgid "License"
@@ -813,19 +813,19 @@ msgstr "라이선스"
 
 #: admin/class-admin.php:365
 msgid "Find a setting…"
-msgstr ""
+msgstr "설정 찾기…"
 
 #: admin/class-admin.php:366
 msgid "No setting matches."
-msgstr ""
+msgstr "일치하는 설정이 없습니다."
 
 #: admin/class-admin.php:367
 msgid "Unsaved changes"
-msgstr ""
+msgstr "저장되지 않은 변경 사항"
 
 #: admin/class-admin.php:368
 msgid "You have unsaved changes. Leave anyway?"
-msgstr ""
+msgstr "저장되지 않은 변경 사항이 있습니다. 그래도 나가시겠습니까?"
 
 #. translators: %s: feedback type (bug report, feature request, …).
 #: admin/class-admin.php:528
@@ -901,10 +901,10 @@ msgstr "Trinity Forms 설정"
 
 #: admin/class-form-editor.php:122
 msgid "Basics"
-msgstr ""
+msgstr "기본"
 
-#: admin/class-form-editor.php:124 builder/src/app.jsx:618
-#: builder/src/app.jsx:631
+#: admin/class-form-editor.php:124 builder/src/app.jsx:623
+#: builder/src/app.jsx:636
 msgid "Notifications"
 msgstr "알림"
 
@@ -918,65 +918,65 @@ msgstr "레이아웃"
 
 #: admin/class-form-editor.php:127
 msgid "Rules"
-msgstr ""
+msgstr "규칙"
 
-#: admin/class-form-editor.php:128 builder/src/app.jsx:767
+#: admin/class-form-editor.php:128 builder/src/app.jsx:776
 msgid "Restrictions"
 msgstr "제한"
 
-#: admin/class-form-editor.php:129 builder/src/app.jsx:832
+#: admin/class-form-editor.php:129 builder/src/app.jsx:841
 msgid "Quiz"
-msgstr ""
+msgstr "퀴즈"
 
-#: admin/class-form-editor.php:141 builder/src/app.jsx:722
+#: admin/class-form-editor.php:141 builder/src/app.jsx:731
 msgid "Submit button text"
 msgstr "제출 버튼 텍스트"
 
 #: admin/class-form-editor.php:142 admin/class-form-editor.php:358
-#: includes/class-form-basics.php:48 includes/class-form-manager.php:325
+#: includes/class-form-basics.php:48 includes/class-form-manager.php:355
 #: includes/class-gf-importer.php:231 public/class-form-renderer.php:166
-#: builder/src/app.jsx:724
+#: builder/src/app.jsx:733
 msgid "Submit"
 msgstr "제출"
 
-#: admin/class-form-editor.php:144 builder/src/app.jsx:728
+#: admin/class-form-editor.php:144 builder/src/app.jsx:737
 msgid "After submit"
 msgstr "제출 후"
 
-#: admin/class-form-editor.php:146 builder/src/app.jsx:731
+#: admin/class-form-editor.php:146 builder/src/app.jsx:740
 msgid "Show a message"
 msgstr "메시지 표시"
 
-#: admin/class-form-editor.php:147 builder/src/app.jsx:732
+#: admin/class-form-editor.php:147 builder/src/app.jsx:741
 msgid "Go to a page"
 msgstr "페이지로 이동"
 
-#: admin/class-form-editor.php:148 builder/src/app.jsx:733
+#: admin/class-form-editor.php:148 builder/src/app.jsx:742
 msgid "Go to a URL"
 msgstr "URL로 이동"
 
 #: admin/class-form-editor.php:150 includes/importers/class-formidable.php:238
 #: includes/importers/class-forminator.php:232
-#: includes/importers/class-wpforms.php:517 builder/src/app.jsx:739
+#: includes/importers/class-wpforms.php:517 builder/src/app.jsx:748
 msgid "Confirmation message"
 msgstr "확인 메시지"
 
 #: admin/class-form-editor.php:151 includes/class-confirmations.php:46
-#: includes/class-form-manager.php:327 builder/src/app.jsx:741
+#: includes/class-form-manager.php:357 builder/src/app.jsx:750
 msgid "Thank you!"
 msgstr "감사합니다!"
 
 #: admin/class-form-editor.php:152 admin/class-form-editor.php:930
-#: builder/src/app.jsx:747
+#: builder/src/app.jsx:756
 msgid "Page"
 msgstr "페이지"
 
 #: admin/class-form-editor.php:154 admin/class-form-qr.php:173
-#: builder/src/app.jsx:750
+#: builder/src/app.jsx:759
 msgid "Choose a page"
 msgstr "페이지 선택"
 
-#: admin/class-form-editor.php:159 builder/src/app.jsx:758
+#: admin/class-form-editor.php:159 builder/src/app.jsx:767
 msgid "Redirect URL"
 msgstr "리디렉션 URL"
 
@@ -1247,87 +1247,87 @@ msgstr "— 항상 표시 —"
 msgid "Useful for a consent checkbox that has to be ticked before the form can be sent."
 msgstr "양식을 보내기 전에 체크해야 하는 동의 체크박스에 유용합니다."
 
-#: admin/class-form-editor.php:466 builder/src/app.jsx:769
+#: admin/class-form-editor.php:466 builder/src/app.jsx:778
 msgid "Control when the form accepts submissions, and how many it takes. Leave a field blank or at 0 to leave that rule off."
 msgstr "양식이 제출을 받는 시기와 받는 개수를 설정합니다. 해당 규칙을 끄려면 필드를 비워 두거나 0으로 두세요."
 
-#: admin/class-form-editor.php:468 builder/src/app.jsx:771
+#: admin/class-form-editor.php:468 builder/src/app.jsx:780
 msgid "Schedule"
 msgstr "일정"
 
-#: admin/class-form-editor.php:470 builder/src/app.jsx:773
+#: admin/class-form-editor.php:470 builder/src/app.jsx:782
 msgid "Opens"
 msgstr "시작"
 
-#: admin/class-form-editor.php:473 builder/src/app.jsx:776
+#: admin/class-form-editor.php:473 builder/src/app.jsx:785
 msgid "Before this, visitors see the message below instead of the form. Uses your site's timezone."
 msgstr "이 시간 전에는 방문자에게 양식 대신 아래 메시지가 표시됩니다. 사이트의 시간대를 사용합니다."
 
-#: admin/class-form-editor.php:475 builder/src/app.jsx:780
+#: admin/class-form-editor.php:475 builder/src/app.jsx:789
 msgid "Message before it opens"
 msgstr "시작 전 메시지"
 
 #: admin/class-form-editor.php:476 includes/class-restrictions.php:73
-#: builder/src/app.jsx:782
+#: builder/src/app.jsx:791
 msgid "This form is not open yet."
 msgstr "이 양식은 아직 열리지 않았습니다."
 
-#: admin/class-form-editor.php:477 builder/src/app.jsx:786
+#: admin/class-form-editor.php:477 builder/src/app.jsx:795
 msgid "Closes"
 msgstr "마감"
 
-#: admin/class-form-editor.php:479 builder/src/app.jsx:792
+#: admin/class-form-editor.php:479 builder/src/app.jsx:801
 msgid "Message after it closes"
 msgstr "마감 후 메시지"
 
 #: admin/class-form-editor.php:480 includes/class-restrictions.php:81
-#: builder/src/app.jsx:794
+#: builder/src/app.jsx:803
 msgid "This form is now closed."
 msgstr "이 양식은 마감되었습니다."
 
-#: admin/class-form-editor.php:483 builder/src/app.jsx:797
+#: admin/class-form-editor.php:483 builder/src/app.jsx:806
 msgid "Entry limits"
 msgstr "항목 제한"
 
-#: admin/class-form-editor.php:485 builder/src/app.jsx:799
+#: admin/class-form-editor.php:485 builder/src/app.jsx:808
 msgid "Total entries"
 msgstr "총 항목 수"
 
-#: admin/class-form-editor.php:488 builder/src/app.jsx:799
+#: admin/class-form-editor.php:488 builder/src/app.jsx:808
 msgid "0 = unlimited. Spam and trashed entries do not count towards the limit."
 msgstr "0 = 무제한. 스팸 및 휴지통의 항목은 제한에 포함되지 않습니다."
 
-#: admin/class-form-editor.php:490 builder/src/app.jsx:800
+#: admin/class-form-editor.php:490 builder/src/app.jsx:809
 msgid "Per logged-in user"
 msgstr "로그인한 사용자당"
 
-#: admin/class-form-editor.php:492 builder/src/app.jsx:801
+#: admin/class-form-editor.php:492 builder/src/app.jsx:810
 msgid "Per IP address"
 msgstr "IP 주소당"
 
-#: admin/class-form-editor.php:495 builder/src/app.jsx:801
+#: admin/class-form-editor.php:495 builder/src/app.jsx:810
 msgid "Blunt: everyone behind one office router or mobile network shares an address."
 msgstr "대략적인 방법입니다. 같은 사무실 라우터나 모바일 네트워크를 쓰는 사람은 모두 같은 주소를 공유합니다."
 
-#: admin/class-form-editor.php:497 builder/src/app.jsx:814
+#: admin/class-form-editor.php:497 builder/src/app.jsx:823
 msgid "Message when full"
 msgstr "한도 도달 시 메시지"
 
 #: admin/class-form-editor.php:498 includes/class-restrictions.php:99
-#: builder/src/app.jsx:816
+#: builder/src/app.jsx:825
 msgid "This form is no longer accepting submissions."
 msgstr "이 양식은 더 이상 제출을 받지 않습니다."
 
-#: admin/class-form-editor.php:499 builder/src/app.jsx:820
+#: admin/class-form-editor.php:499 builder/src/app.jsx:829
 msgid "Message when you've already submitted"
 msgstr "이미 제출한 경우 메시지"
 
 #: admin/class-form-editor.php:500 includes/class-restrictions.php:110
-#: includes/class-restrictions.php:122 builder/src/app.jsx:822
+#: includes/class-restrictions.php:122 builder/src/app.jsx:831
 msgid "You have already submitted this form."
 msgstr "이미 이 양식을 제출했습니다."
 
-#: admin/class-form-editor.php:503 builder/src/app.jsx:825
+#: admin/class-form-editor.php:503 builder/src/app.jsx:834
 msgid "Poll"
 msgstr "투표"
 
@@ -1335,15 +1335,15 @@ msgstr "투표"
 msgid "Poll mode"
 msgstr "투표 모드"
 
-#: admin/class-form-editor.php:510 builder/src/app.jsx:827
+#: admin/class-form-editor.php:510 builder/src/app.jsx:836
 msgid "Poll: after a vote, show the results instead of the form"
 msgstr "투표: 투표 후 양식 대신 결과 표시"
 
-#: admin/class-form-editor.php:512 builder/src/app.jsx:828
+#: admin/class-form-editor.php:512 builder/src/app.jsx:837
 msgid "The browser remembers the vote, so there is no IP check. The results show right after voting and on later visits from the same browser. The limits above, if you set one, also show the results instead of an error."
 msgstr "투표는 브라우저가 기억하므로 IP 확인은 없습니다. 결과는 투표 직후와 같은 브라우저로 다시 방문할 때 표시됩니다. 위의 제한을 설정한 경우에도 오류 대신 결과가 표시됩니다."
 
-#: admin/class-form-editor.php:516 builder/src/app.jsx:898
+#: admin/class-form-editor.php:516 builder/src/app.jsx:907
 msgid "Who can submit"
 msgstr "제출할 수 있는 사람"
 
@@ -1351,130 +1351,130 @@ msgstr "제출할 수 있는 사람"
 msgid "Require login"
 msgstr "로그인 필요"
 
-#: admin/class-form-editor.php:523 builder/src/app.jsx:900
+#: admin/class-form-editor.php:523 builder/src/app.jsx:909
 msgid "Only logged-in users may see and submit this form"
 msgstr "로그인한 사용자만 이 양식을 보고 제출할 수 있습니다"
 
-#: admin/class-form-editor.php:526 builder/src/app.jsx:905
+#: admin/class-form-editor.php:526 builder/src/app.jsx:914
 msgid "Message for logged-out visitors"
 msgstr "로그인하지 않은 방문자용 메시지"
 
 #: admin/class-form-editor.php:527 includes/class-restrictions.php:52
-#: builder/src/app.jsx:907
+#: builder/src/app.jsx:916
 msgid "Please log in to fill in this form."
 msgstr "이 양식을 작성하려면 로그인하세요."
 
 #: admin/class-form-editor.php:536
 msgid "A form becomes a quiz when a Radio or Dropdown field has a correct answer (in the field's settings). These settings apply to the whole quiz."
-msgstr ""
+msgstr "라디오 또는 드롭다운 필드에 정답이 있으면(필드 설정에서) 양식이 퀴즈가 됩니다. 이 설정은 퀴즈 전체에 적용됩니다."
 
 #: admin/class-form-editor.php:537
 msgid "Marking"
-msgstr ""
+msgstr "채점"
 
 #: admin/class-form-editor.php:539 blocks/field-radio/index.js:37
-#: blocks/field-select/index.js:37 builder/src/app.jsx:837
+#: blocks/field-select/index.js:37 builder/src/app.jsx:846
 #: builder/src/field-panel.jsx:129
 msgid "Points off for a wrong answer"
-msgstr ""
+msgstr "오답 시 감점"
 
 #: admin/class-form-editor.php:542
 msgid "Negative marking, e.g. 0.25. 0 = none. A question left unanswered scores 0, and the total can go below zero. A field's own value overrides this."
-msgstr ""
+msgstr "감점, 예: 0.25. 0 = 없음. 답하지 않은 문제는 0점이며 총점은 0 아래로 내려갈 수 있습니다. 필드에 따로 정한 값이 우선합니다."
 
-#: admin/class-form-editor.php:544 admin/views/entry-detail.php:308
+#: admin/class-form-editor.php:544 admin/views/entry-detail.php:309
 msgid "Answer key"
-msgstr ""
+msgstr "정답표"
 
-#: admin/class-form-editor.php:549 builder/src/app.jsx:844
+#: admin/class-form-editor.php:549 builder/src/app.jsx:853
 msgid "Show the correct answers in {quiz_answer_key}"
-msgstr ""
+msgstr "{quiz_answer_key}에 정답 표시"
 
 #: admin/class-form-editor.php:551
 msgid "Put {quiz_answer_key} in the confirmation message or an email to list every question with the answer given. Unticked, it shows only right or wrong."
-msgstr ""
+msgstr "확인 메시지나 이메일에 {quiz_answer_key}를 넣으면 모든 문제와 제출한 답이 표시됩니다. 체크하지 않으면 맞음/틀림만 표시됩니다."
 
 #: admin/class-form-editor.php:553
 msgid "Question numbers"
-msgstr ""
+msgstr "문제 번호"
 
-#: admin/class-form-editor.php:557 builder/src/app.jsx:849
+#: admin/class-form-editor.php:557 builder/src/app.jsx:858
 msgid "Number the questions (1., 2., 3. …)"
-msgstr ""
+msgstr "문제에 번호 매기기(1., 2., 3. …)"
 
 #: admin/class-form-editor.php:559 admin/views/assistants.php:240
 msgid "Result"
 msgstr "결과"
 
-#: admin/class-form-editor.php:563 builder/src/app.jsx:854
+#: admin/class-form-editor.php:563 builder/src/app.jsx:863
 msgid "Show the score and the answer key after the quiz is sent"
-msgstr ""
+msgstr "퀴즈 제출 후 점수와 정답표 표시"
 
 #: admin/class-form-editor.php:565
 msgid "Added under the confirmation message. To word it yourself, use these tags in the message instead (this is then skipped): {quiz_score}, {quiz_max}, {quiz_percent}, {quiz_correct}, {quiz_wrong}, {quiz_blank}, {quiz_time}, {quiz_answer_key}."
-msgstr ""
+msgstr "확인 메시지 아래에 추가됩니다. 직접 문구를 쓰려면 메시지에 다음 태그를 넣으세요(그러면 이 문구는 생략됩니다): {quiz_score}, {quiz_max}, {quiz_percent}, {quiz_correct}, {quiz_wrong}, {quiz_blank}, {quiz_time}, {quiz_answer_key}."
 
 #: admin/class-form-editor.php:569
 msgid "Time limit"
-msgstr ""
+msgstr "제한 시간"
 
-#: admin/class-form-editor.php:571 builder/src/app.jsx:862
+#: admin/class-form-editor.php:571 builder/src/app.jsx:871
 msgid "Time limit (minutes)"
-msgstr ""
+msgstr "제한 시간(분)"
 
-#: admin/class-form-editor.php:574 builder/src/app.jsx:863
+#: admin/class-form-editor.php:574 builder/src/app.jsx:872
 msgid "0 = no limit. 180 is a 3-hour test. When time runs out, the answers given so far are sent and scored."
-msgstr ""
+msgstr "0 = 제한 없음. 180은 3시간짜리 시험입니다. 시간이 끝나면 그때까지의 답이 제출되어 채점됩니다."
 
 #: admin/class-form-editor.php:576
 msgid "Countdown"
-msgstr ""
+msgstr "카운트다운"
 
-#: admin/class-form-editor.php:580 builder/src/app.jsx:870
+#: admin/class-form-editor.php:580 builder/src/app.jsx:879
 msgid "Show the time left (h:mm:ss) at the top of the quiz"
-msgstr ""
+msgstr "퀴즈 상단에 남은 시간(h:mm:ss) 표시"
 
-#: admin/class-form-editor.php:582 builder/src/app.jsx:877
+#: admin/class-form-editor.php:582 builder/src/app.jsx:886
 msgid "Timer starts"
-msgstr ""
+msgstr "타이머 시작"
 
-#: admin/class-form-editor.php:584 builder/src/app.jsx:881
+#: admin/class-form-editor.php:584 builder/src/app.jsx:890
 msgid "When the visitor presses Start quiz"
-msgstr ""
+msgstr "방문자가 퀴즈 시작을 누를 때"
 
-#: admin/class-form-editor.php:585 builder/src/app.jsx:882
+#: admin/class-form-editor.php:585 builder/src/app.jsx:891
 msgid "As soon as the page opens"
-msgstr ""
+msgstr "페이지가 열리면 바로"
 
 #: admin/class-form-editor.php:587
 msgid "With Start quiz, visitors first see the number of questions and the time limit, and the questions show when they press it."
-msgstr ""
+msgstr "퀴즈 시작을 선택하면 방문자는 먼저 문제 수와 제한 시간을 보고, 버튼을 누르면 문제가 나타납니다."
 
 #: admin/class-form-editor.php:589
 msgid "Order"
-msgstr ""
+msgstr "순서"
 
 #: admin/class-form-editor.php:591
 msgid "Shuffle"
-msgstr ""
+msgstr "섞기"
 
-#: admin/class-form-editor.php:595 builder/src/app.jsx:887
+#: admin/class-form-editor.php:595 builder/src/app.jsx:896
 msgid "Shuffle the order of the questions (within each page)"
-msgstr ""
+msgstr "문제 순서 섞기(각 페이지 안에서)"
 
-#: admin/class-form-editor.php:598 builder/src/app.jsx:892
+#: admin/class-form-editor.php:598 builder/src/app.jsx:901
 msgid "Shuffle the answer options of each question"
-msgstr ""
+msgstr "문제마다 보기 순서 섞기"
 
 #: admin/class-form-editor.php:599
 msgid "Each visitor gets their own order, even on a cached page. Marks are not affected."
-msgstr ""
+msgstr "캐시된 페이지에서도 방문자마다 순서가 따로 정해집니다. 점수에는 영향이 없습니다."
 
 #. translators: 1: opening link tag, 2: closing link tag.
 #: admin/class-form-editor.php:610
 #, php-format
 msgid "Need a time limit with a countdown, or shuffled questions? %1$sSee what Pro adds%2$s."
-msgstr ""
+msgstr "카운트다운이 있는 제한 시간이나 문제 섞기가 필요하신가요? %1$sPro 기능 보기%2$s."
 
 #: admin/class-form-editor.php:738
 msgid "Rule"
@@ -2073,7 +2073,7 @@ msgstr "아직 요청이 없습니다."
 msgid "When"
 msgstr "조건"
 
-#: admin/views/assistants.php:240 admin/views/entry-detail.php:442
+#: admin/views/assistants.php:240 admin/views/entry-detail.php:443
 msgid "User"
 msgstr "사용자"
 
@@ -2081,7 +2081,7 @@ msgstr "사용자"
 msgid "Asked"
 msgstr "요청 내용"
 
-#: admin/views/assistants.php:250 builder/src/app.jsx:914
+#: admin/views/assistants.php:250 builder/src/app.jsx:923
 msgid "Done"
 msgstr "완료"
 
@@ -2229,7 +2229,7 @@ msgid "Filter entries"
 msgstr "항목 필터"
 
 #: admin/views/entries-list.php:273 admin/views/entries-list.php:399
-#: admin/views/entry-detail.php:385 admin/views/import.php:113
+#: admin/views/entry-detail.php:386 admin/views/import.php:113
 #: includes/class-beaver-builder.php:39 includes/class-beaver-builder.php:58
 #: includes/class-classic-editor.php:81 includes/class-form-widget.php:103
 #: includes/class-my-submissions.php:53 includes/class-my-submissions.php:59
@@ -2244,7 +2244,7 @@ msgid "All forms"
 msgstr "모든 양식"
 
 #: admin/views/entries-list.php:282 admin/views/entries-list.php:415
-#: admin/views/entry-detail.php:405
+#: admin/views/entry-detail.php:406
 msgid "Payment"
 msgstr "결제"
 
@@ -2365,10 +2365,10 @@ msgstr "항목"
 
 #: admin/views/entries-list.php:405
 msgid "Score"
-msgstr ""
+msgstr "점수"
 
-#: admin/views/entries-list.php:413 admin/views/entry-detail.php:400
-#: admin/views/entry-detail.php:514
+#: admin/views/entries-list.php:413 admin/views/entry-detail.php:401
+#: admin/views/entry-detail.php:515
 msgid "Submitted"
 msgstr "제출됨"
 
@@ -2457,7 +2457,7 @@ msgstr "읽지 않음:"
 #. translators: %d: entry ID.
 #. translators: %d: numeric entry ID.
 #: admin/views/entries-list.php:487 admin/views/entry-detail.php:145
-#: admin/views/entry-print.php:57 admin/views/entry-print.php:97
+#: admin/views/entry-print.php:57 admin/views/entry-print.php:98
 #, php-format
 msgid "Entry #%d"
 msgstr "항목 #%d"
@@ -2490,7 +2490,7 @@ msgstr "읽지 않음 표시"
 
 #: admin/views/entries-list.php:528
 msgid "late"
-msgstr ""
+msgstr "시간 초과"
 
 #: admin/views/entries-list.php:567
 msgid "This form does not take payments"
@@ -2630,110 +2630,110 @@ msgstr "테스트 이메일 보내기"
 msgid "Answers"
 msgstr "답변"
 
-#: admin/views/entry-detail.php:289 includes/class-scoring.php:296
+#: admin/views/entry-detail.php:290 includes/class-scoring.php:296
 #: includes/class-scoring.php:302
 msgid "Not answered"
 msgstr "답변 없음"
 
-#: admin/views/entry-detail.php:315
+#: admin/views/entry-detail.php:316
 msgid "Files"
 msgstr "파일"
 
-#: admin/views/entry-detail.php:321 admin/views/entry-detail.php:323
+#: admin/views/entry-detail.php:322 admin/views/entry-detail.php:324
 #: admin/views/transfer.php:61 includes/class-export-columns.php:127
 msgid "Download"
 msgstr "다운로드"
 
-#: admin/views/entry-detail.php:332 admin/views/entry-print.php:127
+#: admin/views/entry-detail.php:333 admin/views/entry-print.php:128
 #: includes/class-templates.php:95
 msgid "Notes"
 msgstr "메모"
 
-#: admin/views/entry-detail.php:333
+#: admin/views/entry-detail.php:334
 msgid "Private to your team. Never emailed or shown to the person who sent this."
 msgstr "팀 내부 전용입니다. 이 내용을 보낸 사람에게 이메일로 보내거나 표시하지 않습니다."
 
-#: admin/views/entry-detail.php:351
+#: admin/views/entry-detail.php:352
 msgid "Delete this note?"
 msgstr "이 메모를 삭제할까요?"
 
-#: admin/views/entry-detail.php:351
+#: admin/views/entry-detail.php:352
 msgid "Delete"
 msgstr "삭제"
 
-#: admin/views/entry-detail.php:364
+#: admin/views/entry-detail.php:365
 msgid "Add a note"
 msgstr "메모 추가"
 
-#: admin/views/entry-detail.php:365
+#: admin/views/entry-detail.php:366
 msgid "Add a note…"
 msgstr "메모 추가…"
 
-#: admin/views/entry-detail.php:366
+#: admin/views/entry-detail.php:367
 msgid "Add note"
 msgstr "메모 추가"
 
-#: admin/views/entry-detail.php:383
+#: admin/views/entry-detail.php:384
 msgid "Details"
 msgstr "세부 정보"
 
-#: admin/views/entry-detail.php:397
+#: admin/views/entry-detail.php:398
 msgid "Form deleted"
 msgstr "삭제된 양식"
 
-#: admin/views/entry-detail.php:412
+#: admin/views/entry-detail.php:413
 msgid "Transaction ID"
 msgstr "거래 ID"
 
-#: admin/views/entry-detail.php:422 includes/class-entries.php:724
+#: admin/views/entry-detail.php:423 includes/class-entries.php:724
 #: includes/class-scoring.php:226
 msgid "Quiz score"
 msgstr "퀴즈 점수"
 
-#: admin/views/entry-detail.php:431
+#: admin/views/entry-detail.php:432
 msgid "Time taken"
-msgstr ""
+msgstr "소요 시간"
 
-#: admin/views/entry-detail.php:434 includes/class-entries.php:730
+#: admin/views/entry-detail.php:435 includes/class-entries.php:730
 msgid "Sent after the time limit"
-msgstr ""
+msgstr "제한 시간 이후 제출됨"
 
-#: admin/views/entry-detail.php:443 includes/class-entry-notes.php:134
+#: admin/views/entry-detail.php:444 includes/class-entry-notes.php:134
 #: includes/class-form-revisions.php:289
 msgid "Deleted user"
 msgstr "삭제된 사용자"
 
-#: admin/views/entry-detail.php:451
+#: admin/views/entry-detail.php:452
 msgid "Created post"
 msgstr "생성된 글"
 
-#: admin/views/entry-detail.php:457 includes/class-entries.php:767
+#: admin/views/entry-detail.php:458 includes/class-entries.php:767
 #: includes/class-entries.php:779 includes/class-export-columns.php:35
 #: includes/class-merge-tags.php:42 includes/class-privacy.php:59
 msgid "IP address"
 msgstr "IP 주소"
 
-#: admin/views/entry-detail.php:457
+#: admin/views/entry-detail.php:458
 msgid "Not stored"
 msgstr "저장 안 함"
 
-#: admin/views/entry-detail.php:459
+#: admin/views/entry-detail.php:460
 msgid "Sent from"
 msgstr "보낸 위치"
 
-#: admin/views/entry-detail.php:463
+#: admin/views/entry-detail.php:464
 msgid "Came from"
 msgstr "유입 경로"
 
-#: admin/views/entry-detail.php:474 includes/class-privacy.php:62
+#: admin/views/entry-detail.php:475 includes/class-privacy.php:62
 msgid "Browser"
 msgstr "브라우저"
 
-#: admin/views/entry-detail.php:486
+#: admin/views/entry-detail.php:487
 msgid "Activity"
 msgstr "활동"
 
-#: admin/views/entry-detail.php:513 includes/class-logger.php:30
+#: admin/views/entry-detail.php:514 includes/class-logger.php:30
 msgid "entry"
 msgstr "항목"
 
@@ -3091,7 +3091,7 @@ msgstr "기본값은 꺼짐입니다. 개별 양식도 일반 설정에서 켤 �
 
 #: admin/views/settings.php:210
 msgid "Danger zone"
-msgstr ""
+msgstr "위험 구역"
 
 #: admin/views/settings.php:212
 msgid "Delete data on uninstall"
@@ -3609,12 +3609,12 @@ msgstr "숫자"
 msgid "Option"
 msgstr "옵션"
 
-#: includes/class-block-defaults.php:51 public/class-form-renderer.php:346
-#: public/class-form-renderer.php:412
+#: includes/class-block-defaults.php:51 public/class-form-renderer.php:352
+#: public/class-form-renderer.php:418
 msgid "Next"
 msgstr "다음"
 
-#: includes/class-block-defaults.php:52 public/class-form-renderer.php:412
+#: includes/class-block-defaults.php:52 public/class-form-renderer.php:418
 msgid "Back"
 msgstr "뒤로"
 
@@ -3690,7 +3690,8 @@ msgstr "항목"
 msgid "Add item"
 msgstr "항목 추가"
 
-#: includes/class-block-defaults.php:71 includes/class-pro-absent.php:46
+#: includes/class-block-defaults.php:71 includes/class-entries.php:1189
+#: includes/class-entries.php:1192 includes/class-pro-absent.php:46
 msgid "Signature"
 msgstr "서명"
 
@@ -3758,20 +3759,20 @@ msgstr "날짜와 시간을 고르세요"
 msgid "Choose"
 msgstr "선택"
 
-#: includes/class-builder-rest.php:274
+#: includes/class-builder-rest.php:277
 msgid "This form can't be edited in the builder. Your form is unchanged."
 msgstr "이 양식은 빌더에서 편집할 수 없습니다. 양식은 변경되지 않았습니다."
 
-#: includes/class-builder-rest.php:290
+#: includes/class-builder-rest.php:293
 msgid "This form changed since you opened it. Reload before saving."
 msgstr "양식을 연 뒤에 변경되었습니다. 저장하기 전에 새로고침하세요."
 
-#: includes/class-builder-rest.php:326
+#: includes/class-builder-rest.php:329
 msgid "You are not allowed to publish this form."
 msgstr "이 양식을 게시할 권한이 없습니다."
 
 #. translators: %s: the field's label.
-#: includes/class-builder-rest.php:431
+#: includes/class-builder-rest.php:435
 #, php-format
 msgid "The field \"%s\" has no field ID. Give it one in the field's settings, using English letters (a-z), digits and underscores."
 msgstr "\"%s\" 필드에 필드 ID가 없습니다. 필드 설정에서 영문자(a-z), 숫자, 밑줄로 ID를 지정하세요."
@@ -3943,25 +3944,35 @@ msgstr "퀴즈 최고 가능 점수"
 
 #: includes/class-entries.php:726 includes/class-scoring.php:229
 msgid "Correct answers"
-msgstr ""
+msgstr "정답 수"
 
 #: includes/class-entries.php:727 includes/class-scoring.php:230
 msgid "Wrong answers"
-msgstr ""
+msgstr "오답 수"
 
 #: includes/class-entries.php:728
 msgid "Unanswered"
-msgstr ""
+msgstr "무응답"
 
 #: includes/class-entries.php:729
 msgid "Time taken (seconds)"
-msgstr ""
+msgstr "소요 시간(초)"
 
-#: includes/class-entries.php:1154 includes/class-templates.php:100
+#. translators: %s: link to the entry in wp-admin.
+#: includes/class-entries.php:859
+#, php-format
+msgid "Signed (see %s)"
+msgstr "서명됨 (%s 참고)"
+
+#: includes/class-entries.php:1185
+msgid "Signed"
+msgstr "서명됨"
+
+#: includes/class-entries.php:1236 includes/class-templates.php:100
 msgid "Yes"
 msgstr "예"
 
-#: includes/class-entries.php:1154 includes/class-templates.php:100
+#: includes/class-entries.php:1236 includes/class-templates.php:100
 msgid "No"
 msgstr "아니요"
 
@@ -4043,7 +4054,7 @@ msgid "Visual Builder"
 msgstr "비주얼 빌더"
 
 #: includes/class-form-builder.php:273 includes/class-form-builder.php:274
-#: includes/class-form-builder.php:325 builder/src/app.jsx:709
+#: includes/class-form-builder.php:325 builder/src/app.jsx:718
 msgid "Form settings"
 msgstr "양식 설정"
 
@@ -4069,7 +4080,7 @@ msgstr "저장 시각"
 msgid "Trinity Forms Visual Builder: run `npm run build:builder` to compile the builder assets."
 msgstr "Trinity Forms 비주얼 빌더: 빌더 에셋을 컴파일하려면 `npm run build:builder`를 실행하세요."
 
-#: includes/class-form-manager.php:249
+#: includes/class-form-manager.php:279
 #: includes/importers/class-everest-forms.php:267
 #: includes/importers/class-fluent-forms.php:546
 #: includes/importers/class-formidable.php:457
@@ -4082,7 +4093,7 @@ msgid "Admin notification"
 msgstr "관리자 알림"
 
 #. translators: {site_name} is a merge tag and must stay untranslated.
-#: includes/class-form-manager.php:254
+#: includes/class-form-manager.php:284
 #: includes/importers/class-everest-forms.php:270
 #: includes/importers/class-formidable.php:464
 #: includes/importers/class-metform.php:200
@@ -4591,13 +4602,13 @@ msgid "You have no submissions yet."
 msgstr "아직 제출한 항목이 없습니다."
 
 #. translators: 1: notification name, 2: email address(es).
-#: includes/class-notification-engine.php:147
+#: includes/class-notification-engine.php:151
 #, php-format
 msgid "Email \"%1$s\" handed to the mail server for %2$s"
 msgstr "이메일 \"%1$s\"이(가) %2$s 앞으로 메일 서버에 넘겨졌습니다"
 
 #. translators: %s: email address(es).
-#: includes/class-notification-engine.php:157
+#: includes/class-notification-engine.php:161
 #, php-format
 msgid "Email to %s could not be sent"
 msgstr "%s 앞 이메일을 보내지 못했습니다"
@@ -4676,7 +4687,7 @@ msgstr "페이지를 만들 권한이 없습니다."
 msgid "The page could not be created."
 msgstr "페이지를 만들지 못했습니다."
 
-#: includes/class-onboarding.php:229 builder/src/app.jsx:608
+#: includes/class-onboarding.php:229 builder/src/app.jsx:613
 msgid "Create a page"
 msgstr "페이지 만들기"
 
@@ -5093,23 +5104,23 @@ msgstr[0] "Trinity Forms에 필요한 테이블 %d개가 모두 데이터베이�
 #: includes/class-scoring.php:95
 #, php-format
 msgid "You scored %1$s out of %2$s (%3$s)"
-msgstr ""
+msgstr "%2$s점 중 %1$s점을 받았습니다(%3$s)"
 
 #: includes/class-scoring.php:228
 msgid "Quiz score as a percentage"
-msgstr ""
+msgstr "백분율로 나타낸 퀴즈 점수"
 
 #: includes/class-scoring.php:231
 msgid "Questions left unanswered"
-msgstr ""
+msgstr "답하지 않은 문제"
 
 #: includes/class-scoring.php:232
 msgid "Time taken (timed quizzes)"
-msgstr ""
+msgstr "소요 시간(시간 제한 퀴즈)"
 
 #: includes/class-scoring.php:233
 msgid "Answer key (each question, the answer given and the correct one)"
-msgstr ""
+msgstr "정답표(문제별 제출한 답과 정답)"
 
 #. translators: 1: points scored, 2: highest possible score.
 #: includes/class-scoring.php:251
@@ -5121,23 +5132,23 @@ msgstr "%1$s / %2$s"
 #: includes/class-scoring.php:261
 #, php-format
 msgid "%1$d correct · %2$d wrong · %3$d unanswered"
-msgstr ""
+msgstr "정답 %1$d · 오답 %2$d · 무응답 %3$d"
 
 #: includes/class-scoring.php:294
 msgid "Correct"
-msgstr ""
+msgstr "정답"
 
 #: includes/class-scoring.php:295
 msgid "Wrong"
-msgstr ""
+msgstr "오답"
 
 #: includes/class-scoring.php:307
 msgid "Your answer:"
-msgstr ""
+msgstr "내 답:"
 
 #: includes/class-scoring.php:309
 msgid "Correct answer:"
-msgstr ""
+msgstr "정답:"
 
 #: includes/class-secrets.php:85
 msgid "Trinity Forms: The PHP OpenSSL extension is required to encrypt credentials at rest. Credentials are currently stored in plaintext — please enable the openssl extension."
@@ -5872,33 +5883,33 @@ msgstr "작업: %s"
 #: includes/importers/class-qsm.php:251
 #, php-format
 msgid "%1$s: its wrong answers cost different points; every wrong answer now costs %2$s."
-msgstr ""
+msgstr "%1$s: 오답마다 감점이 달랐습니다. 이제 모든 오답에 %2$s점이 감점됩니다."
 
 #. translators: %s: question text.
 #: includes/importers/class-qsm.php:257
 #, php-format
 msgid "%s: no correct answer is set, so it is not marked."
-msgstr ""
+msgstr "%s: 정답이 정해지지 않아 채점하지 않습니다."
 
 #. translators: 1: question text, 2: QSM question type.
 #: includes/importers/class-qsm.php:296
 #, php-format
 msgid "%1$s (%2$s): imported as a plain field. Trinity marks only Radio and Dropdown questions, so its answer is not scored."
-msgstr ""
+msgstr "%1$s(%2$s): 일반 필드로 가져왔습니다. Trinity는 라디오와 드롭다운 문제만 채점하므로 이 답은 점수에 들어가지 않습니다."
 
 #: includes/importers/class-qsm.php:333
 msgid "Time limit and shuffling are saved with the quiz and work with Trinity Forms Pro."
-msgstr ""
+msgstr "제한 시간과 섞기 설정은 퀴즈와 함께 저장되며 Trinity Forms Pro에서 작동합니다."
 
 #. translators: %s: list of QSM template variables.
 #: includes/importers/class-qsm.php:365
 #, php-format
 msgid "Results page: %s had no equivalent and were left out."
-msgstr ""
+msgstr "결과 페이지: %s에 해당하는 항목이 없어 제외했습니다."
 
 #: includes/importers/class-qsm.php:369
 msgid "Your score: {quiz_score} / {quiz_max}"
-msgstr ""
+msgstr "내 점수: {quiz_score} / {quiz_max}"
 
 #. translators: 1: number of forms, 2: form plugin name, e.g. "Contact Form 7".
 #: includes/importers/class-registry.php:80
@@ -5942,15 +5953,15 @@ msgstr "방문자에게는 여기에 아무것도 보이지 않습니다. 양식
 msgid "Welcome back — we restored the answers you saved. Check them and carry on."
 msgstr "다시 오셨군요. 저장한 답변을 복원했습니다. 확인하고 계속 진행하세요."
 
-#: public/class-form-renderer.php:345 public/class-form-renderer.php:412
+#: public/class-form-renderer.php:351 public/class-form-renderer.php:418
 msgid "Previous"
 msgstr "이전"
 
-#: public/class-form-renderer.php:356
+#: public/class-form-renderer.php:362
 msgid "Save & continue later"
 msgstr "저장 후 나중에 계속"
 
-#: public/class-form-renderer.php:624
+#: public/class-form-renderer.php:630
 msgid "Thank you — your submission was received."
 msgstr "감사합니다. 제출이 접수되었습니다."
 
@@ -5996,7 +6007,7 @@ msgstr "나중에 이 양식을 마칠 수 있도록 링크를 이메일로 보�
 msgid "Send link"
 msgstr "링크 보내기"
 
-#: public/class-public-front.php:166 builder/src/app.jsx:665
+#: public/class-public-front.php:166 builder/src/app.jsx:674
 msgid "Saving…"
 msgstr "저장 중…"
 
@@ -6097,24 +6108,24 @@ msgstr "이 필드 숨기기"
 
 #: blocks/correct-answer.js:23
 msgid "None (not a quiz question)"
-msgstr ""
+msgstr "없음(퀴즈 문제 아님)"
 
 #. translators: %s: the stored correct answer.
 #: blocks/correct-answer.js:29
 msgid "%s (not one of the choices)"
-msgstr ""
+msgstr "%s(선택지에 없음)"
 
 #: blocks/correct-answer.js:35 builder/src/field-panel.jsx:127
 msgid "Correct answer (quiz)"
-msgstr ""
+msgstr "정답(퀴즈)"
 
 #: blocks/correct-answer.js:37
 msgid "This answer is not one of the choices, so nobody can get it right. Pick the right choice."
-msgstr ""
+msgstr "이 답은 선택지에 없어서 아무도 맞힐 수 없습니다. 올바른 선택지를 고르세요."
 
 #: blocks/correct-answer.js:38
 msgid "Pick the choice that scores points. Leave it on None for a normal form."
-msgstr ""
+msgstr "점수를 받는 선택지를 고르세요. 일반 양식이면 없음으로 두세요."
 
 #: blocks/field-checkbox/index.js:17 blocks/field-radio/index.js:19
 #: blocks/field-select/index.js:19
@@ -6254,7 +6265,7 @@ msgstr "점수"
 #: blocks/field-radio/index.js:38 blocks/field-select/index.js:38
 #: builder/src/field-panel.jsx:129
 msgid "e.g. 0.25 for negative marking. Leave blank to use the form's Quiz setting. A question left unanswered always scores 0."
-msgstr ""
+msgstr "예: 감점제는 0.25. 비워 두면 양식의 퀴즈 설정을 따릅니다. 답하지 않은 문제는 항상 0점입니다."
 
 #: blocks/field-rating/index.js:18 builder/src/field-panel.jsx:262
 msgid "Stars"
@@ -6432,222 +6443,230 @@ msgstr "결과는 게시된 페이지의 이 자리에 표시됩니다."
 msgid "Pick the poll whose results visitors should see."
 msgstr "방문자에게 결과를 보여 줄 설문을 고르세요."
 
-#: builder/src/app.jsx:161
+#: builder/src/app.jsx:165
 msgid "Could not load this form."
 msgstr "이 양식을 불러올 수 없습니다."
 
-#: builder/src/app.jsx:261
+#: builder/src/app.jsx:265
 msgid "new field"
 msgstr "새 필드"
 
-#: builder/src/app.jsx:264
+#: builder/src/app.jsx:268
 msgid "the end of the form"
 msgstr "양식 끝"
 
-#: builder/src/app.jsx:269
+#: builder/src/app.jsx:273
 msgid "field"
 msgstr "필드"
 
 #. translators: 1: position, 2: total number of fields.
-#: builder/src/app.jsx:280
+#: builder/src/app.jsx:284
 msgid "position %1$d of %2$d"
 msgstr "%2$d개 중 %1$d번째 위치"
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:285
+#: builder/src/app.jsx:289
 msgid "Picked up %s."
 msgstr "%s 필드를 잡았습니다."
 
 #. translators: 1: dragged field label, 2: field it is over, 3: position text.
-#: builder/src/app.jsx:289
+#: builder/src/app.jsx:293
 msgid "%1$s is over %2$s, %3$s."
 msgstr "%1$s 필드가 %2$s 위에 있습니다. %3$s."
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:291
+#: builder/src/app.jsx:295
 msgid "%s is no longer over a drop position."
 msgstr "%s 필드가 더 이상 놓을 수 있는 위치 위에 있지 않습니다."
 
 #. translators: 1: dragged field label, 2: target field label.
-#: builder/src/app.jsx:295
+#: builder/src/app.jsx:299
 msgid "%1$s was dropped at %2$s."
 msgstr "%1$s 필드를 %2$s에 놓았습니다."
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:297
+#: builder/src/app.jsx:301
 msgid "%s was dropped outside the form; nothing changed."
 msgstr "%s 필드를 양식 밖에 놓았습니다. 변경된 내용은 없습니다."
 
 #. translators: %s: field label.
-#: builder/src/app.jsx:300
+#: builder/src/app.jsx:304
 msgid "Moving %s was cancelled."
 msgstr "%s 필드 이동을 취소했습니다."
 
-#: builder/src/app.jsx:417
+#: builder/src/app.jsx:421
 msgid "Replace the current form with this template? Your unsaved changes will be lost."
 msgstr "현재 양식을 이 템플릿으로 바꿀까요? 저장하지 않은 변경 사항은 사라집니다."
 
-#: builder/src/app.jsx:465
+#: builder/src/app.jsx:470
 msgid "Form saved. It is published, so it shows wherever you embed it."
 msgstr "양식을 저장했습니다. 공개 상태이므로 삽입한 곳 어디에나 표시됩니다."
 
-#: builder/src/app.jsx:466
+#: builder/src/app.jsx:471
 msgid "Form saved as a draft. Visitors will not see it until you publish it."
 msgstr "양식을 초안으로 저장했습니다. 공개하기 전까지 방문자에게 보이지 않습니다."
 
-#: builder/src/app.jsx:481
+#: builder/src/app.jsx:486
 msgid "Could not save this form."
 msgstr "이 양식을 저장할 수 없습니다."
 
-#: builder/src/app.jsx:527 builder/src/app.jsx:528
+#: builder/src/app.jsx:532 builder/src/app.jsx:533
 msgid "Form title"
 msgstr "양식 제목"
 
-#: builder/src/app.jsx:537
+#: builder/src/app.jsx:542
 msgid "Undo"
 msgstr "실행 취소"
 
-#: builder/src/app.jsx:538
+#: builder/src/app.jsx:543
 msgid "Ctrl+Z"
 msgstr "Ctrl+Z"
 
-#: builder/src/app.jsx:544
+#: builder/src/app.jsx:549
 msgid "Redo"
 msgstr "다시 실행"
 
-#: builder/src/app.jsx:545
+#: builder/src/app.jsx:550
 msgid "Ctrl+Shift+Z"
 msgstr "Ctrl+Shift+Z"
 
-#: builder/src/app.jsx:557
+#: builder/src/app.jsx:562
 msgid "Submit button text, what visitors see after they submit, schedule and entry limits"
 msgstr "제출 버튼 텍스트, 방문자가 제출한 뒤 보게 되는 화면, 일정과 항목 제한"
 
-#: builder/src/app.jsx:567
+#: builder/src/app.jsx:572
 msgid "Every setting of this form: emails, layout, save and continue, popup, payments, integrations and more"
 msgstr "이 폼의 모든 설정: 이메일, 레이아웃, 저장 후 이어서 작성, 팝업, 결제, 연동 등"
 
-#: builder/src/app.jsx:570 builder/src/app.jsx:921 builder/src/app.jsx:929
+#: builder/src/app.jsx:575 builder/src/app.jsx:930 builder/src/app.jsx:938
 msgid "All settings"
 msgstr "모든 설정"
 
-#: builder/src/app.jsx:590
+#: builder/src/app.jsx:595
 msgid "Copy the shortcode that puts this form on a page or post"
 msgstr "이 양식을 페이지나 글에 넣는 숏코드 복사"
 
-#: builder/src/app.jsx:593
+#: builder/src/app.jsx:598
 msgid "Copied"
 msgstr "복사됨"
 
-#: builder/src/app.jsx:594
+#: builder/src/app.jsx:599
 msgid "Press Ctrl+C to copy"
 msgstr "Ctrl+C를 눌러 복사하세요"
 
-#: builder/src/app.jsx:597
+#: builder/src/app.jsx:602
 msgid "Copy shortcode"
 msgstr "숏코드 복사"
 
-#: builder/src/app.jsx:605
+#: builder/src/app.jsx:610
 msgid "Make a draft page holding this form and open it. Save your changes first."
 msgstr "이 양식이 들어간 임시 페이지를 만들고 엽니다. 먼저 변경 사항을 저장하세요."
 
-#: builder/src/app.jsx:615 builder/src/app.jsx:628
+#: builder/src/app.jsx:620 builder/src/app.jsx:633
 msgid "Set up the emails sent when this form is submitted"
 msgstr "이 양식이 제출될 때 보낼 이메일 설정"
 
-#: builder/src/app.jsx:636
+#: builder/src/app.jsx:641
 msgid "Open in block editor"
 msgstr "블록 편집기에서 열기"
 
-#: builder/src/app.jsx:643
+#: builder/src/app.jsx:648
 msgid "Describe your form and let AI draft the fields (opens the block editor)"
 msgstr "양식을 설명하면 AI가 필드 초안을 만듭니다(블록 편집기가 열림)"
 
-#: builder/src/app.jsx:646
+#: builder/src/app.jsx:651
 msgid "Draft with AI"
 msgstr "AI로 초안 만들기"
 
-#: builder/src/app.jsx:652
+#: builder/src/app.jsx:657
 msgid "Form status"
 msgstr "양식 상태"
 
-#: builder/src/app.jsx:659
+#: builder/src/app.jsx:665
 msgid "Draft"
 msgstr "초안"
 
-#: builder/src/app.jsx:661
+#: builder/src/app.jsx:665
+msgid "Save as draft"
+msgstr "임시글로 저장"
+
+#: builder/src/app.jsx:669
 msgid "Published"
 msgstr "게시됨"
 
-#: builder/src/app.jsx:665
+#: builder/src/app.jsx:669
+msgid "Publish when saved"
+msgstr "저장하면 게시"
+
+#: builder/src/app.jsx:674
 msgid "Save form"
 msgstr "양식 저장"
 
-#: builder/src/app.jsx:673
+#: builder/src/app.jsx:682
 msgid "This form was saved in a format the builder can't open, so its fields don't show here. It still works on your site, and saving is turned off so nothing gets overwritten."
 msgstr "이 양식은 빌더에서 열 수 없는 형식으로 저장되어 필드가 여기에 표시되지 않습니다. 사이트에서는 계속 작동하며, 아무것도 덮어쓰지 않도록 저장이 꺼져 있습니다."
 
-#: builder/src/app.jsx:690
+#: builder/src/app.jsx:699
 msgid "This form changed somewhere else, most likely in the block editor in another tab. Your edits here have not been saved, and saving now would overwrite that change."
 msgstr "이 양식이 다른 곳에서 변경되었습니다. 다른 탭의 블록 편집기일 가능성이 큽니다. 여기서 수정한 내용은 저장되지 않았으며, 지금 저장하면 그 변경 사항을 덮어씁니다."
 
-#: builder/src/app.jsx:696
+#: builder/src/app.jsx:705
 msgid "Reload the form"
 msgstr "양식 다시 불러오기"
 
-#: builder/src/app.jsx:715
+#: builder/src/app.jsx:724
 msgid "Emails, layout, save and continue, popup, payments and the rest are under All settings."
 msgstr "이메일, 레이아웃, 저장 후 이어서 작성, 팝업, 결제 등은 모든 설정에 있습니다."
 
-#: builder/src/app.jsx:717
+#: builder/src/app.jsx:726
 msgid "Open All settings"
 msgstr "모든 설정 열기"
 
-#: builder/src/app.jsx:834
+#: builder/src/app.jsx:843
 msgid "A form becomes a quiz when a Radio or Dropdown field has a correct answer (pick it in the field's settings). Visitors see their score after sending it."
-msgstr ""
+msgstr "라디오 또는 드롭다운 필드에 정답이 있으면(필드 설정에서 선택) 양식이 퀴즈가 됩니다. 방문자는 제출 후 점수를 봅니다."
 
-#: builder/src/app.jsx:838
+#: builder/src/app.jsx:847
 msgid "Negative marking, e.g. 0.25. 0 = none. Unanswered questions score 0; the total can go below zero."
-msgstr ""
+msgstr "감점, 예: 0.25. 0 = 없음. 답하지 않은 문제는 0점이며 총점은 0 아래로 내려갈 수 있습니다."
 
-#: builder/src/app.jsx:855
+#: builder/src/app.jsx:864
 msgid "Added under the confirmation message. To word it yourself, put {quiz_score}, {quiz_max}, {quiz_percent} or {quiz_answer_key} in the message instead."
-msgstr ""
+msgstr "확인 메시지 아래에 추가됩니다. 직접 문구를 쓰려면 메시지에 {quiz_score}, {quiz_max}, {quiz_percent} 또는 {quiz_answer_key}를 넣으세요."
 
-#: builder/src/app.jsx:878
+#: builder/src/app.jsx:887
 msgid "With Start quiz, visitors first see the number of questions and the time limit."
-msgstr ""
+msgstr "퀴즈 시작을 선택하면 방문자는 먼저 문제 수와 제한 시간을 봅니다."
 
-#: builder/src/app.jsx:911
+#: builder/src/app.jsx:920
 msgid "These are saved with the form when you press Save form."
 msgstr "양식 저장을 누르면 양식과 함께 저장됩니다."
 
-#: builder/src/app.jsx:926
+#: builder/src/app.jsx:935
 msgid "Press Save settings at the bottom before you close this window."
 msgstr "이 창을 닫기 전에 아래의 설정 저장을 누르세요."
 
-#: builder/src/app.jsx:958
+#: builder/src/app.jsx:967
 msgid "fields"
 msgstr "필드"
 
-#: builder/src/app.jsx:979
+#: builder/src/app.jsx:988
 msgid "Add a field"
 msgstr "필드 추가"
 
-#: builder/src/app.jsx:981
+#: builder/src/app.jsx:990
 msgid "Click to append, or drag onto the canvas to place."
 msgstr "클릭하면 끝에 추가되고, 캔버스로 끌어다 놓으면 원하는 위치에 놓입니다."
 
-#: builder/src/app.jsx:988
+#: builder/src/app.jsx:997
 msgid "Pro fields"
 msgstr "Pro 필드"
 
-#: builder/src/app.jsx:990
+#: builder/src/app.jsx:999
 msgid "Activate your Pro license to add these."
 msgstr "이 필드를 추가하려면 Pro 라이선스를 활성화하세요."
 
-#: builder/src/app.jsx:1002
+#: builder/src/app.jsx:1011
 msgid "Requires an active Pro license"
 msgstr "활성 Pro 라이선스가 필요합니다"
 

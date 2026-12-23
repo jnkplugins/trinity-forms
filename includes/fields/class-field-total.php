@@ -33,13 +33,6 @@ class Field_Total extends Field_Pricing_Base {
         return $this->wrap( $config, $control );
     }
 
-    /** The site locale's decimal or thousands separator. */
-    private static function separator( string $key, string $fallback ): string {
-        global $wp_locale;
-        $sep = isset( $wp_locale->number_format[ $key ] ) ? (string) $wp_locale->number_format[ $key ] : $fallback;
-        return "" !== $sep ? html_entity_decode( $sep, ENT_QUOTES, "UTF-8" ) : $fallback;
-    }
-
     public function sanitize( $raw, array $config ) {
         // Kept numeric for tidiness only; the pipeline replaces it regardless.
         return (string) (float) preg_replace( '/[^0-9.\-]/', "", self::text( $raw ) );

@@ -200,6 +200,36 @@ class Form_Manager {
      *
      * @return array<string,array<string,string>>
      */
+    /**
+     * What Entries::display_value() needs to read an amount, per field: a
+     * Price's currency (its own for a fixed amount, else the form's payment
+     * currency) and a Calculation's prefix, suffix and decimals.
+     *
+     * @return array<string,array<string,mixed>> field id => settings
+     */
+    public static function display_configs( int $form_id ): array {
+        $form = $form_id ? self::get( $form_id ) : null;
+        if ( ! $form ) {
+            return [];
+        }
+        $out = [];
+        foreach ( $form->fields() as $field ) {
+            if ( "payment" === $field->type ) {
+                $own = "fixed" === (string) ( $field->config["amount_mode"] ?? "fixed" ) && (float) ( $field->config["amount"] ?? 0 ) > 0
+                    ? strtoupper( trim( (string) ( $field->config["currency"] ?? "" ) ) )
+                    : "";
+                $out[ $field->id ] = [ "currency" => "" !== $own ? $own : $form->payment_currency() ];
+            } elseif ( "calculation" === $field->type ) {
+                $out[ $field->id ] = [
+                    "prefix"   => (string) ( $field->config["prefix"] ?? "" ),
+                    "suffix"   => (string) ( $field->config["suffix"] ?? "" ),
+                    "decimals" => (int) ( $field->config["decimals"] ?? 2 ),
+                ];
+            }
+        }
+        return $out;
+    }
+
     public static function choice_labels( int $form_id ): array {
         $form = $form_id ? self::get( $form_id ) : null;
         if ( ! $form ) {

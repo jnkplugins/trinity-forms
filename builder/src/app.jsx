@@ -61,6 +61,9 @@ export default function App( { config } ) {
 	const [ hash, setHash ] = useState( '' );
 	const [ title, setTitle ] = useState( '' );
 	const [ status, setStatus ] = useState( 'draft' );
+	// False until the form is saved once: a new form is not published yet, so the
+	// status box says what Save will do instead of "Published".
+	const [ saved, setSaved ] = useState( true );
 	const [ canPublish, setCanPublish ] = useState( false );
 	const [ selectedKey, setSelectedKey ] = useState( null );
 	const [ notice, setNotice ] = useState( null );
@@ -149,6 +152,7 @@ export default function App( { config } ) {
 				setHash( data.content_hash );
 				setTitle( data.title || '' );
 				setStatus( data.status === 'publish' ? 'publish' : 'draft' );
+				setSaved( data.saved !== false );
 				setCanPublish( !! data.can_publish );
 				setUneditable( !! data.uneditable );
 				setSettings( data.settings || null );
@@ -455,6 +459,7 @@ export default function App( { config } ) {
 				if ( data.status ) {
 					setStatus( data.status );
 				}
+				setSaved( data.saved !== false );
 				setSelectedKey( null );
 				setDirty( false );
 				setSaving( false );
@@ -656,9 +661,13 @@ export default function App( { config } ) {
 							setDirty( true );
 						} }
 					>
-						<option value="draft">{ __( 'Draft', 'trinity-forms' ) }</option>
+						<option value="draft">
+							{ saved ? __( 'Draft', 'trinity-forms' ) : __( 'Save as draft', 'trinity-forms' ) }
+						</option>
 						{ ( canPublish || status === 'publish' ) && (
-							<option value="publish">{ __( 'Published', 'trinity-forms' ) }</option>
+							<option value="publish">
+								{ saved ? __( 'Published', 'trinity-forms' ) : __( 'Publish when saved', 'trinity-forms' ) }
+							</option>
 						) }
 					</select>
 					<Button variant="primary" onClick={ save } disabled={ saving || conflict || uneditable }>

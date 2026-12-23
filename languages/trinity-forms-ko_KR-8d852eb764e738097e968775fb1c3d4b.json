@@ -121,14 +121,29 @@
             "Options (one per line, label | value)": [
                 "\uc635\uc158(\ud55c \uc904\uc5d0 \ud558\ub098\uc529, \ub808\uc774\ube14 | \uac12)"
             ],
-            "Correct answer value (quiz \u2014 optional)": [
-                "\uc815\ub2f5 \uac12(\ud034\uc988, \uc120\ud0dd \uc0ac\ud56d)"
+            "None (not a quiz question)": [
+                "\uc5c6\uc74c(\ud034\uc988 \ubb38\uc81c \uc544\ub2d8)"
             ],
-            "The option value that scores points. Leave blank for non-quiz forms.": [
-                "\uc810\uc218\ub97c \uc5bb\ub294 \uc635\uc158 \uac12\uc785\ub2c8\ub2e4. \ud034\uc988\uac00 \uc544\ub2cc \uc591\uc2dd\uc5d0\uc11c\ub294 \ube44\uc6cc \ub450\uc138\uc694."
+            "%s (not one of the choices)": [
+                "%s(\uc120\ud0dd\uc9c0\uc5d0 \uc5c6\uc74c)"
+            ],
+            "Correct answer (quiz)": [
+                "\uc815\ub2f5(\ud034\uc988)"
+            ],
+            "This answer is not one of the choices, so nobody can get it right. Pick the right choice.": [
+                "\uc774 \ub2f5\uc740 \uc120\ud0dd\uc9c0\uc5d0 \uc5c6\uc5b4\uc11c \uc544\ubb34\ub3c4 \ub9de\ud790 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \uc62c\ubc14\ub978 \uc120\ud0dd\uc9c0\ub97c \uace0\ub974\uc138\uc694."
+            ],
+            "Pick the choice that scores points. Leave it on None for a normal form.": [
+                "\uc810\uc218\ub97c \ubc1b\ub294 \uc120\ud0dd\uc9c0\ub97c \uace0\ub974\uc138\uc694. \uc77c\ubc18 \uc591\uc2dd\uc774\uba74 \uc5c6\uc74c\uc73c\ub85c \ub450\uc138\uc694."
             ],
             "Points": [
                 "\uc810\uc218"
+            ],
+            "Points off for a wrong answer": [
+                "\uc624\ub2f5 \uc2dc \uac10\uc810"
+            ],
+            "e.g. 0.25 for negative marking. Leave blank to use the form's Quiz setting. A question left unanswered always scores 0.": [
+                "\uc608: \uac10\uc810\uc81c\ub294 0.25. \ube44\uc6cc \ub450\uba74 \uc591\uc2dd\uc758 \ud034\uc988 \uc124\uc815\uc744 \ub530\ub985\ub2c8\ub2e4. \ub2f5\ud558\uc9c0 \uc54a\uc740 \ubb38\uc81c\ub294 \ud56d\uc0c1 0\uc810\uc785\ub2c8\ub2e4."
             ]
         }
     }

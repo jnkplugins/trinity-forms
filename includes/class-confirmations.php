@@ -179,7 +179,7 @@ class Confirmations {
         }
 
         if ( self::TYPE_REDIRECT === $type ) {
-            $url = Merge_Tags::replace( (string) ( $confirmation["url"] ?? "" ), $entry_id );
+            $url = Merge_Tags::replace( (string) ( $confirmation["url"] ?? "" ), $entry_id, true );
             return [
                 "type"     => self::TYPE_REDIRECT,
                 "message"  => "",
@@ -208,7 +208,7 @@ class Confirmations {
             return esc_url_raw( $url );
         }
 
-        $resolved = Merge_Tags::replace( $query, $entry_id );
+        $resolved = Merge_Tags::replace( $query, $entry_id, true );
 
         $args = [];
         parse_str( $resolved, $args );

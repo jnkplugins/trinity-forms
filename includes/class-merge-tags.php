@@ -69,7 +69,25 @@ class Merge_Tags {
         return (array) apply_filters( "trinity_forms_merge_tag_catalogue", $groups, $fields );
     }
 
-    public static function replace( string $template, int $entry_id ): string {
+    /** Set while replace() fills a web address: amounts stay plain numbers there. */
+    private static bool $plain_amounts = false;
+
+    /**
+     * @param bool $plain_amounts For a web address (a redirect, its query string):
+     *                            a Price or Calculation stays the stored number
+     *                            ("2000"), not the "$2,000" a reader is shown.
+     */
+    public static function replace( string $template, int $entry_id, bool $plain_amounts = false ): string {
+        $previous            = self::$plain_amounts;
+        self::$plain_amounts = $plain_amounts;
+        try {
+            return self::fill( $template, $entry_id );
+        } finally {
+            self::$plain_amounts = $previous;
+        }
+    }
+
+    private static function fill( string $template, int $entry_id ): string {
         $entry = self::load_entry( $entry_id );
         if ( ! $entry ) {
             return $template;
@@ -265,7 +283,8 @@ class Merge_Tags {
             "SELECT field_id, field_label, field_type, value FROM {$wpdb->prefix}trinity_forms_entry_meta WHERE entry_id = %d",
             $entry_id
         ), ARRAY_A );
-        $fields = [];
+        $fields  = [];
+        $amounts = Form_Manager::display_configs( (int) $entry["form_id"] );
         foreach ( $rows as $r ) {
             $value = $r["value"];
             $decoded = json_decode( (string) $value, true );
@@ -273,9 +292,10 @@ class Merge_Tags {
                 $value = $decoded;
             }
             $fields[ $r["field_id"] ] = [
-                "label" => $r["field_label"],
-                "type"  => $r["field_type"],
-                "value" => $value,
+                "label"  => $r["field_label"],
+                "type"   => $r["field_type"],
+                "value"  => $value,
+                "config" => $amounts[ $r["field_id"] ] ?? [],
             ];
         }
         return [
@@ -328,7 +348,16 @@ class Merge_Tags {
         if ( is_string( $pre ) ) {
             return $pre;
         }
-        if ( in_array( $type, [ "consent", "file", "rich_text", "repeater", "total" ], true ) ) {
+        // "Price: $49.00", "Your price: $2,000" (the field's prefix and decimals).
+        if ( ! self::$plain_amounts ) {
+            $amount = Entries::amount_text( $type, $row["value"], (array) ( $row["config"] ?? [] ) );
+            if ( null !== $amount ) {
+                return esc_html( $amount );
+            }
+        }
+        // A signature is its drawing (a data: image; Notification_Engine sends it as
+        // an image inside the mail, since many mail apps block data: images).
+        if ( in_array( $type, [ "consent", "file", "rich_text", "repeater", "total", "signature" ], true ) ) {
             return Entries::display_value( $type, $row["value"], [], true );
         }
         $value = $row["value"];
