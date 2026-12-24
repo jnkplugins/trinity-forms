@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.17.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-24T13:12:36+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:05:42+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Arabic\n"
@@ -600,7 +600,7 @@ msgstr "القوالب"
 #: admin/class-admin-ui.php:62 admin/class-admin-ui.php:298
 #: admin/class-admin.php:206 admin/class-admin.php:207
 #: admin/class-forms-list.php:77 admin/views/entries-list.php:155
-#: admin/views/import.php:115 includes/class-entries.php:931
+#: admin/views/import.php:115 includes/class-entries.php:943
 msgid "Entries"
 msgstr "الإدخالات"
 
@@ -3705,8 +3705,8 @@ msgstr "العناصر"
 msgid "Add item"
 msgstr "إضافة عنصر"
 
-#: includes/class-block-defaults.php:71 includes/class-entries.php:1191
-#: includes/class-entries.php:1194 includes/class-pro-absent.php:46
+#: includes/class-block-defaults.php:71 includes/class-entries.php:1203
+#: includes/class-entries.php:1206 includes/class-pro-absent.php:46
 msgid "Signature"
 msgstr "التوقيع"
 
@@ -3974,20 +3974,20 @@ msgid "Time taken (seconds)"
 msgstr "الوقت المستغرق (بالثواني)"
 
 #. translators: %s: link to the entry in wp-admin.
-#: includes/class-entries.php:861
+#: includes/class-entries.php:871
 #, php-format
 msgid "Signed (see %s)"
 msgstr "موقَّع (انظر %s)"
 
-#: includes/class-entries.php:1187
+#: includes/class-entries.php:1199
 msgid "Signed"
 msgstr "موقَّع"
 
-#: includes/class-entries.php:1238 includes/class-templates.php:100
+#: includes/class-entries.php:1250 includes/class-templates.php:100
 msgid "Yes"
 msgstr "نعم"
 
-#: includes/class-entries.php:1238 includes/class-templates.php:100
+#: includes/class-entries.php:1250 includes/class-templates.php:100
 msgid "No"
 msgstr "لا"
 

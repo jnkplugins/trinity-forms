@@ -792,13 +792,18 @@ class Entries {
      * @param array<int,int>          $ids
      * @param array<int,string>|null  $columns Keys to include, in this order. Null
      *                                         or nothing valid: every column.
+     * @param array<string,string>|null $exact  Field id => header: exactly these
+     *                                         columns, in this order, under these
+     *                                         headers, never falling back to every
+     *                                         column (a View's download). $columns
+     *                                         is ignored when this is given.
      * @return array{header:array<int,string>,rows:array<int,array<int,string>>}
      */
-    public static function export_table( array $ids, ?array $columns = null ): array {
+    public static function export_table( array $ids, ?array $columns = null, ?array $exact = null ): array {
         global $wpdb;
 
         $ids       = array_values( array_filter( array_map( "absint", $ids ) ) );
-        $available = self::export_columns( $ids );
+        $available = null === $exact ? self::export_columns( $ids ) : [];
         $chosen    = [];
         foreach ( (array) $columns as $key ) {
             $key = (string) $key;
@@ -806,7 +811,12 @@ class Entries {
                 $chosen[ $key ] = $available[ $key ];
             }
         }
-        if ( ! $chosen ) {
+        if ( null !== $exact ) {
+            $chosen = [];
+            foreach ( $exact as $key => $label ) {
+                $chosen[ (string) $key ] = (string) $label;
+            }
+        } elseif ( ! $chosen ) {
             $chosen = $available;
             unset( $chosen[ Ip_Privacy::COLUMN ] );
         }
@@ -872,7 +882,8 @@ class Entries {
                 $values[ Ip_Privacy::COLUMN ] = Ip_Privacy::readable( $r["ip_address"] ?? null );
                 $row    = [];
                 foreach ( array_keys( $chosen ) as $key ) {
-                    $row[] = isset( $base[ $key ] ) && in_array( $key, self::EXPORT_BASE, true )
+                    // In an exact export every key is a field, even one called "status".
+                    $row[] = null === $exact && isset( $base[ $key ] ) && in_array( $key, self::EXPORT_BASE, true )
                         ? $base[ $key ]
                         : (string) ( $values[ $key ] ?? "" );
                 }
@@ -891,10 +902,11 @@ class Entries {
      * and the second one arrived after the first had already grown an N+1 query.
      *
      * @param array<int,int>         $ids
-     * @param array<int,string>|null $columns See export_table().
+     * @param array<int,string>|null    $columns See export_table().
+     * @param array<string,string>|null $exact   See export_table().
      */
-    public static function to_csv( array $ids, ?array $columns = null ): string {
-        $table = self::export_table( $ids, $columns );
+    public static function to_csv( array $ids, ?array $columns = null, ?array $exact = null ): string {
+        $table = self::export_table( $ids, $columns, $exact );
 
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- php://temp is an in-memory stream used to assemble the CSV; not a filesystem write (WP_Filesystem has no streaming API).
         $fp = fopen( "php://temp", "w+" );

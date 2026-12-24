@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.35.2
+Stable tag: 2.35.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,10 +91,15 @@ client: once a day it checks the license key the zip came with on our license
 server on jnkplugins.com (sending your site address, the key, the plugin name and
 version, and your WordPress and PHP versions), and about twice a day it asks
 whether a newer Trinity Forms is out, so WordPress can offer the update.
-"External services" below lists exactly what each call sends. Your form entries
-are never sent anywhere. The only other external call is the optional anti-spam CAPTCHA
-(Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha), which runs solely when you
-enable it and enter your own provider keys. See "External services" below.
+"External services" below lists exactly what each call sends. Form entries are
+never sent to us. They leave your site only in two cases: when Akismet is set up
+on your site (the Akismet plugin or a WordPress.com API key), each submission's
+text answers, name, email, IP address, browser user agent and referring page go
+to Akismet to check for spam; and with Pro, the integrations you connect send
+what you set them to send. The only other external call is the optional
+anti-spam CAPTCHA (Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha), which
+runs solely when you enable it and enter your own provider keys. See "External
+services" below.
 
 = What happens to my data if I uninstall or my Pro license expires? =
 
@@ -155,8 +160,9 @@ licence key, site address, plugin name, installed version and update channel, so
 WordPress can offer the update (opening the update's details sends the key, site
 address and plugin name), and the update itself downloads from there. Installing
 Pro from the dashboard sends the Pro key as an activation does and downloads Pro
-from there. Deactivating the licence key sends the key and site address. If you
-deactivate the plugin and choose to send the short feedback form, your answer,
+from there. Deactivating the licence key sends the key and site address.
+Deleting the plugin sends the licence key and site address too, to free this
+site's seat. If you deactivate the plugin and choose to send the short feedback form, your answer,
 site address, licence key and the plugin name and version are sent too. No form
 data is sent. Terms:
 https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
@@ -203,6 +209,9 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.35.3 =
+* Docs: External services says that deleting the plugin sends the licence key and site address to free the seat. The FAQ no longer says entries are never sent anywhere: it says what Akismet receives when it is set up on your site.
 
 = 2.35.2 =
 * Fixed: WordPress' personal-data eraser (Tools > Erase Personal Data) now deletes an entry's notes too, not only the entry and its answers.
