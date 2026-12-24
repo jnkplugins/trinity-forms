@@ -643,9 +643,11 @@ class Entries {
      *
      * A value opening with = + - @ is a formula to Excel/Sheets, which is how a
      * submitted "=cmd|..." becomes code execution on whoever opens the export.
+     * A tab or carriage return first counts too (OWASP CSV injection): some
+     * spreadsheets drop it and read what follows as a formula.
      */
     public static function csv_safe( string $v ): string {
-        return "" !== $v && in_array( $v[0], [ "=", "+", "-", "@" ], true ) ? "'" . $v : $v;
+        return "" !== $v && in_array( $v[0], [ "=", "+", "-", "@", "\t", "\r" ], true ) ? "'" . $v : $v;
     }
 
     /** UTF-8 byte order mark that starts every CSV the plugin writes. */

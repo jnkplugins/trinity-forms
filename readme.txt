@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.32.0
+Stable tag: 2.35.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,16 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.35.0 =
+* Security: CSV export: a value that starts with a tab or a carriage return now gets a ' in front too, as values starting with = + - or @ already did, so a spreadsheet does not run it as a formula.
+
+= 2.34.0 =
+* Changed: nothing changes in the free version. This release makes a Pro submissions table that an administrator placed visible to visitors, without their contact fields.
+
+= 2.33.0 =
+* Fixed: AI assistants: one part of a sender's name written in capitals ("LOPEZ") is masked too, and names inside web addresses are no longer masked. A name part in lower case is still left as it is, since it may be an everyday word.
+* Note: 2.32.0 also changed how prices and order totals display: with their currency and thousands separators in emails, the entry screen, Print and on the form ("$49.00", "$2,000").
 
 = 2.32.0 =
 * Fixed: AI assistants: a sender's name is masked only where it is written as a name (an email address like ana@lopezcatering.mx is no longer garbled), and a masked name at the end of a sentence no longer gets two full stops.

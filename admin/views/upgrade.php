@@ -31,7 +31,7 @@ $trinity_forms_pro_features = [
     [ __( "Advanced fields", "trinity-forms" ), __( "Signature, repeater, calculation, rich text and chained selects.", "trinity-forms" ) ],
     [ __( "Save & resume", "trinity-forms" ), __( "Let visitors save a partial submission and finish later.", "trinity-forms" ) ],
     [ __( "AI assistants that build forms", "trinity-forms" ), __( "Your AI assistant can create forms, add and change fields, publish them and sort entries, showing you each change first. Every change can be undone. Reading forms and entries is free. Needs WordPress 6.9 or newer.", "trinity-forms" ) ],
-    [ __( "Public submissions table", "trinity-forms" ), __( "Publish a read-only entries table on the front end with [trinity_forms_submissions].", "trinity-forms" ) ],
+    [ __( "Public submissions table", "trinity-forms" ), __( "Publish a read-only entries table on the front end with [trinity_forms_submissions]. Turn it on per form; visitors then see it, logged in or not. They see email, phone and address fields only if you list them.", "trinity-forms" ) ],
 ];
 ?>
 <?php

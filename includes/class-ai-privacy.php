@@ -131,10 +131,25 @@ class AI_Privacy {
         }
         $text = (string) preg_replace_callback( '/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/u', static fn( $m ) => self::mask_email( $m[0] ), $text );
         $text = (string) preg_replace_callback( '/(?<![\p{L}\p{N}])\+?\d[\d\s().-]{6,}\d(?![\p{L}\p{N}])/u', static fn( $m ) => self::mask_phone( $m[0] ), $text );
-        foreach ( self::$name_rules as $rule ) {
-            $text = (string) preg_replace_callback( $rule[0], static fn( $m ) => ( $m['pre'] ?? '' ) . $rule[1], $text );
+        if ( ! self::$name_rules ) {
+            return $text;
         }
-        return $text;
+        // Names are looked for only outside e-mail and web addresses:
+        // "a***@LOPEZ.MX" must not become "a***@L.MX".
+        $pieces = preg_split( '/([\p{L}\p{N}._%+*-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}|https?:\/\/\S+|www\.\S+)/iu', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+        if ( ! is_array( $pieces ) ) {
+            return $text;
+        }
+        foreach ( $pieces as $i => $piece ) {
+            if ( 1 === $i % 2 || '' === $piece ) {
+                continue;
+            }
+            foreach ( self::$name_rules as $rule ) {
+                $piece = (string) preg_replace_callback( $rule[0], static fn( $m ) => ( $m['pre'] ?? '' ) . $rule[1], $piece );
+            }
+            $pieces[ $i ] = $piece;
+        }
+        return implode( '', $pieces );
     }
 
     /** Scripts written without a space before particles/honorifics (김민준님, 王伟先生). */
@@ -158,15 +173,16 @@ class AI_Privacy {
      *
      * - The whole name ("Priya Photo", any case, any spacing) is always masked.
      * - One part on its own ("Photo") only as a whole word written as a name:
-     *   capitalised in scripts with capitals, so "team photo" stays and
-     *   "Photography" stays. One-letter parts (initials) are left alone.
+     *   capitalised or in capitals ("LOPEZ") in scripts with capitals, so
+     *   "team photo" stays and "Photography" stays. Never inside an e-mail or web
+     *   address (scrub() skips those). One-letter parts (initials) are left alone.
      * - Scripts without capitals: a whole word (Devanagari "राम" stays inside
      *   "आराम"); Arabic may carry a one-letter prefix (و، ب، ل، ك، ف).
      * - Korean, Chinese, Japanese and Thai attach particles: a part matches at
      *   its start; a two-letter part only before an honorific (지원님), since
      *   short words like 지원 ("support") are also given names.
      *
-     * @return array<int,array{0:string,1:string}> [ regex, replacement ]
+     * @return array<int,array{0:string,1:string,2?:bool}> [ regex, replacement, is the whole name ]
      */
     public static function name_rules( string $name ): array {
         $parts = preg_split( '/\s+/u', trim( $name ), -1, PREG_SPLIT_NO_EMPTY );
@@ -176,7 +192,7 @@ class AI_Privacy {
         $tail  = static fn( string $p ): string => preg_match( self::ATTACHED_SCRIPTS, $p ) ? '' : '(?!' . self::WORD . ')' . self::STOP;
         if ( count( $parts ) > 1 ) {
             $body    = implode( '\s+', array_map( static fn( $p ) => preg_quote( $p, '/' ), $parts ) );
-            $rules[] = [ '/' . $lead . $body . $tail( (string) end( $parts ) ) . '/iu', self::mask_name( $name ) ];
+            $rules[] = [ '/' . $lead . $body . $tail( (string) end( $parts ) ) . '/iu', self::mask_name( $name ), true ];
         }
         foreach ( $parts as $part ) {
             $len = mb_strlen( $part );
@@ -186,8 +202,11 @@ class AI_Privacy {
             $masked = mb_substr( $part, 0, 1 ) . '.';
             $q      = preg_quote( $part, '/' );
             if ( mb_strtolower( $part ) !== mb_strtoupper( $part ) ) {
-                // Cased script: as the person wrote it (if capitalised) or in title case.
-                $forms = [ mb_convert_case( $part, MB_CASE_TITLE, 'UTF-8' ) ];
+                // Cased script: as the person wrote it (if capitalised), in title
+                // case, or in capitals ("LOPEZ" is written as a name too). Not in
+                // lower case: "Team photo" must stay for a sender called Photo.
+                // The same as EntryVault (a9c30ba).
+                $forms = [ mb_convert_case( $part, MB_CASE_TITLE, 'UTF-8' ), mb_strtoupper( $part ) ];
                 if ( mb_substr( $part, 0, 1 ) !== mb_strtolower( mb_substr( $part, 0, 1 ) ) ) {
                     $forms[] = $part;
                 }
@@ -260,7 +279,7 @@ class AI_Privacy {
         $parts = [];
         foreach ( $names as $n ) {
             foreach ( self::name_rules( $n ) as $rule ) {
-                if ( str_ends_with( $rule[0], '/iu' ) ) {
+                if ( ! empty( $rule[2] ) ) {
                     $whole[] = $rule;
                 } else {
                     $parts[] = $rule;

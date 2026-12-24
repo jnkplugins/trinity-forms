@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.17.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-23T17:38:42+00:00\n"
+"POT-Creation-Date: 2026-12-24T11:04:20+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Arabic\n"
@@ -331,7 +331,7 @@ msgstr "فشل دفع التجديد، تبقى أدوات Pro مفعّلة حت
 
 #: pro/licensorpro-client/licensorpro-client.php:2214
 #: admin/views/entries-list.php:414 admin/views/entry-detail.php:403
-#: includes/class-entries.php:683 includes/class-my-submissions.php:54
+#: includes/class-entries.php:685 includes/class-my-submissions.php:54
 msgid "Status"
 msgstr "الحالة"
 
@@ -600,7 +600,7 @@ msgstr "القوالب"
 #: admin/class-admin-ui.php:62 admin/class-admin-ui.php:298
 #: admin/class-admin.php:206 admin/class-admin.php:207
 #: admin/class-forms-list.php:77 admin/views/entries-list.php:155
-#: admin/views/import.php:115 includes/class-entries.php:929
+#: admin/views/import.php:115 includes/class-entries.php:931
 msgid "Entries"
 msgstr "الإدخالات"
 
@@ -2700,7 +2700,7 @@ msgstr "النموذج محذوف"
 msgid "Transaction ID"
 msgstr "معرّف المعاملة (ID)"
 
-#: admin/views/entry-detail.php:423 includes/class-entries.php:724
+#: admin/views/entry-detail.php:423 includes/class-entries.php:726
 #: includes/class-scoring.php:226
 msgid "Quiz score"
 msgstr "نتيجة الاختبار"
@@ -2709,7 +2709,7 @@ msgstr "نتيجة الاختبار"
 msgid "Time taken"
 msgstr "الوقت المستغرق"
 
-#: admin/views/entry-detail.php:435 includes/class-entries.php:730
+#: admin/views/entry-detail.php:435 includes/class-entries.php:732
 msgid "Sent after the time limit"
 msgstr "أُرسل بعد انتهاء الحد الزمني"
 
@@ -2722,8 +2722,8 @@ msgstr "عضو محذوف"
 msgid "Created post"
 msgstr "المقالة المنشأة"
 
-#: admin/views/entry-detail.php:458 includes/class-entries.php:767
-#: includes/class-entries.php:779 includes/class-export-columns.php:35
+#: admin/views/entry-detail.php:458 includes/class-entries.php:769
+#: includes/class-entries.php:781 includes/class-export-columns.php:35
 #: includes/class-merge-tags.php:42 includes/class-privacy.php:59
 msgid "IP address"
 msgstr "عنوان IP"
@@ -3247,8 +3247,8 @@ msgid "Public submissions table"
 msgstr "جدول الإرسالات العام"
 
 #: admin/views/upgrade.php:34
-msgid "Publish a read-only entries table on the front end with [trinity_forms_submissions]."
-msgstr "انشر جدول إدخالات للقراءة فقط في واجهة الموقع باستخدام [trinity_forms_submissions]."
+msgid "Publish a read-only entries table on the front end with [trinity_forms_submissions]. Turn it on per form; visitors then see it, logged in or not. They see email, phone and address fields only if you list them."
+msgstr "انشر جدول إدخالات للقراءة فقط في واجهة الموقع باستخدام [trinity_forms_submissions]. فعّله لكل نموذج على حدة؛ عندها يراه الزوار، سواء سجّلوا الدخول أم لا. ولا يرون حقول البريد الإلكتروني والهاتف والعنوان إلا إذا أدرجتها."
 
 #: admin/views/upgrade.php:39
 msgid "Upgrade to Trinity Forms Pro"
@@ -3705,8 +3705,8 @@ msgstr "العناصر"
 msgid "Add item"
 msgstr "إضافة عنصر"
 
-#: includes/class-block-defaults.php:71 includes/class-entries.php:1189
-#: includes/class-entries.php:1192 includes/class-pro-absent.php:46
+#: includes/class-block-defaults.php:71 includes/class-entries.php:1191
+#: includes/class-entries.php:1194 includes/class-pro-absent.php:46
 msgid "Signature"
 msgstr "التوقيع"
 
@@ -3944,50 +3944,50 @@ msgstr "مقبول"
 msgid "Rejected"
 msgstr "مرفوض"
 
-#: includes/class-entries.php:676 includes/class-merge-tags.php:40
+#: includes/class-entries.php:678 includes/class-merge-tags.php:40
 #: includes/class-privacy.php:56
 msgid "Date submitted"
 msgstr "تاريخ الإرسال"
 
-#: includes/class-entries.php:681
+#: includes/class-entries.php:683
 msgid "Entry ID"
 msgstr "رقم الإدخال"
 
-#: includes/class-entries.php:725 includes/class-scoring.php:227
+#: includes/class-entries.php:727 includes/class-scoring.php:227
 msgid "Highest possible quiz score"
 msgstr "أعلى نتيجة ممكنة في الاختبار"
 
-#: includes/class-entries.php:726 includes/class-scoring.php:229
+#: includes/class-entries.php:728 includes/class-scoring.php:229
 msgid "Correct answers"
 msgstr "الإجابات الصحيحة"
 
-#: includes/class-entries.php:727 includes/class-scoring.php:230
+#: includes/class-entries.php:729 includes/class-scoring.php:230
 msgid "Wrong answers"
 msgstr "الإجابات الخاطئة"
 
-#: includes/class-entries.php:728
+#: includes/class-entries.php:730
 msgid "Unanswered"
 msgstr "بدون إجابة"
 
-#: includes/class-entries.php:729
+#: includes/class-entries.php:731
 msgid "Time taken (seconds)"
 msgstr "الوقت المستغرق (بالثواني)"
 
 #. translators: %s: link to the entry in wp-admin.
-#: includes/class-entries.php:859
+#: includes/class-entries.php:861
 #, php-format
 msgid "Signed (see %s)"
 msgstr "موقَّع (انظر %s)"
 
-#: includes/class-entries.php:1185
+#: includes/class-entries.php:1187
 msgid "Signed"
 msgstr "موقَّع"
 
-#: includes/class-entries.php:1236 includes/class-templates.php:100
+#: includes/class-entries.php:1238 includes/class-templates.php:100
 msgid "Yes"
 msgstr "نعم"
 
-#: includes/class-entries.php:1236 includes/class-templates.php:100
+#: includes/class-entries.php:1238 includes/class-templates.php:100
 msgid "No"
 msgstr "لا"
 
