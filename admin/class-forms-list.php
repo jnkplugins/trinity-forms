@@ -248,7 +248,7 @@ class Forms_List {
                 __( "%s (Copy)", "trinity-forms" ),
                 $original->post_title
             ),
-            "post_content" => $original->post_content,
+            "post_content" => self::copy_content( (string) $original->post_content ),
         ], true );
 
         if ( is_wp_error( $new_id ) || ! $new_id ) {
@@ -270,7 +270,7 @@ class Forms_List {
                     }
                 }
             }
-            update_post_meta( (int) $new_id, Form::SETTINGS_META, $settings );
+            update_post_meta( (int) $new_id, Form::SETTINGS_META, \TrinityForms\Form_Transfer::visitor_table_off( $settings ) );
         }
 
         do_action( "trinity_forms_form_duplicated", (int) $new_id, (int) $post_id );
@@ -284,6 +284,21 @@ class Forms_List {
             admin_url( "edit.php" )
         ) );
         exit;
+    }
+
+    /**
+     * The copy's post_content. A form still stored as JSON keeps its settings there,
+     * so the visitor table switch is taken out of it too (Form_Transfer::visitor_table_off()).
+     * Otherwise the content is copied as it always was.
+     */
+    private static function copy_content( string $content ): string {
+        $schema = json_decode( $content, true );
+        if ( ! is_array( $schema ) ) {
+            return $content;
+        }
+        $off = \TrinityForms\Form_Transfer::visitor_table_off( $schema );
+        // Slashed: wp_insert_post() unslashes its input, and the JSON has escapes.
+        return $off === $schema ? $content : wp_slash( (string) wp_json_encode( $off ) );
     }
 
     public static function maybe_render_notice(): void {

@@ -85,6 +85,7 @@ class Form_Transfer {
             ? $title_override
             : (string) ( $data["title"] ?? __( "Imported form", "trinity-forms" ) );
 
+        $schema = self::visitor_table_off( $schema );
         $form_id = Form_Manager::create( $title, $schema );
         if ( ! $form_id ) {
             $result["error"] = __( "The form could not be created.", "trinity-forms" );
@@ -93,7 +94,7 @@ class Form_Transfer {
 
         $meta = $data["meta"] ?? [];
         if ( is_array( $meta ) && $meta ) {
-            update_post_meta( $form_id, Form::SETTINGS_META, self::strip_secrets( $meta ) );
+            update_post_meta( $form_id, Form::SETTINGS_META, self::visitor_table_off( self::strip_secrets( $meta ) ) );
         }
 
         $result["form_id"] = $form_id;
@@ -102,6 +103,24 @@ class Form_Transfer {
         do_action( "trinity_forms_form_imported", $form_id, $data );
 
         return $result;
+    }
+
+    /**
+     * A copy of a form (an import, a duplicate) starts with the Pro switch "let
+     * visitors see this form's entries in a submissions table" off: showing a
+     * form's entries to the public is a choice made for that form, on this site,
+     * not something a file or a copy carries over. Removed from "settings" and from
+     * the top level (Form reads a top-level setting too); an absent switch is off.
+     *
+     * @param array<string,mixed> $data a schema or the settings meta
+     * @return array<string,mixed>
+     */
+    public static function visitor_table_off( array $data ): array {
+        unset( $data["public_submissions"] );
+        if ( isset( $data["settings"] ) && is_array( $data["settings"] ) ) {
+            unset( $data["settings"]["public_submissions"] );
+        }
+        return $data;
     }
 
     /**

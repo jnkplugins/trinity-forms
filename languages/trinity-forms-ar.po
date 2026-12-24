@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.17.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-24T11:04:20+00:00\n"
+"POT-Creation-Date: 2026-12-24T11:56:59+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Arabic\n"
@@ -1816,15 +1816,15 @@ msgstr "%s (نسخة)"
 msgid "Failed to duplicate form."
 msgstr "فشل تكرار النموذج."
 
-#: admin/class-forms-list.php:302
+#: admin/class-forms-list.php:317
 msgid "Form duplicated. Integration credentials were not copied — please reconfigure them on the new form."
 msgstr "تم تكرار النموذج. لم تُنسخ بيانات اعتماد التكاملات، الرجاء ضبطها من جديد في النموذج الجديد."
 
-#: admin/class-forms-list.php:303
+#: admin/class-forms-list.php:318
 msgid "Form duplicated."
 msgstr "تم تكرار النموذج."
 
-#: admin/class-forms-list.php:308
+#: admin/class-forms-list.php:323
 msgid "Edit copy"
 msgstr "تحرير النسخة"
 
@@ -4284,7 +4284,7 @@ msgstr "هذا الملف لا يحتوي على نموذج."
 msgid "Imported form"
 msgstr "نموذج مستورد"
 
-#: includes/class-form-transfer.php:90
+#: includes/class-form-transfer.php:91
 msgid "The form could not be created."
 msgstr "تعذّر إنشاء النموذج."
 

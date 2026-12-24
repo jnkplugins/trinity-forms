@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.35.0
+Stable tag: 2.35.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,7 +145,10 @@ The zip from jnkplugins.com checks our licence and update server on
 jnkplugins.com (run by JnK Plugins): once or twice a day it sends your site
 address, its licence key, the plugin name and the installed version so WordPress
 can offer the update, and the update itself downloads from there. Activating a
-licence key also sends your WordPress and PHP versions. If you deactivate
+licence key also sends your WordPress and PHP versions. A licence key that
+comes inside the download (the free zip from our download page has one) is
+activated automatically the first time an administrator opens the WordPress
+dashboard, so that data is sent then, without you entering a key. If you deactivate
 the plugin and choose to send the short feedback form, your answer, site address
 and licence key are sent too. No form data is sent. Terms:
 https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
@@ -192,6 +195,11 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.35.1 =
+* Security: Akismet: password fields, file uploads and signatures are no longer sent to Akismet with the rest of a submission.
+* Fixed: deleting an entry through the REST API now removes its notes too, as deleting it on the Entries screen does.
+* Changed: the readme says plainly that a licence key included in the download is activated automatically the first time an administrator opens the dashboard.
 
 = 2.35.0 =
 * Security: CSV export: a value that starts with a tab or a carriage return now gets a ' in front too, as values starting with = + - or @ already did, so a spreadsheet does not run it as a formula.

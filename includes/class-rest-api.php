@@ -560,11 +560,10 @@ class REST_API {
     }
 
     public function delete_submission( \WP_REST_Request $request ) {
-        global $wpdb;
         $id = (int) $request["id"];
-        $wpdb->delete( $wpdb->prefix . "trinity_forms_entries", [ "id" => $id ], [ "%d" ] );
-        $wpdb->delete( $wpdb->prefix . "trinity_forms_entry_meta", [ "entry_id" => $id ], [ "%d" ] );
-        do_action( "trinity_forms_entry_deleted", $id );
+        // The same delete as the entries screen: values, notes, uploads (through
+        // trinity_forms_before_entry_delete / _entry_deleted) go with the entry.
+        Entries::delete( [ $id ] );
         return $this->envelope( [ "id" => $id ] );
     }
 

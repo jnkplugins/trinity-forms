@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.16.2\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-24T11:04:20+00:00\n"
+"POT-Creation-Date: 2026-12-24T11:56:59+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Hindi\n"
@@ -1812,15 +1812,15 @@ msgstr "%s (कॉपी)"
 msgid "Failed to duplicate form."
 msgstr "फ़ॉर्म डुप्लिकेट नहीं हो सका।"
 
-#: admin/class-forms-list.php:302
+#: admin/class-forms-list.php:317
 msgid "Form duplicated. Integration credentials were not copied — please reconfigure them on the new form."
 msgstr "फ़ॉर्म डुप्लिकेट हो गया। इंटीग्रेशन क्रेडेंशियल कॉपी नहीं किए गए — कृपया नए फ़ॉर्म पर इन्हें दोबारा सेट करें।"
 
-#: admin/class-forms-list.php:303
+#: admin/class-forms-list.php:318
 msgid "Form duplicated."
 msgstr "फ़ॉर्म डुप्लिकेट हो गया।"
 
-#: admin/class-forms-list.php:308
+#: admin/class-forms-list.php:323
 msgid "Edit copy"
 msgstr "कॉपी संपादित करें"
 
@@ -4268,7 +4268,7 @@ msgstr "इस फ़ाइल में कोई फ़ॉर्म नही�
 msgid "Imported form"
 msgstr "इंपोर्ट किया गया फ़ॉर्म"
 
-#: includes/class-form-transfer.php:90
+#: includes/class-form-transfer.php:91
 msgid "The form could not be created."
 msgstr "फ़ॉर्म नहीं बनाया जा सका।"
 

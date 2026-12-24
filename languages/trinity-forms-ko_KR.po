@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.8.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-24T11:04:20+00:00\n"
+"POT-Creation-Date: 2026-12-24T11:56:59+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:35+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Korean\n"
@@ -1811,15 +1811,15 @@ msgstr "%s (사본)"
 msgid "Failed to duplicate form."
 msgstr "양식을 복제하지 못했습니다."
 
-#: admin/class-forms-list.php:302
+#: admin/class-forms-list.php:317
 msgid "Form duplicated. Integration credentials were not copied — please reconfigure them on the new form."
 msgstr "양식을 복제했습니다. 연동 자격 증명은 복사되지 않았으니 새 양식에서 다시 설정하세요."
 
-#: admin/class-forms-list.php:303
+#: admin/class-forms-list.php:318
 msgid "Form duplicated."
 msgstr "양식을 복제했습니다."
 
-#: admin/class-forms-list.php:308
+#: admin/class-forms-list.php:323
 msgid "Edit copy"
 msgstr "사본 편집"
 
@@ -4264,7 +4264,7 @@ msgstr "이 파일에는 양식이 없습니다."
 msgid "Imported form"
 msgstr "가져온 양식"
 
-#: includes/class-form-transfer.php:90
+#: includes/class-form-transfer.php:91
 msgid "The form could not be created."
 msgstr "양식을 만들 수 없습니다."
 

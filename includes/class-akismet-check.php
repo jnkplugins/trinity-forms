@@ -66,6 +66,9 @@ class Akismet_Check {
         $email  = "";
         $content = [];
         foreach ( ( $form instanceof Form ) ? $form->fields() : [] as $field ) {
+            if ( self::left_out( $field ) ) {
+                continue;
+            }
             $val = self::flatten( $payload[ $field->id ] ?? "" );
             if ( $val === "" ) {
                 continue;
@@ -91,6 +94,21 @@ class Akismet_Check {
     }
 
     /**
+     * Fields whose value is never sent to Akismet: a password (and any type the
+     * plugin never stores), and uploads and signatures, whose values are file data
+     * rather than words.
+     *
+     * @param Field $field
+     */
+    private static function left_out( $field ): bool {
+        if ( in_array( $field->type, [ "password", "file", "signature" ], true ) ) {
+            return true;
+        }
+        $handler = $field->handler();
+        return $handler && defined( get_class( $handler ) . "::NEVER_STORED" );
+    }
+
+    /**
      * A submitted value as one line of text. Repeater rows arrive nested
      * ([[item => …]]), and strval() on an inner array raised "Array to string
      * conversion" on every such submission; only scalars are kept, at any depth.
@@ -99,11 +117,12 @@ class Akismet_Check {
      */
     private static function flatten( $val ): string {
         if ( ! is_array( $val ) ) {
-            return is_scalar( $val ) ? (string) $val : "";
+            return is_scalar( $val ) && 0 !== strncmp( (string) $val, "data:", 5 ) ? (string) $val : "";
         }
         $parts = [];
         array_walk_recursive( $val, static function ( $v ) use ( &$parts ) {
-            if ( is_scalar( $v ) && "" !== (string) $v ) {
+            // A data: URL inside a repeater row is file data, not text.
+            if ( is_scalar( $v ) && "" !== (string) $v && 0 !== strncmp( (string) $v, "data:", 5 ) ) {
                 $parts[] = (string) $v;
             }
         } );
