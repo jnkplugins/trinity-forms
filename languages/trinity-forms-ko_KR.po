@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.8.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-24T14:05:42+00:00\n"
+"POT-Creation-Date: 2026-12-24T17:15:22+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:35+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Korean\n"
@@ -331,7 +331,7 @@ msgstr "갱신 결제 실패, Pro 도구는 %s까지 계속 켜져 있습니다"
 
 #: pro/licensorpro-client/licensorpro-client.php:2214
 #: admin/views/entries-list.php:414 admin/views/entry-detail.php:403
-#: includes/class-entries.php:685 includes/class-my-submissions.php:54
+#: includes/class-entries.php:696 includes/class-my-submissions.php:54
 msgid "Status"
 msgstr "상태"
 
@@ -600,7 +600,7 @@ msgstr "템플릿"
 #: admin/class-admin-ui.php:62 admin/class-admin-ui.php:298
 #: admin/class-admin.php:206 admin/class-admin.php:207
 #: admin/class-forms-list.php:77 admin/views/entries-list.php:155
-#: admin/views/import.php:115 includes/class-entries.php:943
+#: admin/views/import.php:115 includes/class-entries.php:954
 msgid "Entries"
 msgstr "항목"
 
@@ -2685,7 +2685,7 @@ msgstr "삭제된 양식"
 msgid "Transaction ID"
 msgstr "거래 ID"
 
-#: admin/views/entry-detail.php:423 includes/class-entries.php:726
+#: admin/views/entry-detail.php:423 includes/class-entries.php:737
 #: includes/class-scoring.php:226
 msgid "Quiz score"
 msgstr "퀴즈 점수"
@@ -2694,7 +2694,7 @@ msgstr "퀴즈 점수"
 msgid "Time taken"
 msgstr "소요 시간"
 
-#: admin/views/entry-detail.php:435 includes/class-entries.php:732
+#: admin/views/entry-detail.php:435 includes/class-entries.php:743
 msgid "Sent after the time limit"
 msgstr "제한 시간 이후 제출됨"
 
@@ -2707,8 +2707,8 @@ msgstr "삭제된 사용자"
 msgid "Created post"
 msgstr "생성된 글"
 
-#: admin/views/entry-detail.php:458 includes/class-entries.php:769
-#: includes/class-entries.php:781 includes/class-export-columns.php:35
+#: admin/views/entry-detail.php:458 includes/class-entries.php:780
+#: includes/class-entries.php:792 includes/class-export-columns.php:35
 #: includes/class-merge-tags.php:42 includes/class-privacy.php:59
 msgid "IP address"
 msgstr "IP 주소"
@@ -3690,8 +3690,8 @@ msgstr "항목"
 msgid "Add item"
 msgstr "항목 추가"
 
-#: includes/class-block-defaults.php:71 includes/class-entries.php:1203
-#: includes/class-entries.php:1206 includes/class-pro-absent.php:46
+#: includes/class-block-defaults.php:71 includes/class-entries.php:1214
+#: includes/class-entries.php:1217 includes/class-pro-absent.php:46
 msgid "Signature"
 msgstr "서명"
 
@@ -3929,50 +3929,50 @@ msgstr "승인됨"
 msgid "Rejected"
 msgstr "거부됨"
 
-#: includes/class-entries.php:678 includes/class-merge-tags.php:40
+#: includes/class-entries.php:689 includes/class-merge-tags.php:40
 #: includes/class-privacy.php:56
 msgid "Date submitted"
 msgstr "제출 날짜"
 
-#: includes/class-entries.php:683
+#: includes/class-entries.php:694
 msgid "Entry ID"
 msgstr "항목 ID"
 
-#: includes/class-entries.php:727 includes/class-scoring.php:227
+#: includes/class-entries.php:738 includes/class-scoring.php:227
 msgid "Highest possible quiz score"
 msgstr "퀴즈 최고 가능 점수"
 
-#: includes/class-entries.php:728 includes/class-scoring.php:229
+#: includes/class-entries.php:739 includes/class-scoring.php:229
 msgid "Correct answers"
 msgstr "정답 수"
 
-#: includes/class-entries.php:729 includes/class-scoring.php:230
+#: includes/class-entries.php:740 includes/class-scoring.php:230
 msgid "Wrong answers"
 msgstr "오답 수"
 
-#: includes/class-entries.php:730
+#: includes/class-entries.php:741
 msgid "Unanswered"
 msgstr "무응답"
 
-#: includes/class-entries.php:731
+#: includes/class-entries.php:742
 msgid "Time taken (seconds)"
 msgstr "소요 시간(초)"
 
 #. translators: %s: link to the entry in wp-admin.
-#: includes/class-entries.php:871
+#: includes/class-entries.php:882
 #, php-format
 msgid "Signed (see %s)"
 msgstr "서명됨 (%s 참고)"
 
-#: includes/class-entries.php:1199
+#: includes/class-entries.php:1210
 msgid "Signed"
 msgstr "서명됨"
 
-#: includes/class-entries.php:1250 includes/class-templates.php:100
+#: includes/class-entries.php:1261 includes/class-templates.php:100
 msgid "Yes"
 msgstr "예"
 
-#: includes/class-entries.php:1250 includes/class-templates.php:100
+#: includes/class-entries.php:1261 includes/class-templates.php:100
 msgid "No"
 msgstr "아니요"
 

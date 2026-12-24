@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.35.3
+Stable tag: 2.35.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -209,6 +209,9 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.35.4 =
+* Changed: nothing changes in the free version. This release makes Pro Views search only the fields they show, stops Pro integrations following redirects, and makes emailed Approve and Reject links ask before acting.
 
 = 2.35.3 =
 * Docs: External services says that deleting the plugin sends the licence key and site address to free the seat. The FAQ no longer says entries are never sent anywhere: it says what Akismet receives when it is set up on your site.

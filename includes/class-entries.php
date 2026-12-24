@@ -192,11 +192,22 @@ class Entries {
             $meta_table = self::meta_table();
             $likes      = self::search_patterns( $search );
             $column     = self::search_column( "m.value", $search );
-            $where[]    = "( EXISTS (
+            // "search_fields" limits the match to these fields (a front-end View
+            // searches only what it shows); an empty list matches no field value.
+            // Without it every value counts.
+            $limited    = array_key_exists( "search_fields", $args );
+            $fields     = array_values( array_filter( array_map( "strval", (array) ( $args["search_fields"] ?? [] ) ), "strlen" ) );
+            $any        = [];
+            if ( ! $limited || $fields ) {
+                $in    = $limited ? " AND m.field_id IN (" . implode( ",", array_fill( 0, count( $fields ), "%s" ) ) . ")" : "";
+                $any[] = "EXISTS (
                     SELECT 1 FROM {$meta_table} m
-                    WHERE m.entry_id = e.id AND ( " . implode( " OR ", array_fill( 0, count( $likes ), "{$column} LIKE %s" ) ) . " )
-                ) OR e.id = %d )";
-            array_push( $params, ...$likes );
+                    WHERE m.entry_id = e.id{$in} AND ( " . implode( " OR ", array_fill( 0, count( $likes ), "{$column} LIKE %s" ) ) . " )
+                )";
+                array_push( $params, ...$fields, ...$likes );
+            }
+            $any[]      = "e.id = %d";
+            $where[]    = "( " . implode( " OR ", $any ) . " )";
             $params[]   = ctype_digit( $search ) ? (int) $search : 0;
         }
 
