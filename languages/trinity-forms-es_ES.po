@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.8.1\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-24T11:56:59+00:00\n"
+"POT-Creation-Date: 2026-12-24T13:12:36+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:35+0000\n"
 "Last-Translator: JNK Plugins\n"
 "Language-Team: Spanish (Spain)\n"
@@ -1803,24 +1803,24 @@ msgid "You do not have permission to duplicate forms."
 msgstr "No tienes permiso para duplicar formularios."
 
 #. translators: %s: original form title
-#: admin/class-forms-list.php:248
+#: admin/class-forms-list.php:251
 #, php-format
 msgid "%s (Copy)"
 msgstr "%s (copia)"
 
-#: admin/class-forms-list.php:255
+#: admin/class-forms-list.php:258
 msgid "Failed to duplicate form."
 msgstr "No se pudo duplicar el formulario."
 
-#: admin/class-forms-list.php:317
+#: admin/class-forms-list.php:320
 msgid "Form duplicated. Integration credentials were not copied — please reconfigure them on the new form."
 msgstr "Formulario duplicado. Las credenciales de las integraciones no se copiaron, así que vuelve a configurarlas en el nuevo formulario."
 
-#: admin/class-forms-list.php:318
+#: admin/class-forms-list.php:321
 msgid "Form duplicated."
 msgstr "Formulario duplicado."
 
-#: admin/class-forms-list.php:323
+#: admin/class-forms-list.php:326
 msgid "Edit copy"
 msgstr "Editar la copia"
 

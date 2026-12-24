@@ -78,13 +78,9 @@ class Privacy {
         $ids     = self::entry_ids_for_email( $email, 1 ); // always take the first page; we delete as we go
         $removed = false;
 
-        global $wpdb;
-        foreach ( $ids as $entry_id ) {
-            // Let listeners (file cleanup) run before the row disappears.
-            do_action( "trinity_forms_entry_deleted", $entry_id );
-            $wpdb->delete( $wpdb->prefix . "trinity_forms_entries", [ "id" => $entry_id ], [ "%d" ] );
-            // Meta cascades via FK, but delete defensively in case the FK is absent.
-            $wpdb->delete( $wpdb->prefix . "trinity_forms_entry_meta", [ "entry_id" => $entry_id ], [ "%d" ] );
+        // The Entries screen's delete: meta, notes and uploads go with the entry
+        // (notes can quote the person's own words, so the eraser must not leave them).
+        if ( $ids && Entries::delete( $ids ) > 0 ) {
             $removed = true;
         }
 

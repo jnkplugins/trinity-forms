@@ -240,7 +240,10 @@ class Forms_List {
             wp_die( esc_html__( "Form not found.", "trinity-forms" ) );
         }
 
-        $new_id = wp_insert_post( [
+        // Slashed: wp_insert_post() unslashes what it is given, which took the
+        // backslash out of every escape in the copy (block attributes keep "<" as
+        // \u003c, so a duplicated form lost its HTML), and out of the title.
+        $new_id = wp_insert_post( wp_slash( [
             "post_type"    => "trinity_forms_form",
             "post_status"  => "draft",
             "post_title"   => sprintf(
@@ -249,7 +252,7 @@ class Forms_List {
                 $original->post_title
             ),
             "post_content" => self::copy_content( (string) $original->post_content ),
-        ], true );
+        ] ), true );
 
         if ( is_wp_error( $new_id ) || ! $new_id ) {
             wp_die( esc_html__( "Failed to duplicate form.", "trinity-forms" ) );
@@ -297,8 +300,8 @@ class Forms_List {
             return $content;
         }
         $off = \TrinityForms\Form_Transfer::visitor_table_off( $schema );
-        // Slashed: wp_insert_post() unslashes its input, and the JSON has escapes.
-        return $off === $schema ? $content : wp_slash( (string) wp_json_encode( $off ) );
+        // Unslashed: handle_duplicate() slashes the whole post.
+        return $off === $schema ? $content : (string) wp_json_encode( $off );
     }
 
     public static function maybe_render_notice(): void {

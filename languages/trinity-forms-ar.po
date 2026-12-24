@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Trinity Forms 2.17.0\n"
 "Report-Msgid-Bugs-To: https://jnkplugins.com/contact.php\n"
-"POT-Creation-Date: 2026-12-24T11:56:59+00:00\n"
+"POT-Creation-Date: 2026-12-24T13:12:36+00:00\n"
 "PO-Revision-Date: 2026-10-29 12:00+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Arabic\n"
@@ -1807,24 +1807,24 @@ msgid "You do not have permission to duplicate forms."
 msgstr "ليست لديك صلاحية تكرار النماذج."
 
 #. translators: %s: original form title
-#: admin/class-forms-list.php:248
+#: admin/class-forms-list.php:251
 #, php-format
 msgid "%s (Copy)"
 msgstr "%s (نسخة)"
 
-#: admin/class-forms-list.php:255
+#: admin/class-forms-list.php:258
 msgid "Failed to duplicate form."
 msgstr "فشل تكرار النموذج."
 
-#: admin/class-forms-list.php:317
+#: admin/class-forms-list.php:320
 msgid "Form duplicated. Integration credentials were not copied — please reconfigure them on the new form."
 msgstr "تم تكرار النموذج. لم تُنسخ بيانات اعتماد التكاملات، الرجاء ضبطها من جديد في النموذج الجديد."
 
-#: admin/class-forms-list.php:318
+#: admin/class-forms-list.php:321
 msgid "Form duplicated."
 msgstr "تم تكرار النموذج."
 
-#: admin/class-forms-list.php:323
+#: admin/class-forms-list.php:326
 msgid "Edit copy"
 msgstr "تحرير النسخة"
 

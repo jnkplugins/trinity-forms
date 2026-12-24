@@ -117,16 +117,25 @@ class Akismet_Check {
      */
     private static function flatten( $val ): string {
         if ( ! is_array( $val ) ) {
-            return is_scalar( $val ) && 0 !== strncmp( (string) $val, "data:", 5 ) ? (string) $val : "";
+            return is_scalar( $val ) && ! self::is_file_data( (string) $val ) ? (string) $val : "";
         }
         $parts = [];
         array_walk_recursive( $val, static function ( $v ) use ( &$parts ) {
             // A data: URL inside a repeater row is file data, not text.
-            if ( is_scalar( $v ) && "" !== (string) $v && 0 !== strncmp( (string) $v, "data:", 5 ) ) {
+            if ( is_scalar( $v ) && "" !== (string) $v && ! self::is_file_data( (string) $v ) ) {
                 $parts[] = (string) $v;
             }
         } );
         return implode( ", ", $parts );
+    }
+
+    /**
+     * A base64 data: URL (a drawn signature, an inline file), not text. Only
+     * that: a message that merely starts with "data:" ("data: buy now") is text
+     * and goes to Akismet like any other.
+     */
+    private static function is_file_data( string $value ): bool {
+        return 1 === preg_match( '#^data:[a-z0-9.+-]+/[a-z0-9.+-]+(;[a-z0-9.+=-]+)*;base64,#i', $value );
     }
 
     /** Query Akismet's comment-check endpoint; true means spam. */

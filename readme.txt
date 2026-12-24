@@ -4,7 +4,7 @@ Tags: contact form, form builder, conditional logic, csv export, survey
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.35.1
+Stable tag: 2.35.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,11 +86,13 @@ No. The free plugin stores unlimited submissions in your WordPress database.
 
 = Does it phone home or require an account? =
 
-No account. The zip from jnkplugins.com includes a small update client: it asks
-our license server on jnkplugins.com whether a newer Trinity Forms is out,
-sending your site address, the license key the zip came with and the installed
-version, so WordPress can offer the update. Your form entries are never sent
-anywhere. The only other external call is the optional anti-spam CAPTCHA
+No account. The zip from jnkplugins.com includes a small license and update
+client: once a day it checks the license key the zip came with on our license
+server on jnkplugins.com (sending your site address, the key, the plugin name and
+version, and your WordPress and PHP versions), and about twice a day it asks
+whether a newer Trinity Forms is out, so WordPress can offer the update.
+"External services" below lists exactly what each call sends. Your form entries
+are never sent anywhere. The only other external call is the optional anti-spam CAPTCHA
 (Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha), which runs solely when you
 enable it and enter your own provider keys. See "External services" below.
 
@@ -142,15 +144,21 @@ All Access gets you all three for less than buying them one by one. See [the bun
 == External services ==
 
 The zip from jnkplugins.com checks our licence and update server on
-jnkplugins.com (run by JnK Plugins): once or twice a day it sends your site
-address, its licence key, the plugin name and the installed version so WordPress
-can offer the update, and the update itself downloads from there. Activating a
-licence key also sends your WordPress and PHP versions. A licence key that
-comes inside the download (the free zip from our download page has one) is
-activated automatically the first time an administrator opens the WordPress
-dashboard, so that data is sent then, without you entering a key. If you deactivate
-the plugin and choose to send the short feedback form, your answer, site address
-and licence key are sent too. No form data is sent. Terms:
+jnkplugins.com (run by JnK Plugins). When its licence key is
+activated, and once a day after that, it sends your site address, the licence
+key, the plugin name and version, and your WordPress and PHP versions. The free
+zip from our download page comes with a licence key, which is activated
+automatically on the first request to the WordPress admin side after you install
+it (usually when an administrator opens the dashboard), so that data is sent
+then, without you entering a key. Update checks, about twice a day, send the
+licence key, site address, plugin name, installed version and update channel, so
+WordPress can offer the update (opening the update's details sends the key, site
+address and plugin name), and the update itself downloads from there. Installing
+Pro from the dashboard sends the Pro key as an activation does and downloads Pro
+from there. Deactivating the licence key sends the key and site address. If you
+deactivate the plugin and choose to send the short feedback form, your answer,
+site address, licence key and the plugin name and version are sent too. No form
+data is sent. Terms:
 https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
 
 Apart from that, Trinity Forms contacts an outside service only in these cases.
@@ -195,6 +203,12 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates `build/` from `blocks/`. No other build step is required.
 
 == Changelog ==
+
+= 2.35.2 =
+* Fixed: WordPress' personal-data eraser (Tools > Erase Personal Data) now deletes an entry's notes too, not only the entry and its answers.
+* Fixed: duplicating a form keeps backslashes in its content, so text such as HTML in a field's settings is no longer broken in the copy.
+* Fixed: Akismet: an answer that starts with "data:" is sent as text; only drawn signatures and inline file data are left out.
+* Changed: the readme lists exactly what each call to our licence and update server sends; the daily licence check also sends your WordPress and PHP versions.
 
 = 2.35.1 =
 * Security: Akismet: password fields, file uploads and signatures are no longer sent to Akismet with the rest of a submission.
